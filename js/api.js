@@ -422,6 +422,12 @@ async function mockApi(action, data) {
       dbWrite(DB_PRODUCTS, prods);
       return { ok: true, code: p.code, agotado: p.agotado, publico: p.publico };
     }
+    case 'webPublicarCatalogo': {
+      requireDemoRol(users, ['Admin']);
+      const prods = await demoProductosLista();
+      const publicables = prods.filter(p => p.publico && !p.agotado).length;
+      return { ok: true, productos: publicables, ocultos: prods.length - publicables, avisos: [], commit: '', fecha: new Date().toISOString(), demo: true };
+    }
     case 'webEliminarProducto': {
       requireDemoRol(users, ['Admin']);
       const prods = await demoProductosLista();

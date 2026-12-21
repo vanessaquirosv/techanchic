@@ -53,7 +53,10 @@ export async function renderAdminProductos(view) {
           <h1 class="tc-section-title">Administrador</h1>
           <div class="tc-title-rule mt-2"></div>
         </div>
-        <button type="button" id="prNuevo" class="tc-btn-primary">Nuevo producto</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="prPublicar" class="tc-btn-secondary">Publicar catálogo</button>
+          <button type="button" id="prNuevo" class="tc-btn-primary">Nuevo producto</button>
+        </div>
       </div>
 
       <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_12rem]">
@@ -102,6 +105,28 @@ export async function renderAdminProductos(view) {
   pintar();
 
   view.querySelector('#prNuevo').addEventListener('click', () => abrirFormulario(view, null, productos, pintar));
+
+  view.querySelector('#prPublicar').addEventListener('click', async () => {
+    const publicables = productos.filter(p => p.publico && !p.agotado).length;
+    const ocultos = productos.length - publicables;
+    const sinImagen = productos.filter(p => p.publico && !p.img).length;
+    const texto = `Se publican ${publicables} productos en la tienda y quedan ${ocultos} ocultos.` +
+      (sinImagen ? `\n${sinImagen} producto(s) sin imagen.` : '') +
+      '\n\n¿Publicar el catálogo ahora?';
+    if (!confirm(texto)) return;
+    const boton = view.querySelector('#prPublicar');
+    boton.disabled = true;
+    boton.innerHTML = '<span class="tc-spinner"></span> Publicando…';
+    try {
+      const out = await api('webPublicarCatalogo', {});
+      toast(`Catálogo publicado: ${out.productos} productos. Se ve en la tienda en uno o dos minutos.`, 'success');
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      boton.disabled = false;
+      boton.textContent = 'Publicar catálogo';
+    }
+  });
 
   lista.addEventListener('click', async (e) => {
     const card = e.target.closest('[data-code]');
