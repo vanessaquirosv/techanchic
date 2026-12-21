@@ -21,7 +21,7 @@ export async function renderOrders(view) {
       <section class="tc-panel p-5 sm:p-6">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Consultar una compra</h2>
         <p class="mt-1.5 text-sm text-neutral-400">
-          Ingresa el código que recibiste al ordenar (por ejemplo <span class="font-mono text-neutral-300">TC-A1B2C3</span>) para ver el estado de tu pedido.
+          Ingresa el código que recibiste al ordenar (por ejemplo <span class="font-mono text-neutral-300">TC-A1B2C3</span>) para ver el estado de tu pedido. Lo encuentras en el mensaje de WhatsApp o Instagram que generaste al ordenar.
         </p>
         <form id="lookupForm" class="mt-4 flex flex-col sm:flex-row gap-2.5">
           <input id="lookupCode" class="tc-input flex-1 font-mono uppercase tracking-wider" placeholder="TC-______" maxlength="12" autocomplete="off">
@@ -114,6 +114,7 @@ export function orderCard(order, { expanded = false } = {}) {
       <div class="min-w-0">
         <p class="text-sm text-neutral-200 leading-snug">${it.qty}× ${escapeHtml(it.name)}${it.color ? ` <span class="text-neutral-400">(${escapeHtml(it.color)})</span>` : ''}</p>
         <p class="text-xs text-neutral-400 font-mono">${it.code}</p>
+        ${done ? `<a href="#/producto/${encodeURIComponent(it.code)}" class="mt-1 inline-block text-xs font-medium text-violet-300 underline underline-offset-4 hover:text-fuchsia-300">Dejar comentario</a>` : ''}
       </div>
       <div class="text-right shrink-0">
         <p class="text-sm font-semibold text-neutral-100">${fmtCRC(it.unitPrice * it.qty)}</p>
