@@ -14,8 +14,8 @@ export const TC_CONFIG = {
   // Nombre visible de la tienda
   storeName: 'Tech & Chic',
 
-  // Versión de caché local del catálogo (subir si cambia el formato)
-  catalogCacheKey: 'tc_catalog_v1',
+  // Catálogo público publicado en GitHub Pages (se actualiza con un push).
+  catalogUrl: 'data/catalog.json',
 };
 
 // Convierte un ID (o link) de Google Drive en URL de imagen embebible.

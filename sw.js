@@ -5,8 +5,8 @@
 //  · Archivos propios: red primero, caché de respaldo → cada
 //    despliegue se ve de inmediato y sin conexión sigue abriendo.
 //  · Tailwind / fuentes: caché primero y se refresca en segundo plano.
-//  · Firebase, Apps Script e imágenes de productos: NO se tocan
-//    (el catálogo ya se cachea por versión en localStorage).
+//  · Apps Script e imágenes de productos: NO se tocan.
+//    El catálogo (data/catalog.json) va por red primero, así que cada push se ve al instante.
 // ═══════════════════════════════════════════════════════════════
 const VERSION = 'tc-v1';
 const SHELL = `${VERSION}-shell`;
@@ -45,8 +45,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    // firebase-config.js lo genera el deploy: nunca servirlo desde caché vieja
-    if (url.pathname.endsWith('/firebase-config.js')) return;
     event.respondWith(networkFirst(req));
     return;
   }

@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 // Tech & Chic — catálogo de DEMOSTRACIÓN
-// Se usa solo cuando aún no hay catálogo publicado en Firebase.
+// Respaldo local: se usa solo si no se puede leer data/catalog.json.
 // El campo `almacen` (costo) existe aquí ÚNICAMENTE para el modo
 // demo local; el catálogo real publicado NUNCA lo incluye.
 // ═══════════════════════════════════════════════════════════════

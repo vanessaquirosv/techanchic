@@ -1,0 +1,393 @@
+{
+  "version": "2026-12-21",
+  "updatedAt": "2026-12-21T03:03:53.466Z",
+  "demo": true,
+  "products": [
+    {
+      "code": "A3F91C02",
+      "name": "Audífonos Inalámbricos Pro ANC",
+      "brand": "SoundCore",
+      "category": "Tecnología",
+      "subcategory": "Audio",
+      "price": 37000,
+      "discountPct": 0,
+      "hot": true,
+      "desc": "Audífonos over-ear con cancelación activa de ruido, 40 horas de batería y sonido de alta fidelidad. Perfectos para trabajar, estudiar o viajar.",
+      "specs": [
+        "Bluetooth 5.3",
+        "Cancelación activa de ruido (ANC)",
+        "40 h de batería",
+        "Carga rápida USB-C",
+        "Micrófono con reducción de ruido"
+      ],
+      "img": "https://picsum.photos/seed/tc-A3F91C02/640/640",
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#1a1a1a"
+        },
+        {
+          "name": "Violeta",
+          "hex": "#7c3aed"
+        },
+        {
+          "name": "Crema",
+          "hex": "#f5f0e6"
+        }
+      ]
+    },
+    {
+      "code": "B7D204E8",
+      "name": "Mini Proyector Portátil HD",
+      "brand": "LumiCast",
+      "category": "Tecnología",
+      "subcategory": "Smart Home",
+      "price": 71500,
+      "discountPct": 0,
+      "hot": true,
+      "desc": "Proyector compacto 1080p con WiFi y Bluetooth. Convierte cualquier pared en tu cine personal.",
+      "specs": [
+        "Resolución nativa 1080p",
+        "WiFi 5 + Bluetooth",
+        "Hasta 120\" de proyección",
+        "Altavoz integrado",
+        "Compatible con HDMI/USB"
+      ],
+      "img": "https://picsum.photos/seed/tc-B7D204E8/640/640",
+      "colors": []
+    },
+    {
+      "code": "C15A88F0",
+      "name": "Banda LED RGB Inteligente 5m",
+      "brand": "GlowTech",
+      "category": "Tecnología",
+      "subcategory": "Smart Home",
+      "price": 23000,
+      "discountPct": 20,
+      "hot": false,
+      "desc": "Tira LED de 5 metros con control por app y sincronización con música. Dale ambiente a cualquier espacio.",
+      "specs": [
+        "5 metros recortables",
+        "App iOS/Android",
+        "Sincronización con música",
+        "16 millones de colores",
+        "Adhesivo 3M incluido"
+      ],
+      "img": "https://picsum.photos/seed/tc-C15A88F0/640/640",
+      "colors": []
+    },
+    {
+      "code": "D9E3B617",
+      "name": "Cargador Inalámbrico 3 en 1",
+      "brand": "VoltEdge",
+      "category": "Tecnología",
+      "subcategory": "Accesorios",
+      "price": 24500,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Estación de carga para teléfono, audífonos y smartwatch al mismo tiempo. Diseño plegable de viaje.",
+      "specs": [
+        "Carga rápida 15W",
+        "Compatible iPhone/Android",
+        "Plegable",
+        "Protección contra sobrecarga"
+      ],
+      "img": "https://picsum.photos/seed/tc-D9E3B617/640/640",
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#1a1a1a"
+        },
+        {
+          "name": "Blanco",
+          "hex": "#fafafa"
+        }
+      ]
+    },
+    {
+      "code": "E2C7A934",
+      "name": "Smartwatch Fit Elegance",
+      "brand": "Pulse",
+      "category": "Tecnología",
+      "subcategory": "Wearables",
+      "price": 49000,
+      "discountPct": 15,
+      "hot": true,
+      "desc": "Reloj inteligente con pantalla AMOLED, monitoreo de salud 24/7 y hasta 10 días de batería.",
+      "specs": [
+        "Pantalla AMOLED 1.43\"",
+        "Oxímetro y ritmo cardíaco",
+        "Resistente al agua IP68",
+        "10 días de batería",
+        "+100 modos deportivos"
+      ],
+      "img": "https://picsum.photos/seed/tc-E2C7A934/640/640",
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#1a1a1a"
+        },
+        {
+          "name": "Rosa dorado",
+          "hex": "#e8b4b8"
+        }
+      ]
+    },
+    {
+      "code": "F04B6D21",
+      "name": "Bolso Tote Minimalista",
+      "brand": "Marlé",
+      "category": "Moda",
+      "subcategory": "Bolsos",
+      "price": 31500,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Bolso amplio de cuero vegano con compartimento para laptop de 14\". Elegancia para el día a día.",
+      "specs": [
+        "Cuero vegano premium",
+        "Compartimento laptop 14\"",
+        "Cierre magnético",
+        "Bolsillo interno con zipper"
+      ],
+      "img": "https://picsum.photos/seed/tc-F04B6D21/640/640",
+      "colors": [
+        {
+          "name": "Beige",
+          "hex": "#d9c7b2"
+        },
+        {
+          "name": "Negro",
+          "hex": "#1a1a1a"
+        },
+        {
+          "name": "Vino",
+          "hex": "#722f37"
+        }
+      ]
+    },
+    {
+      "code": "0A9C43D5",
+      "name": "Set de Joyería Acero Dorado",
+      "brand": "Aurea",
+      "category": "Moda",
+      "subcategory": "Joyería",
+      "price": 18000,
+      "discountPct": 10,
+      "hot": false,
+      "desc": "Collar y aretes de acero inoxidable con baño dorado 18k. Hipoalergénico y resistente al agua.",
+      "specs": [
+        "Acero inoxidable 316L",
+        "Baño dorado 18k",
+        "Hipoalergénico",
+        "Incluye estuche de regalo"
+      ],
+      "img": "https://picsum.photos/seed/tc-0A9C43D5/640/640",
+      "colors": []
+    },
+    {
+      "code": "1B8E57A9",
+      "name": "Difusor Aromático Ultrasónico",
+      "brand": "Zenva",
+      "category": "Hogar",
+      "subcategory": "Decoración",
+      "price": 22500,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Difusor de aceites esenciales con luz LED cálida y apagado automático. Crea tu espacio de calma.",
+      "specs": [
+        "Tanque 300 ml",
+        "Hasta 8 h continuas",
+        "Luz LED 7 colores",
+        "Apagado automático",
+        "Ultra silencioso"
+      ],
+      "img": "https://picsum.photos/seed/tc-1B8E57A9/640/640",
+      "colors": []
+    },
+    {
+      "code": "2C6F19BE",
+      "name": "Licuadora Portátil USB",
+      "brand": "FreshGo",
+      "category": "Hogar",
+      "subcategory": "Cocina",
+      "price": 19000,
+      "discountPct": 0,
+      "hot": true,
+      "desc": "Licuadora personal recargable por USB. Batidos frescos en la oficina, el gym o donde sea.",
+      "specs": [
+        "380 ml",
+        "Recargable USB-C",
+        "6 cuchillas de acero",
+        "Fácil de limpiar"
+      ],
+      "img": "https://picsum.photos/seed/tc-2C6F19BE/640/640",
+      "colors": [
+        {
+          "name": "Lila",
+          "hex": "#c4b5fd"
+        },
+        {
+          "name": "Menta",
+          "hex": "#a7f3d0"
+        },
+        {
+          "name": "Blanco",
+          "hex": "#fafafa"
+        }
+      ]
+    },
+    {
+      "code": "3D2A84C7",
+      "name": "Lámpara de Escritorio Táctil",
+      "brand": "Lumina",
+      "category": "Hogar",
+      "subcategory": "Decoración",
+      "price": 15500,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Lámpara LED plegable con 3 temperaturas de luz y puerto de carga USB integrado.",
+      "specs": [
+        "3 temperaturas de color",
+        "Brillo regulable táctil",
+        "Puerto USB de carga",
+        "Brazo plegable"
+      ],
+      "img": "https://picsum.photos/seed/tc-3D2A84C7/640/640",
+      "colors": []
+    },
+    {
+      "code": "4E7D62F8",
+      "name": "Plancha de Cabello Cerámica Pro",
+      "brand": "SilkStyle",
+      "category": "Belleza",
+      "subcategory": "Cuidado personal",
+      "price": 34500,
+      "discountPct": 25,
+      "hot": false,
+      "desc": "Plancha profesional con placas de cerámica y turmalina, calentamiento en 15 segundos.",
+      "specs": [
+        "Placas cerámica + turmalina",
+        "Hasta 230 °C regulable",
+        "Calienta en 15 s",
+        "Apagado automático",
+        "Voltaje universal"
+      ],
+      "img": "https://picsum.photos/seed/tc-4E7D62F8/640/640",
+      "colors": []
+    },
+    {
+      "code": "5F1C97A3",
+      "name": "Mini Aspiradora Inalámbrica",
+      "brand": "TurboClean",
+      "category": "Hogar",
+      "subcategory": "Limpieza",
+      "price": 28000,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Aspiradora de mano potente y recargable. Ideal para el carro, escritorio y rincones difíciles.",
+      "specs": [
+        "Succión 9000 Pa",
+        "Recargable USB-C",
+        "Filtro HEPA lavable",
+        "Incluye 3 boquillas"
+      ],
+      "img": "https://picsum.photos/seed/tc-5F1C97A3/640/640",
+      "colors": []
+    },
+    {
+      "code": "6A5B30D1",
+      "name": "Teclado Mecánico Compacto RGB",
+      "brand": "KeyForge",
+      "category": "Tecnología",
+      "subcategory": "Accesorios",
+      "price": 33500,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Teclado mecánico 65% con switches red, retroiluminación RGB y modo inalámbrico triple.",
+      "specs": [
+        "Formato 65%",
+        "Switches red hot-swap",
+        "BT 5.0 / 2.4G / USB-C",
+        "RGB por tecla",
+        "Keycaps PBT"
+      ],
+      "img": "https://picsum.photos/seed/tc-6A5B30D1/640/640",
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#1a1a1a"
+        },
+        {
+          "name": "Blanco/Lila",
+          "hex": "#ddd6fe"
+        }
+      ]
+    },
+    {
+      "code": "7C8D45E2",
+      "name": "Botella Térmica Inteligente",
+      "brand": "Hydra",
+      "category": "Hogar",
+      "subcategory": "Cocina",
+      "price": 24000,
+      "discountPct": 0,
+      "hot": false,
+      "desc": "Botella de acero con pantalla táctil de temperatura. Mantiene frío 24 h y caliente 12 h.",
+      "specs": [
+        "500 ml",
+        "Pantalla LED de temperatura",
+        "Frío 24 h / calor 12 h",
+        "Libre de BPA"
+      ],
+      "img": "https://picsum.photos/seed/tc-7C8D45E2/640/640",
+      "colors": []
+    }
+  ],
+  "categories": [
+    {
+      "name": "Tecnología",
+      "subs": [
+        "Audio",
+        "Smart Home",
+        "Accesorios",
+        "Wearables"
+      ]
+    },
+    {
+      "name": "Moda",
+      "subs": [
+        "Bolsos",
+        "Joyería"
+      ]
+    },
+    {
+      "name": "Hogar",
+      "subs": [
+        "Cocina",
+        "Decoración",
+        "Limpieza"
+      ]
+    },
+    {
+      "name": "Belleza",
+      "subs": [
+        "Cuidado personal"
+      ]
+    }
+  ],
+  "home": {
+    "hot": [
+      "A3F91C02",
+      "B7D204E8",
+      "E2C7A934",
+      "2C6F19BE"
+    ],
+    "promos": [
+      "C15A88F0",
+      "E2C7A934",
+      "0A9C43D5",
+      "4E7D62F8"
+    ],
+    "combos": []
+  }
+}
