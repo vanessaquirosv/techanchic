@@ -6,7 +6,7 @@
 // cualquier vista se comparte, se recarga o se vuelve con "atrás".
 // Paginación 5-50 por página arriba y abajo (requisito del cliente).
 // ═══════════════════════════════════════════════════════════════
-import { loadCatalog, catalogCategories, deptIcon } from '../catalog.js';
+import { loadCatalog, catalogCategories, deptIcon, getCatalog } from '../catalog.js';
 import { icon } from '../icons.js';
 import { fuzzySearch } from '../search.js';
 import { productCard } from '../product-card.js';
@@ -171,7 +171,7 @@ export async function renderStore(view) {
       <div id="stGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4 my-4"></div>
       <div id="stEmpty" class="hidden text-center py-16">
         <p class="mb-3 flex justify-center text-violet-300">${icon('search', 'h-10 w-10')}</p>
-        <p class="text-neutral-300 font-medium">No encontramos productos con esos criterios.</p><p class="mt-1 text-sm text-neutral-400">Probá con otra palabra o quitá algún filtro.</p>
+        <p class="text-neutral-300 font-medium" data-empty-title>No encontramos productos con esos criterios.</p><p class="mt-1 text-sm text-neutral-400" data-empty-sub>Probá con otra palabra o quitá algún filtro.</p>
         <p class="text-sm text-neutral-400 mt-1" data-empty-hint></p>
         <div class="mt-5 flex flex-wrap justify-center gap-2" data-empty-actions></div>
       </div>
@@ -468,6 +468,10 @@ export async function renderStore(view) {
       .forEach(p => frag.appendChild(productCard(p)));
     grid.appendChild(frag);
     empty.classList.toggle('hidden', list.length > 0);
+    if (list.length === 0 && getCatalog()?.catalogError) {
+      empty.querySelector('[data-empty-title]').textContent = 'No pudimos cargar el catálogo.';
+      empty.querySelector('[data-empty-sub]').textContent = 'Intentá de nuevo en unos minutos.';
+    }
     if (!list.length) paintEmpty();
 
     const top = $('#stTopBar'); const bottom = $('#stBottomBar');

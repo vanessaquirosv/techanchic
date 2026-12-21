@@ -46,9 +46,14 @@ async function doLoad() {
     if (!Array.isArray(data.products)) throw new Error('catalog sin products');
     return applyDemoPromos(data);
   } catch (err) {
-    console.warn('[Tech & Chic] catálogo remoto no disponible, uso demo local:', err);
-    const { SEED_CATALOG } = await import('./seed-catalog.js');
-    return applyDemoPromos(SEED_CATALOG);
+    console.warn('[Tech & Chic] catálogo no disponible:', err);
+    // Solo en modo demo se usa el catálogo de prueba. En el sitio real NUNCA
+    // se muestran productos de demostración: se avisa que el catálogo no cargó.
+    if (isDemoBackend()) {
+      const { SEED_CATALOG } = await import('./seed-catalog.js');
+      return applyDemoPromos(SEED_CATALOG);
+    }
+    return { products: [], categories: [], home: {}, unavailable: [], catalogError: true };
   }
 }
 
