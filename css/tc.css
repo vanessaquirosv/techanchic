@@ -1113,3 +1113,6 @@ html { -webkit-tap-highlight-color: transparent; }
 /* ── Fase 1: íconos SVG en insignias y títulos ── */
 .tc-badge-hot { display: inline-flex; align-items: center; gap: 0.25rem; }
 .tc-section-title { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* ── Fase 2 · tarjeta de producto: toda la tarjeta lleva a la ficha ── */
+.tc-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
