@@ -1204,3 +1204,6 @@ html { -webkit-tap-highlight-color: transparent; }
   .tc-rail-item { flex: none; max-width: none; }
 }
 @media (min-width: 1280px) { .tc-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* las tarjetas del carrusel ocupan toda la altura: los botones quedan alineados */
+.tc-rail-item { display: flex; }
+.tc-rail-item > .tc-card { flex: 1 1 auto; }
