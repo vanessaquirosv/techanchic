@@ -46,7 +46,7 @@ function renderAuthArea() {
   if (!session?.user) {
     area.innerHTML = `
       <button type="button" id="btnLogin" class="tc-btn-ghost !text-[0.83rem]">Iniciar sesión</button>
-      <button type="button" id="btnRegister" class="tc-btn-secondary !px-3.5 !py-1.5 !text-[0.83rem]">Regístrate</button>`;
+      <button type="button" id="btnRegister" class="tc-btn-ghost !text-[0.83rem] !text-neutral-300" title="Opcional: guarda tus compras y comenta los productos que compraste">Crear cuenta</button>`;
     area.querySelector('#btnLogin').addEventListener('click', openLoginModal);
     area.querySelector('#btnRegister').addEventListener('click', openRegisterModal);
     return;
