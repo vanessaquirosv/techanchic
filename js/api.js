@@ -45,7 +45,7 @@ export function clearSession() {
 }
 
 // Sitio real: NUNCA demo. Ni por parámetro ni por red.
-const PRODUCTION_HOSTS = (h) => h === 'techanchic.com' || h === 'www.techanchic.com' || h.endsWith('github.io');
+const PRODUCTION_HOSTS = (h) => h === 'techanchic.com' || h.endsWith('.techanchic.com') || h.endsWith('github.io');
 // Red local: localhost, 127.x, IPv6 local, y rangos privados (10.x, 172.16-31.x, 192.168.x)
 const LOCAL_HOSTS = (h) => h === 'localhost' || h.endsWith('.localhost') || h === '127.0.0.1' || h === '[::1]'
   || /^10\./.test(h) || /^192\.168\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
