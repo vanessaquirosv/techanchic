@@ -8,7 +8,7 @@
 //  · Apps Script e imágenes de productos: NO se tocan.
 //    El catálogo (data/catalog.json) va por red primero, así que cada push se ve al instante.
 // ═══════════════════════════════════════════════════════════════
-const VERSION = 'tc-v1';
+const VERSION = 'tc-v2';
 const SHELL = `${VERSION}-shell`;
 const CDN = `${VERSION}-cdn`;
 
@@ -19,7 +19,7 @@ const PRECACHE = [
   './js/app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  'img/T%26C%20Logo_WebReTouch.png',
+  'img/logo-160.png',
 ];
 
 const CDN_HOSTS = new Set(['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com']);
