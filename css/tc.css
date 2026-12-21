@@ -1183,3 +1183,24 @@ html { -webkit-tap-highlight-color: transparent; }
   color: var(--tc-accent-title);
 }
 @media (min-width: 640px) { .tc-dept-tile.tc-dept-row { padding: 0.9rem 1rem; } }
+
+/* ── Fase 3 · Lo más Hot y Promociones: carrusel deslizable en el celular ── */
+.tc-rail {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  padding: 0 1rem 0.5rem;
+  margin-inline: -1rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tc-rail::-webkit-scrollbar { display: none; }
+.tc-rail-item { flex: 0 0 62%; max-width: 15rem; scroll-snap-align: start; min-width: 0; }
+@media (min-width: 640px) { .tc-rail-item { flex-basis: 44%; } }
+@media (min-width: 768px) {
+  .tc-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding: 0; margin-inline: 0; gap: 1rem; }
+  .tc-rail-item { flex: none; max-width: none; }
+}
+@media (min-width: 1280px) { .tc-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

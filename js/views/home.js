@@ -103,7 +103,7 @@ export async function renderHome(view) {
           </div>
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
         </div>
-        <div id="homeHotGrid" class="mt-6 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        <div id="homeHotGrid" class="tc-rail mt-5 md:mt-6"></div>
       </section>
 
       <!-- Combos -->
@@ -124,7 +124,7 @@ export async function renderHome(view) {
           </div>
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
         </div>
-        <div id="homePromosGrid" class="mt-6 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        <div id="homePromosGrid" class="tc-rail mt-5 md:mt-6"></div>
       </section>
     </div>`;
 
@@ -156,7 +156,7 @@ export async function renderHome(view) {
   if (hot.length) {
     view.querySelector('#homeHot').classList.remove('hidden');
     const grid = view.querySelector('#homeHotGrid');
-    hot.slice(0, 8).forEach(p => grid.appendChild(productCard(p)));
+    hot.slice(0, 8).forEach(p => grid.appendChild(railItem(productCard(p))));
   }
 
   // Promos
@@ -164,7 +164,7 @@ export async function renderHome(view) {
   if (promos.length) {
     view.querySelector('#homePromos').classList.remove('hidden');
     const grid = view.querySelector('#homePromosGrid');
-    promos.slice(0, 8).forEach(p => grid.appendChild(productCard(p)));
+    promos.slice(0, 8).forEach(p => grid.appendChild(railItem(productCard(p))));
   }
 
   // Combos (paquetes armados desde el admin)
@@ -174,6 +174,14 @@ export async function renderHome(view) {
     const grid = view.querySelector('#homeCombosGrid');
     combos.forEach(combo => grid.appendChild(comboCard(combo, byCode)));
   }
+}
+
+/** Envuelve una tarjeta para el carrusel del celular (deslizable) y la cuadrícula del escritorio. */
+function railItem(card) {
+  const wrap = document.createElement('div');
+  wrap.className = 'tc-rail-item';
+  wrap.appendChild(card);
+  return wrap;
 }
 
 /** Tarjeta de combo: paquete con precio especial (se ordena como un solo ítem). */
