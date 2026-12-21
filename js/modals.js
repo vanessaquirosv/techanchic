@@ -102,6 +102,21 @@ export function imgOrPlaceholder(src, cls, alt = '') {
 // ═══════════════════════════════════════════════════════════════
 const REVIEW_TIMEOUT_MS = 8000;
 
+/**
+ * Normaliza una reseña antes de mostrarla: estrellas entre 0 y 5,
+ * usuario y texto como cadenas con largo máximo. El texto siempre se
+ * imprime con escapeHtml (nunca como HTML crudo).
+ */
+function sanitizeReview(r) {
+  const stars = Math.max(0, Math.min(5, Math.round(Number(r?.stars) || 0)));
+  return {
+    ...r,
+    stars,
+    usuario: String(r?.usuario ?? '').slice(0, 60),
+    text: String(r?.text ?? '').slice(0, 600),
+  };
+}
+
 function withTimeout(promise, ms) {
   return Promise.race([
     promise,
@@ -127,7 +142,7 @@ export async function loadReviews(prod, root) {
   let reviews = null;   // null = no se pudo cargar
   try {
     const out = await withTimeout(api('getReviews', { productCode: prod.code }), REVIEW_TIMEOUT_MS);
-    reviews = out.reviews || [];
+    reviews = (out.reviews || []).map(sanitizeReview);
   } catch { reviews = null; }
   if (!list.isConnected) return;
 

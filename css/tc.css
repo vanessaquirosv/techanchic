@@ -1155,3 +1155,9 @@ html { -webkit-tap-highlight-color: transparent; }
   backdrop-filter: blur(8px);
 }
 .tc-sticky-buy button { flex: 0 0 auto; }
+
+/* ── Fase 2 · chips de departamentos: se ve que hay más para deslizar ── */
+.tc-deptbar-track.has-more {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+}

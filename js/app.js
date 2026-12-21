@@ -180,6 +180,18 @@ function updateDeptBar() {
   // el departamento activo siempre queda a la vista en la barra
   const act = track.querySelector('.tc-dept.active');
   if (act) track.scrollTo({ left: act.offsetLeft - track.clientWidth / 2 + act.clientWidth / 2, behavior: 'smooth' });
+
+  // indicación de deslizamiento: desvanece el borde derecho mientras haya más chips
+  const updateMore = () => {
+    const more = track.scrollWidth - track.clientWidth - track.scrollLeft > 4;
+    track.classList.toggle('has-more', more);
+  };
+  if (!track.dataset.moreBound) {
+    track.dataset.moreBound = '1';
+    track.addEventListener('scroll', updateMore, { passive: true });
+    window.addEventListener('resize', updateMore);
+  }
+  requestAnimationFrame(updateMore);
 }
 
 // ── Insignia del carrito ────────────────────────────────────────
