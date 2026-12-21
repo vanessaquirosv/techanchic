@@ -45,12 +45,12 @@ export async function renderAdminProductos(view) {
   view.innerHTML = `
     <div class="tc-fade-in">
       <nav class="mb-5 flex flex-wrap gap-2" aria-label="Administración">
-        <a href="#/admin" class="tc-chip">Usuarios y roles</a>
+        <a href="#/admin" class="tc-chip">Usuarios</a>
         <a href="#/admin/productos" class="tc-chip selected" aria-current="page">Productos</a>
       </nav>
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 class="tc-section-title">Productos</h1>
+          <h1 class="tc-section-title">Administrador</h1>
           <div class="tc-title-rule mt-2"></div>
         </div>
         <button type="button" id="prNuevo" class="tc-btn-primary">Nuevo producto</button>

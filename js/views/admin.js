@@ -38,7 +38,7 @@ export async function renderAdmin(view) {
   view.innerHTML = `
     <div class="tc-fade-in">
       ${menuAdmin('usuarios')}
-      <h1 class="tc-section-title">Usuarios y roles</h1>
+      <h1 class="tc-section-title">Administrador</h1>
       <div class="tc-title-rule mt-2"></div>
       <p class="mt-4 text-sm text-neutral-300">Buscá una cuenta por nombre, usuario o correo para cambiar su rol. Toda cuenta nueva empieza como Usuario.</p>
 
@@ -151,7 +151,7 @@ function tarjeta(u) {
 export function menuAdmin(activa) {
   const item = (id, href, texto) => `<a href="${href}" class="tc-chip ${activa === id ? 'selected' : ''}" ${activa === id ? 'aria-current="page"' : ''}>${texto}</a>`;
   return `<nav class="mb-5 flex flex-wrap gap-2" aria-label="Administración">
-    ${item('usuarios', '#/admin', 'Usuarios y roles')}
+    ${item('usuarios', '#/admin', 'Usuarios')}
     ${item('productos', '#/admin/productos', 'Productos')}
   </nav>`;
 }
