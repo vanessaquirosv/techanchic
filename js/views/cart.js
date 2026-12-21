@@ -11,6 +11,7 @@ import { discountedPrice } from '../pricing.js';
 import { toast, openModal, productImg, imgOrPlaceholder, escapeHtml } from '../modals.js';
 import { productHref } from '../route.js';
 import { icon } from '../icons.js';
+import { openAccountSheet } from '../auth.js';
 
 export async function renderCart(view) {
   await loadCatalog();
@@ -134,6 +135,12 @@ function drawCart(view) {
             </button>
             <button type="button" id="cartClear" class="tc-btn-ghost w-full justify-center text-xs">Vaciar carrito</button>
           </div>
+          ${session?.user ? '' : `
+            <div class="mt-4 rounded-xl border border-violet-500/20 bg-violet-500/5 p-3.5">
+              <p class="text-sm font-medium text-neutral-100">¿Quieres guardar tus compras?</p>
+              <p class="mt-1 text-xs leading-relaxed text-neutral-400">La cuenta es opcional. Con ella ves tu historial y puedes comentar los productos que compraste. Comprar sin cuenta sigue igual.</p>
+              <button type="button" id="cartAccount" class="mt-2 text-sm font-medium text-violet-300 underline underline-offset-4 hover:text-fuchsia-300">Crear cuenta o iniciar sesión</button>
+            </div>`}
           <!-- Método de pago -->
           <div class="tc-sinpe-note mt-4">
             <div class="flex items-start gap-3">
@@ -203,6 +210,7 @@ function drawCart(view) {
   // ── Botones de orden ──
   view.querySelector('#orderWa').addEventListener('click', () => placeOrder(view, 'WhatsApp'));
   view.querySelector('#orderIg').addEventListener('click', () => placeOrder(view, 'Instagram'));
+  view.querySelector('#cartAccount')?.addEventListener('click', () => openAccountSheet());
 
   // recordar nombre/dirección de invitado
   view.querySelector('#buyerName')?.addEventListener('input', e => localStorage.setItem('tc_buyer_name', e.target.value));
