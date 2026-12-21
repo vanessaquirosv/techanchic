@@ -1216,3 +1216,17 @@ html { -webkit-tap-highlight-color: transparent; }
 .tc-page-btn { min-height: 2.75rem; min-width: 2.75rem; }
 .tc-footer-link { display: inline-block; padding: 0.35rem 0; }
 .tc-footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
+
+/* ── Fase 4 · animate: movimiento reducido ──
+   Se conservan los cambios de estado (opacidad, color, foco).
+   Se quitan los desplazamientos, los pulsos infinitos y el brillo animado. */
+@media (prefers-reduced-motion: reduce) {
+  .tc-modal, .tc-toast, .tc-dropdown, .tc-sheet-panel, .tc-modal-sheet { animation-name: tcFadeIn; }
+  .tc-card:hover, .tc-dept-tile:hover, .tc-dept-tile:active, .tc-btn-primary:hover:not(:disabled),
+  .tc-btn-whatsapp:hover, .tc-btn-instagram:hover, .tc-logo-link:hover .tc-header-logo { transform: none !important; }
+  .tc-timeline-step.current .tc-timeline-dot { animation: none; box-shadow: 0 0 0 4px rgba(217, 70, 239, 0.25); }
+  .tc-skeleton { animation: none; background: #1a1721; }
+  .tc-spinner, .tc-spinner-lg { animation-duration: 2.4s; }
+  .tc-drawer-panel { transition: none; }
+  .tc-tabbar * { transition: none; }
+}
