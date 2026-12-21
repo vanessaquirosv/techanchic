@@ -6,6 +6,7 @@
 // ═══════════════════════════════════════════════════════════════
 import { TC_CONFIG } from './tc-config.js';
 import { icon } from './icons.js';
+import { isDemoBackend } from './demo.js';
 
 let _catalog = null;
 let _loading = null;
@@ -25,17 +26,29 @@ export function getProduct(code) {
   return _catalog?.products.find(p => p.code === c) || null;
 }
 
+// Descuentos de PRUEBA solo en modo demo (en memoria, nunca en el catálogo publicado).
+// Sirven para revisar la sección de promociones en local.
+const DEMO_PROMOS = { C15A88F0: 20, E2C7A934: 15, '0A9C43D5': 10, '4E7D62F8': 25 };
+function applyDemoPromos(data) {
+  if (!isDemoBackend()) return data;
+  for (const p of data.products) {
+    if (DEMO_PROMOS[p.code]) p.discountPct = DEMO_PROMOS[p.code];
+  }
+  data.home = { ...(data.home || {}), promos: Object.keys(DEMO_PROMOS) };
+  return data;
+}
+
 async function doLoad() {
   try {
     const res = await fetch(TC_CONFIG.catalogUrl, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`catalog HTTP ${res.status}`);
     const data = await res.json();
     if (!Array.isArray(data.products)) throw new Error('catalog sin products');
-    return data;
+    return applyDemoPromos(data);
   } catch (err) {
     console.warn('[Tech & Chic] catálogo remoto no disponible, uso demo local:', err);
     const { SEED_CATALOG } = await import('./seed-catalog.js');
-    return SEED_CATALOG;
+    return applyDemoPromos(SEED_CATALOG);
   }
 }
 
