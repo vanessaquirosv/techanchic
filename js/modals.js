@@ -96,51 +96,96 @@ export function imgOrPlaceholder(src, cls, alt = '') {
 // ═══════════════════════════════════════════════════════════════
 // Reseñas de un producto (las usa la página de producto)
 // root debe contener #pmRating, #pmReviewsList y #pmReviewForm.
+// Regla (decidida por el dueño): solo clientes con cuenta que compraron
+// el producto pueden comentar; los invitados ven las reseñas y un aviso.
+// Esto decide solo qué se muestra. La verificación del servidor no cambia.
 // ═══════════════════════════════════════════════════════════════
+const REVIEW_TIMEOUT_MS = 8000;
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms)),
+  ]);
+}
+
+/** Cliente con cuenta cuyo pedido del producto ya fue entregado (proxy de "vendido"). */
+async function canReviewProduct(code) {
+  if (!getSession()?.user) return false;
+  try {
+    const out = await withTimeout(api('getMyOrders', {}), REVIEW_TIMEOUT_MS);
+    return (out.orders || []).some(o =>
+      o.status === 'Entrega Completada' && (o.items || []).some(i => i.code === code));
+  } catch { return false; }
+}
+
 export async function loadReviews(prod, root) {
   const list = root.querySelector('#pmReviewsList');
   const formWrap = root.querySelector('#pmReviewForm');
   const ratingWrap = root.querySelector('#pmRating');
 
-  let reviews = [];
+  let reviews = null;   // null = no se pudo cargar
   try {
-    const out = await api('getReviews', { productCode: prod.code });
+    const out = await withTimeout(api('getReviews', { productCode: prod.code }), REVIEW_TIMEOUT_MS);
     reviews = out.reviews || [];
-  } catch { /* sin backend: sin reseñas */ }
+  } catch { reviews = null; }
   if (!list.isConnected) return;
+
+  if (reviews === null) {
+    if (ratingWrap) ratingWrap.innerHTML = '';
+    list.innerHTML = `
+      <div class="tc-panel flex items-center justify-between gap-3 p-4">
+        <p class="text-sm text-neutral-300">No pudimos cargar las reseñas ahora.</p>
+        <button type="button" data-retry class="tc-btn-secondary !py-1.5 !text-sm">Reintentar</button>
+      </div>`;
+    list.querySelector('[data-retry]').addEventListener('click', () => {
+      list.innerHTML = '<span class="tc-spinner"></span>';
+      loadReviews(prod, root);
+    });
+    formWrap.innerHTML = '';
+    return;
+  }
 
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.stars, 0) / reviews.length : 0;
   if (ratingWrap) {
     ratingWrap.innerHTML = reviews.length
-      ? `${starsHtml(Math.round(avg))}<span class="text-xs text-neutral-400">${avg.toFixed(1)} · ${reviews.length} reseña${reviews.length === 1 ? '' : 's'}</span>`
-      : `<span class="text-xs text-neutral-400">Sin reseñas todavía</span>`;
+      ? `${starsHtml(Math.round(avg))}<span class="text-sm text-neutral-300">${avg.toFixed(1)} · ${reviews.length} reseña${reviews.length === 1 ? '' : 's'}</span>`
+      : '';
   }
 
   list.innerHTML = reviews.length
     ? reviews.slice().reverse().map(r => `
-        <div class="py-3 border-b border-violet-500/10 last:border-0">
-          <div class="flex items-center gap-2">
+        <article class="border-b border-violet-500/10 py-4 last:border-0">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
             ${starsHtml(r.stars)}
-            <span class="text-sm font-semibold text-neutral-200">${escapeHtml(r.usuario || 'Cliente')}</span>
+            <span class="text-sm font-semibold text-neutral-100">${escapeHtml(r.usuario || 'Cliente')}</span>
             <span class="text-xs text-neutral-400">${new Date(r.at).toLocaleDateString('es-CR')}</span>
           </div>
-          ${r.text ? `<p class="mt-1.5 text-sm text-neutral-400">${escapeHtml(r.text)}</p>` : ''}
-        </div>`).join('')
-    : '<p class="text-sm text-neutral-400">Este producto aún no tiene reseñas.</p>';
+          <p class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-emerald-300">${icon('check', 'h-3 w-3')}Compra verificada</p>
+          ${r.text ? `<p class="mt-1.5 text-sm leading-relaxed text-neutral-300">${escapeHtml(r.text)}</p>` : ''}
+        </article>`).join('')
+    : `<div class="py-6 text-center">
+         <p class="text-sm text-neutral-200">Todavía no hay reseñas de este producto.</p>
+         <p class="mt-1 text-xs text-neutral-400">Las reseñas son de clientes con cuenta que compraron este producto.</p>
+       </div>`;
 
-  // Formulario (solo con sesión)
+  // Formulario: solo para quien puede comentar
   const session = getSession();
   if (!session?.user) {
-    formWrap.innerHTML = `<p class="text-xs text-neutral-400">Inicia sesión para escribir una reseña.</p>`;
+    formWrap.innerHTML = `<p class="text-sm text-neutral-300">Para comentar necesitas una cuenta y haber comprado este producto. Puedes seguir comprando como invitado.</p>`;
+    return;
+  }
+  if (!(await canReviewProduct(prod.code))) {
+    formWrap.innerHTML = `<p class="text-sm text-neutral-300">Podrás comentar este producto cuando tu compra esté entregada.</p>`;
     return;
   }
   let myStars = reviews.find(r => r.userId === session.user.id)?.stars || 0;
   formWrap.innerHTML = `
     <div class="tc-panel p-4">
-      <p class="text-sm font-medium text-neutral-200 mb-2">Tu reseña</p>
+      <p class="mb-2 text-sm font-medium text-neutral-100">Tu reseña</p>
       <div class="flex items-center gap-3">
         ${starsHtml(myStars, { interactive: true, size: 'h-6 w-6' })}
-        <span id="rvStarsLabel" class="text-xs text-neutral-400">${myStars ? myStars + '/5' : 'Elige tu calificación'}</span>
+        <span id="rvStarsLabel" class="text-xs text-neutral-300">${myStars ? myStars + '/5' : 'Elige tu calificación'}</span>
       </div>
       <textarea id="rvText" rows="2" maxlength="600" class="tc-input mt-3" placeholder="Cuéntanos qué te pareció (opcional)"></textarea>
       <div class="mt-3 flex justify-end">

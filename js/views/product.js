@@ -78,7 +78,7 @@ function renderFound(view, cat, prod) {
   document.title = `${prod.name} — Tech & Chic`;
 
   view.innerHTML = `
-    <div class="tc-fade-in">
+    <div class="tc-fade-in pb-28 md:pb-0">
       ${crumbsHtml(prod.category, prod.subcategory)}
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
@@ -98,9 +98,10 @@ function renderFound(view, cat, prod) {
           ${colors.length ? `
             <div class="mt-5">
               <p class="tc-label">Color: <span id="pmColorName" class="text-white font-semibold">${escapeHtml(selectedColor)}</span></p>
-              <div class="flex flex-wrap items-center gap-2.5 mt-1" id="pmColors">
-                ${colors.map(c => `<button type="button" class="tc-color-dot ${c.name === selectedColor ? 'selected' : ''}"
-                  title="${escapeHtml(c.name)}" aria-label="${escapeHtml(c.name)}" data-color="${escapeHtml(c.name)}" style="background:${c.hex || '#666'}"></button>`).join('')}
+              <div class="flex flex-wrap items-center gap-2 mt-2" id="pmColors" role="group" aria-label="Elige un color">
+                ${colors.map(c => `<button type="button" class="tc-variant ${c.name === selectedColor ? 'selected' : ''}"
+                  aria-pressed="${c.name === selectedColor}" data-color="${escapeHtml(c.name)}">
+                  <span class="tc-variant-dot" style="background:${c.hex || '#666'}" aria-hidden="true"></span>${escapeHtml(c.name)}</button>`).join('')}
               </div>
             </div>` : ''}
 
@@ -138,6 +139,11 @@ function renderFound(view, cat, prod) {
         </div>
       </div>
 
+      <div class="tc-sticky-buy md:hidden" id="pmStickyBar">
+        <div class="min-w-0 flex-1 whitespace-nowrap">${priceHtml(prod, { size: 'text-lg' })}</div>
+        <button type="button" id="pmStickyAdd" class="tc-btn-primary !py-2.5">Agregar al carrito</button>
+      </div>
+
       <div class="tc-divider my-8"></div>
       <section id="pmReviews">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Reseñas</h2>
@@ -154,7 +160,11 @@ function renderFound(view, cat, prod) {
     const btn = e.target.closest('[data-color]');
     if (!btn) return;
     selectedColor = btn.dataset.color;
-    view.querySelectorAll('#pmColors .tc-color-dot').forEach(d => d.classList.toggle('selected', d === btn));
+    view.querySelectorAll('#pmColors .tc-variant').forEach(d => {
+      const on = d === btn;
+      d.classList.toggle('selected', on);
+      d.setAttribute('aria-pressed', String(on));
+    });
     $('#pmColorName').textContent = selectedColor;
     $('#pmImgWrap').innerHTML = imgOrPlaceholder(productImg(prod, selectedColor), 'w-full', prod.name);
   });
@@ -165,7 +175,8 @@ function renderFound(view, cat, prod) {
     input.value = Math.max(1, Math.min(99, (parseInt(input.value) || 1) + Number(b.dataset.qty)));
   }));
 
-  // Agregar al carrito
+  // Agregar al carrito (botón de la ficha y barra fija del celular)
+  $('#pmStickyAdd').addEventListener('click', () => $('#pmAdd').click());
   $('#pmAdd').addEventListener('click', () => {
     const qty = Math.max(1, Math.min(99, parseInt($('#pmQty').value) || 1));
     addToCart(prod.code, qty, selectedColor);

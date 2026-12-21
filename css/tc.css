@@ -1116,3 +1116,42 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* ── Fase 2 · tarjeta de producto: toda la tarjeta lleva a la ficha ── */
 .tc-card-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+
+/* ── Fase 2 · ficha: variantes con nombre y barra de compra fija en el celular ── */
+.tc-variant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  background: rgba(10, 10, 12, 0.6);
+  font-size: 0.875rem;
+  color: #d4d4d4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.tc-variant:hover { border-color: rgba(232, 121, 249, 0.45); color: #f5d0fe; }
+.tc-variant.selected {
+  border-color: #e879f9;
+  background: rgba(124, 58, 237, 0.18);
+  color: #fff;
+  font-weight: 600;
+}
+.tc-variant-dot { width: 0.9rem; height: 0.9rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+.tc-sticky-buy {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(3.6rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: rgba(10, 10, 10, 0.94);
+  border-top: 1px solid rgba(139, 92, 246, 0.2);
+  backdrop-filter: blur(8px);
+}
+.tc-sticky-buy button { flex: 0 0 auto; }
