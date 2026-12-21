@@ -1207,3 +1207,12 @@ html { -webkit-tap-highlight-color: transparent; }
 /* las tarjetas del carrusel ocupan toda la altura: los botones quedan alineados */
 .tc-rail-item { display: flex; }
 .tc-rail-item > .tc-card { flex: 1 1 auto; }
+
+/* ── Fase 4 · adapt: áreas táctiles de al menos 44px ── */
+.tc-dept, .tc-chip, .tc-filter-trigger { min-height: 2.75rem; }
+.tc-btn-primary, .tc-btn-secondary, .tc-btn-whatsapp, .tc-btn-instagram { min-height: 2.75rem; }
+.tc-search-go { min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.tc-qty button { width: 2.75rem; height: 2.75rem; }
+.tc-page-btn { min-height: 2.75rem; min-width: 2.75rem; }
+.tc-footer-link { display: inline-block; padding: 0.35rem 0; }
+.tc-footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
