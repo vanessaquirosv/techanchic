@@ -44,7 +44,7 @@ const products = [
     specs: ['Resolución nativa 1080p', 'WiFi 5 + Bluetooth', 'Hasta 120" de proyección', 'Altavoz integrado', 'Compatible con HDMI/USB'],
   }),
   p('C15A88F0', 'Banda LED RGB Inteligente 5m', 'GlowTech', 'Tecnología', 'Smart Home', 6500, {
-    discountPct: 20,
+    discountPct: 0,
     desc: 'Tira LED de 5 metros con control por app y sincronización con música. Dale ambiente a cualquier espacio.',
     specs: ['5 metros recortables', 'App iOS/Android', 'Sincronización con música', '16 millones de colores', 'Adhesivo 3M incluido'],
   }),
@@ -58,7 +58,7 @@ const products = [
   }),
   p('E2C7A934', 'Smartwatch Fit Elegance', 'Pulse', 'Tecnología', 'Wearables', 24500, {
     hot: true,
-    discountPct: 15,
+    discountPct: 0,
     desc: 'Reloj inteligente con pantalla AMOLED, monitoreo de salud 24/7 y hasta 10 días de batería.',
     specs: ['Pantalla AMOLED 1.43"', 'Oxímetro y ritmo cardíaco', 'Resistente al agua IP68', '10 días de batería', '+100 modos deportivos'],
     colors: [
@@ -76,7 +76,7 @@ const products = [
     ],
   }),
   p('0A9C43D5', 'Set de Joyería Acero Dorado', 'Aurea', 'Moda', 'Joyería', 7200, {
-    discountPct: 10,
+    discountPct: 0,
     desc: 'Collar y aretes de acero inoxidable con baño dorado 18k. Hipoalergénico y resistente al agua.',
     specs: ['Acero inoxidable 316L', 'Baño dorado 18k', 'Hipoalergénico', 'Incluye estuche de regalo'],
   }),
@@ -99,7 +99,7 @@ const products = [
     specs: ['3 temperaturas de color', 'Brillo regulable táctil', 'Puerto USB de carga', 'Brazo plegable'],
   }),
   p('4E7D62F8', 'Plancha de Cabello Cerámica Pro', 'SilkStyle', 'Belleza', 'Cuidado personal', 13800, {
-    discountPct: 25,
+    discountPct: 0,
     desc: 'Plancha profesional con placas de cerámica y turmalina, calentamiento en 15 segundos.',
     specs: ['Placas cerámica + turmalina', 'Hasta 230 °C regulable', 'Calienta en 15 s', 'Apagado automático', 'Voltaje universal'],
   }),

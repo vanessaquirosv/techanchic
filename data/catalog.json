@@ -63,7 +63,7 @@
       "category": "Tecnología",
       "subcategory": "Smart Home",
       "price": 23000,
-      "discountPct": 20,
+      "discountPct": 0,
       "hot": false,
       "desc": "Tira LED de 5 metros con control por app y sincronización con música. Dale ambiente a cualquier espacio.",
       "specs": [
@@ -111,7 +111,7 @@
       "category": "Tecnología",
       "subcategory": "Wearables",
       "price": 49000,
-      "discountPct": 15,
+      "discountPct": 0,
       "hot": true,
       "desc": "Reloj inteligente con pantalla AMOLED, monitoreo de salud 24/7 y hasta 10 días de batería.",
       "specs": [
@@ -172,7 +172,7 @@
       "category": "Moda",
       "subcategory": "Joyería",
       "price": 18000,
-      "discountPct": 10,
+      "discountPct": 0,
       "hot": false,
       "desc": "Collar y aretes de acero inoxidable con baño dorado 18k. Hipoalergénico y resistente al agua.",
       "specs": [
@@ -262,7 +262,7 @@
       "category": "Belleza",
       "subcategory": "Cuidado personal",
       "price": 34500,
-      "discountPct": 25,
+      "discountPct": 0,
       "hot": false,
       "desc": "Plancha profesional con placas de cerámica y turmalina, calentamiento en 15 segundos.",
       "specs": [
@@ -382,12 +382,7 @@
       "E2C7A934",
       "2C6F19BE"
     ],
-    "promos": [
-      "C15A88F0",
-      "E2C7A934",
-      "0A9C43D5",
-      "4E7D62F8"
-    ],
+    "promos": [],
     "combos": []
   }
 }
