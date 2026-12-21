@@ -170,7 +170,9 @@ export function openAccountSheet() {
 }
 
 async function doLogout() {
-  try { await api('logout'); } catch { clearSession(); }
+  // La sesión local se borra siempre: aunque el servidor no responda, la cuenta debe cerrarse aquí.
+  try { await api('logout'); } catch { /* sin conexión: igual se cierra la sesión local */ }
+  clearSession();
   toast('Sesión cerrada. ¡Vuelve pronto!');
 }
 
