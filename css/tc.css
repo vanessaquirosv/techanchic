@@ -1234,3 +1234,11 @@ html { -webkit-tap-highlight-color: transparent; }
 /* ── Fase 4 · polish: foco visible con teclado en todos los controles ── */
 :focus { outline: none; }
 :focus-visible { outline: 2px solid #e879f9; outline-offset: 2px; border-radius: 0.5rem; }
+
+/* ── Pulido · adapt: la pestaña activa se distingue en todos los tamaños ── */
+.tc-chip.selected, .tc-chip[aria-current="page"] {
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.3), rgba(217, 70, 239, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.4);
+  color: #fff;
+  font-weight: 600;
+}

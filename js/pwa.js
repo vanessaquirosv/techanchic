@@ -45,7 +45,7 @@ export async function promptInstall() {
           <li>Abre esta página en <span class="text-white font-medium">Safari</span>.</li>
           <li>Toca el botón <span class="text-white font-medium">Compartir</span>
             <svg class="inline h-4 w-4 -mt-1 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0-12L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>.</li>
-          <li>Elige <span class="text-white font-medium">“Agregar a pantalla de inicio”</span>.</li>
+          <li>Elegí <span class="text-white font-medium">“Agregar a pantalla de inicio”</span>.</li>
         </ol>
       </div>`);
   }

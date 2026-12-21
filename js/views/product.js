@@ -98,7 +98,7 @@ function renderFound(view, cat, prod) {
           ${colors.length ? `
             <div class="mt-5">
               <p class="tc-label">Color: <span id="pmColorName" class="text-white font-semibold">${escapeHtml(selectedColor)}</span></p>
-              <div class="flex flex-wrap items-center gap-2 mt-2" id="pmColors" role="group" aria-label="Elige un color">
+              <div class="flex flex-wrap items-center gap-2 mt-2" id="pmColors" role="group" aria-label="Elegí un color">
                 ${colors.map(c => `<button type="button" class="tc-variant ${c.name === selectedColor ? 'selected' : ''}"
                   aria-pressed="${c.name === selectedColor}" data-color="${escapeHtml(c.name)}">
                   <span class="tc-variant-dot" style="background:${c.hex || '#666'}" aria-hidden="true"></span>${escapeHtml(c.name)}</button>`).join('')}

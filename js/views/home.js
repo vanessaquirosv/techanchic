@@ -21,7 +21,7 @@ const STEPS = [
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2 5h14M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>`,
     title: '2 · Agregá al carrito',
-    text: 'Elige color y cantidad. No necesitas crear una cuenta para comprar.',
+    text: 'Elegí color y cantidad. No necesitas crear una cuenta para comprar.',
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-8.6 6.4L3 21l.6-3.4A9 9 0 1 1 7.4 20.4Z"/></svg>`,
@@ -30,7 +30,7 @@ const STEPS = [
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
-    title: '4 · Paga por SINPE y recibe',
+    title: '4 · Pagá por SINPE y recibí',
     text: 'Te confirmamos disponibilidad, te enviamos las instrucciones de SINPE y coordinamos la entrega en 1 a 2 días, sin contar domingos. Sigue tu compra con tu código en la pestaña Compras.',
   },
 ];

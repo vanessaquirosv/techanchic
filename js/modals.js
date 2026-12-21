@@ -209,7 +209,7 @@ export async function loadReviews(prod, root) {
       <p class="mb-2 text-sm font-medium text-neutral-100">Tu reseña</p>
       <div class="flex items-center gap-3">
         ${starPickerHtml(myStars)}
-        <span id="rvStarsLabel" class="text-xs text-neutral-300">${myStars ? myStars + '/5' : 'Elige tu calificación'}</span>
+        <span id="rvStarsLabel" class="text-xs text-neutral-300">${myStars ? myStars + '/5' : 'Elegí tu calificación'}</span>
       </div>
       <textarea id="rvText" rows="2" maxlength="600" class="tc-input mt-3" placeholder="Contanos qué te pareció (opcional)"></textarea>
       <div class="mt-3 flex justify-end">
@@ -228,7 +228,7 @@ export async function loadReviews(prod, root) {
   });
 
   formWrap.querySelector('#rvSend').addEventListener('click', async (e) => {
-    if (!myStars) { toast('Elige una calificación de 1 a 5 estrellas.', 'error'); return; }
+    if (!myStars) { toast('Elegí una calificación de 1 a 5 estrellas.', 'error'); return; }
     const btn = e.currentTarget;
     btn.disabled = true;
     try {
