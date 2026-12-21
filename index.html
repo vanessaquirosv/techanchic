@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tech &amp; Chic">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tech &amp; Chic — Tienda</title>
+  <meta name="description" content="Tech & Chic — Innovación con estilo. Tecnología, accesorios y más. Ordena por WhatsApp o Instagram.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://techanchic.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Tech &amp; Chic">
+  <meta property="og:title" content="Tech &amp; Chic — Tienda">
+  <meta property="og:description" content="Innovación con estilo. Tecnología, accesorios y más. Ordena por WhatsApp o Instagram.">
+  <meta property="og:url" content="https://techanchic.com/">
+  <meta property="og:image" content="https://techanchic.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo Tech &amp; Chic">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tech &amp; Chic — Tienda">
+  <meta name="twitter:description" content="Innovación con estilo. Tecnología, accesorios y más.">
+  <meta name="twitter:image" content="https://techanchic.com/og-image.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tc.css">
+</head>
+<body class="min-h-screen bg-neutral-950 font-sans text-neutral-100 antialiased flex flex-col">
+
+  <!-- ══════════════ HEADER (persistente, nunca se recarga) ══════════════ -->
+  <header class="tc-header sticky top-0 z-40 border-b border-violet-500/15 bg-neutral-950/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex h-14 md:h-16 items-center gap-3">
+
+        <!-- Logo -->
+        <a href="#/inicio" class="tc-logo-link flex items-center gap-3 shrink-0" aria-label="Tech & Chic — Inicio">
+          <img src="img/T%26C%20Logo_WebReTouch.png" alt="Tech & Chic" width="44" height="44"
+               class="tc-header-logo h-10 w-10 md:h-11 md:w-11 object-contain" decoding="async">
+          <span class="hidden lg:block font-serif text-lg font-semibold leading-tight bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent whitespace-nowrap">
+            Tech &amp; Chic
+          </span>
+        </a>
+
+        <!-- Navegación de escritorio -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Principal">
+          <a href="#/inicio"  data-nav="inicio"  class="tc-nav-link">Inicio</a>
+          <a href="#/tienda"  data-nav="tienda"  class="tc-nav-link">Tienda</a>
+          <a href="#/carrito" data-nav="carrito" class="tc-nav-link relative">
+            Carrito
+            <span data-cart-badge class="tc-cart-badge hidden">0</span>
+          </a>
+          <a href="#/compras" data-nav="compras" class="tc-nav-link">Compras</a>
+        </nav>
+
+        <!-- Buscador: siempre a la vista, en cualquier pantalla -->
+        <form class="tc-hdr-search relative flex-1 min-w-0 md:max-w-sm md:ml-auto" role="search">
+          <input data-hdr-search type="search" autocomplete="off" enterkeyhint="search"
+                 class="tc-input tc-search-input w-full" placeholder="Buscar productos…"
+                 aria-label="Buscar productos en la tienda">
+          <button type="submit" class="tc-search-go" aria-label="Buscar">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m21 21-4.34-4.34M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+          </button>
+        </form>
+
+        <!-- Sesión (escritorio; en el celular vive en la barra inferior) -->
+        <div id="authArea" class="hidden md:flex items-center gap-2 shrink-0"></div>
+      </div>
+    </div>
+
+    <!-- Departamentos: la forma principal de recorrer la tienda -->
+    <nav id="deptBar" class="tc-deptbar" aria-label="Departamentos">
+      <div class="tc-deptbar-track mx-auto max-w-7xl px-4 sm:px-6" data-dept-track></div>
+    </nav>
+  </header>
+
+  <!-- ══════════════ VISTA (solo esto cambia al navegar) ══════════════ -->
+  <main id="view" class="flex-1 w-full mx-auto max-w-7xl px-4 sm:px-6 py-5 md:py-8">
+    <!-- contenido inyectado por js/app.js -->
+  </main>
+
+  <!-- ══════════════ FOOTER (persistente) ══════════════ -->
+  <footer class="mt-16 border-t border-violet-500/15 bg-neutral-925 tc-footer">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Marca -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3">
+            <img src="img/T%26C%20Logo_WebReTouch.png" alt="" class="h-12 w-12 object-contain tc-header-logo" loading="lazy">
+            <div>
+              <p class="font-serif text-lg font-semibold bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Tech &amp; Chic</p>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-violet-300/70">Innovación con estilo</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-neutral-400 leading-relaxed">
+            Tecnología y estilo seleccionados con cariño en Costa Rica.
+            Ordena por WhatsApp o Instagram — sin cuentas obligatorias, sin complicaciones.
+          </p>
+          <div class="mt-5 flex items-center gap-4">
+            <a id="footerIg" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+               class="text-neutral-500 hover:text-fuchsia-400 transition-colors">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a id="footerWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+               class="text-neutral-500 hover:text-emerald-400 transition-colors">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Departamentos (dinámico) -->
+        <div class="lg:col-span-2">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Departamentos</h3>
+          <div id="footerCats" class="mt-4 grid grid-cols-2 gap-x-8 gap-y-2">
+            <p class="text-sm text-neutral-500">Cargando catálogo…</p>
+          </div>
+        </div>
+
+        <!-- Ayuda -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Ayuda</h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a href="#/inicio" class="tc-footer-link">Cómo comprar</a></li>
+            <li><a href="#/compras" class="tc-footer-link">Estado de mi compra</a></li>
+            <li><a href="#/carrito" class="tc-footer-link">Mi carrito</a></li>
+            <li><button type="button" id="footerTerms" class="tc-footer-link">Términos y condiciones</button></li>
+            <li><button type="button" data-install class="tc-footer-link hidden">Instalar la app</button></li>
+            <li><a href="https://vanessaquirosv.github.io/vanequiros/" class="tc-footer-link">Portal principal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-violet-500/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-neutral-600">
+        <p>&copy; <span id="year"></span> Tech &amp; Chic. Todos los derechos reservados.</p>
+        <p class="text-neutral-700">Hecho con <span class="text-fuchsia-500/70">♥</span> en Costa Rica</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modales y toasts -->
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="tc-toast-root"></div>
+
+  <!-- ══════════════ BARRA INFERIOR (celular, estilo app) ══════════════ -->
+  <nav class="tc-tabbar md:hidden" aria-label="Principal móvil">
+    <a href="#/inicio" data-nav="inicio" class="tc-tab">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3 10.5 9-7 9 7V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#/tienda" data-nav="tienda" class="tc-tab">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+      <span>Tienda</span>
+    </a>
+    <a href="#/carrito" data-nav="carrito" class="tc-tab">
+      <span class="relative">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2 5h14M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span data-cart-badge class="tc-cart-badge hidden">0</span>
+      </span>
+      <span>Carrito</span>
+    </a>
+    <a href="#/compras" data-nav="compras" class="tc-tab">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7.5v9l-8 4.5-8-4.5v-9L12 3l8 4.5ZM12 12l8-4.5M12 12v9m0-9L4 7.5"/></svg>
+      <span>Compras</span>
+    </a>
+    <button type="button" id="tabAccount" class="tc-tab">
+      <span data-account-icon>
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.1a7.5 7.5 0 0 1 15 0A17 17 0 0 1 12 21.75c-2.68 0-5.22-.58-7.5-1.65Z"/></svg>
+      </span>
+      <span>Cuenta</span>
+    </button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
