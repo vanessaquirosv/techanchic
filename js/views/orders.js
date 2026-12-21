@@ -88,7 +88,7 @@ export async function renderOrders(view) {
       const out = await api('getMyOrders');
       if (!wrap.isConnected) return;
       if (!out.orders.length) {
-        wrap.innerHTML = '<p class="text-sm text-neutral-400 text-center py-6">Todavía no tenés compras registradas con tu cuenta.</p>';
+        wrap.innerHTML = `<div class="py-6 text-center"><p class="text-sm font-medium text-neutral-200">Todavía no tenés compras con tu cuenta.</p><p class="mt-1 text-xs text-neutral-400">Cuando hagas una compra, la vas a ver acá con su estado.</p><a href="#/tienda" class="tc-btn-secondary mt-4 inline-flex">Ver productos</a></div>`;
       } else {
         wrap.innerHTML = '';
         out.orders.forEach(o => wrap.appendChild(orderCard(o)));

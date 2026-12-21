@@ -171,7 +171,7 @@ export async function renderStore(view) {
       <div id="stGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4 my-4"></div>
       <div id="stEmpty" class="hidden text-center py-16">
         <p class="mb-3 flex justify-center text-violet-300">${icon('search', 'h-10 w-10')}</p>
-        <p class="text-neutral-300 font-medium">No encontramos productos con esos criterios.</p>
+        <p class="text-neutral-300 font-medium">No encontramos productos con esos criterios.</p><p class="mt-1 text-sm text-neutral-400">Probá con otra palabra o quitá algún filtro.</p>
         <p class="text-sm text-neutral-400 mt-1" data-empty-hint></p>
         <div class="mt-5 flex flex-wrap justify-center gap-2" data-empty-actions></div>
       </div>

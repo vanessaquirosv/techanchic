@@ -95,7 +95,9 @@ export async function renderAdminProductos(view) {
     });
     contador.textContent = `${filtrados.length} de ${productos.length} productos`;
     lista.innerHTML = filtrados.slice(0, 200).map(fila).join('') ||
-      '<p class="py-8 text-center text-sm text-neutral-300">No encontramos productos con esos criterios.</p>';
+      (productos.length === 0
+        ? '<div class="py-10 text-center"><p class="text-sm font-medium text-neutral-200">Todavía no hay productos en la hoja.</p><p class="mt-1 text-xs text-neutral-400">Creá el primero con Nuevo producto.</p></div>'
+        : '<div class="py-10 text-center"><p class="text-sm font-medium text-neutral-200">No hay productos con esos criterios.</p><p class="mt-1 text-xs text-neutral-400">Probá otra búsqueda o cambiá la categoría.</p></div>');
     if (filtrados.length > 200) {
       lista.insertAdjacentHTML('beforeend', '<p class="text-xs text-neutral-400 text-center">Se muestran los primeros 200. Afiná la búsqueda.</p>');
     }
