@@ -7,6 +7,8 @@
 import { api, getSession } from '../api.js';
 import { escapeHtml, toast } from '../modals.js';
 import { icon } from '../icons.js';
+import { parseHash } from '../route.js';
+import { renderAdminProductos } from './admin-productos.js';
 
 const ROLES = ['Usuario', 'Vendedor', 'Admin'];
 const ROL_DESCRIPCION = {
@@ -28,8 +30,14 @@ export async function renderAdmin(view) {
     return;
   }
 
+  if (parseHash().args[0] === 'productos') {
+    await renderAdminProductos(view);
+    return;
+  }
+
   view.innerHTML = `
     <div class="tc-fade-in">
+      ${menuAdmin('usuarios')}
       <h1 class="tc-section-title">Usuarios y roles</h1>
       <div class="tc-title-rule mt-2"></div>
       <p class="mt-4 text-sm text-neutral-300">Buscá una cuenta por nombre, usuario o correo para cambiar su rol. Toda cuenta nueva empieza como Usuario.</p>
@@ -137,6 +145,15 @@ function tarjeta(u) {
       </div>
       <p class="mt-2 text-xs text-neutral-400" data-descripcion>${escapeHtml(ROL_DESCRIPCION[u.rol])}</p>
     </li>`;
+}
+
+/** Pestañas del área de administración. */
+export function menuAdmin(activa) {
+  const item = (id, href, texto) => `<a href="${href}" class="tc-chip ${activa === id ? 'selected' : ''}" ${activa === id ? 'aria-current="page"' : ''}>${texto}</a>`;
+  return `<nav class="mb-5 flex flex-wrap gap-2" aria-label="Administración">
+    ${item('usuarios', '#/admin', 'Usuarios y roles')}
+    ${item('productos', '#/admin/productos', 'Productos')}
+  </nav>`;
 }
 
 function noAccesoHtml(texto) {

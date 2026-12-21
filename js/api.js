@@ -380,9 +380,102 @@ async function mockApi(action, data) {
       return { ok: true, userId: target.id, rol: nuevo, cambio: true };
     }
 
+    case 'webListarProductos': {
+      requireDemoRol(users, ['Admin']);
+      return { ok: true, productos: await demoProductosLista(), categorias: ['Tecnología', 'Moda', 'Hogar', 'Belleza'] };
+    }
+    case 'webGuardarProducto': {
+      requireDemoRol(users, ['Admin']);
+      const prods = await demoProductosLista();
+      const err = demoValidarProducto(data);
+      if (err) throw new Error(err);
+      const almacen = Number(data.almacen);
+      const registro = {
+        name: String(data.name).trim(), brand: String(data.brand || '').trim(), category: String(data.category || ''),
+        subcategory: String(data.subcategory || ''), desc: String(data.desc || ''), specs: Array.isArray(data.specs) ? data.specs : [],
+        price: demoPrecioVenta(almacen), almacen, discountPct: Number(data.discountPct || 0), hot: !!data.hot,
+        img: String(data.img || ''), colors: Array.isArray(data.colors) ? data.colors : [],
+        almacenCode: String(data.almacenCode || ''), almacenUrl: String(data.almacenUrl || ''),
+        agotado: !!data.agotado, agotadoAt: data.agotado ? new Date().toISOString() : '',
+      };
+      registro.publico = !registro.agotado && ['Tecnología', 'Moda', 'Hogar', 'Belleza'].includes(registro.category) && almacen > 0;
+      const existente = data.code ? prods.find(p => p.code === data.code) : null;
+      if (existente) {
+        Object.assign(existente, registro);
+        dbWrite(DB_PRODUCTS, prods);
+        return { ok: true, code: existente.code, producto: existente, creado: false };
+      }
+      const code = Array.from(crypto.getRandomValues(new Uint8Array(4))).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const nuevo = { code, ...registro };
+      prods.unshift(nuevo);
+      dbWrite(DB_PRODUCTS, prods);
+      return { ok: true, code, producto: nuevo, creado: true };
+    }
+    case 'webAgotado': {
+      requireDemoRol(users, ['Admin']);
+      const prods = await demoProductosLista();
+      const p = prods.find(x => x.code === data.code);
+      if (!p) throw new Error('Ese producto ya no existe.');
+      p.agotado = !!data.agotado;
+      p.agotadoAt = p.agotado ? new Date().toISOString() : '';
+      p.publico = !p.agotado && ['Tecnología', 'Moda', 'Hogar', 'Belleza'].includes(p.category) && p.almacen > 0;
+      dbWrite(DB_PRODUCTS, prods);
+      return { ok: true, code: p.code, agotado: p.agotado, publico: p.publico };
+    }
+    case 'webEliminarProducto': {
+      requireDemoRol(users, ['Admin']);
+      const prods = await demoProductosLista();
+      const idx = prods.findIndex(x => x.code === data.code);
+      if (idx < 0) throw new Error('Ese producto ya no existe.');
+      prods.splice(idx, 1);
+      dbWrite(DB_PRODUCTS, prods);
+      return { ok: true, code: data.code, eliminado: true };
+    }
+
     default:
       throw new Error(`Acción desconocida: ${action}`);
   }
+}
+
+
+// ── Productos en modo demo (muestra del catálogo; el costo es inventado, solo para probar) ──
+const DB_PRODUCTS = 'tc_demo_productos';
+const DEMO_CURVA = { a: null };
+function demoPrecioVenta(costo) {
+  const c = Math.max(0, Number(costo) || 0);
+  const CURVA = { p1: { x: 300, y: 500 }, p2: { x: 10000, y: 62 }, p3: { x: 800000, y: 5 } };
+  const pts = [CURVA.p1, CURVA.p2, CURVA.p3];
+  const u = pts.map(p => Math.log(p.x)), v = pts.map(p => Math.log(p.y));
+  const M = u.map(x => [1, x, x * x]);
+  const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+  const D = det(M);
+  const sub = (col) => det(M.map((row, i) => row.map((val, j) => (j === col ? v[i] : val)))) / D;
+  const a = sub(0), b = sub(1), cc = sub(2);
+  let pct = Math.exp(a + b * Math.log(Math.max(1, c)) + cc * Math.log(Math.max(1, c)) ** 2);
+  pct = Math.max(3, Math.min(900, pct));
+  const base = c + c * pct / 100;
+  return Math.ceil((base - Math.max(1e-6, Math.abs(base) * 1e-9)) / 100) * 100;
+}
+function demoValidarProducto(d) {
+  if (!String(d.name || '').trim()) return 'El nombre es obligatorio.';
+  if (!(Number(d.almacen) > 0)) return 'El precio de almacén tiene que ser mayor que 0.';
+  if (!(Number(d.discountPct || 0) >= 0 && Number(d.discountPct || 0) <= 95)) return 'El descuento tiene que estar entre 0 y 95%.';
+  return null;
+}
+async function demoProductosLista() {
+  let prods = dbRead(DB_PRODUCTS);
+  if (!Array.isArray(prods) || !prods.length) {
+    const cat = await loadCatalog();
+    prods = cat.products.slice(0, 80).map(p => ({
+      code: p.code, name: p.name, brand: p.brand || '', category: p.category || '', subcategory: p.subcategory || '',
+      desc: p.desc || '', specs: p.specs || [], price: p.price, almacen: Math.round(p.price * 0.6 / 10) * 10,
+      discountPct: p.discountPct || 0, hot: !!p.hot, img: p.img || '', colors: p.colors || [],
+      almacenCode: '', almacenUrl: '', agotado: false, agotadoAt: '', publico: true,
+    }));
+    if (cat.products.length > 2) prods[1].agotado = true, prods[1].publico = false;
+    dbWrite(DB_PRODUCTS, prods);
+  }
+  return prods;
 }
 
 // ═══════════════════════════════════════════════════════════════
