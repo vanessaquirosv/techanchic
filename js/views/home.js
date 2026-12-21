@@ -44,7 +44,7 @@ export async function renderHome(view) {
         </h1>
         <p class="mt-3 text-violet-300/80 text-xs sm:text-sm uppercase tracking-[0.3em]">Tech &amp; Chic</p>
         <p class="mt-5 max-w-xl mx-auto text-neutral-400 leading-relaxed text-sm sm:text-base">
-          Sin cuenta y sin tarjeta. Eliges lo que quieres, nos escribes por WhatsApp y te confirmamos disponibilidad antes de cobrar.
+          Sin cuenta y sin tarjeta. Eliges lo que quieres, nos escribes por WhatsApp y te confirmamos disponibilidad antes de cobrar. Cambio si el producto llega dañado.
         </p>
         <div class="mt-7 flex items-center justify-center gap-3">
           <a href="#/tienda" class="tc-btn-primary">Ver productos</a>

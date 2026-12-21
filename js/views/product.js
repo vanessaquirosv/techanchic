@@ -114,7 +114,7 @@ function renderFound(view, cat, prod) {
               Agregar al carrito
             </button>
           </div>
-          <p class="mt-3 text-xs text-neutral-400">Pagas por SINPE después de confirmar disponibilidad.</p>
+          <p class="mt-3 text-xs text-neutral-400">Pagas por SINPE después de confirmar disponibilidad. Cambio si el producto llega dañado.</p>
 
           <!-- Compartir -->
           <div class="mt-4 flex flex-wrap items-center gap-2">
