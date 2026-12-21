@@ -217,7 +217,7 @@ async function quote(view, items) {
     lastQuote = q;
     if (!view.isConnected) return;
     view.querySelector('#sumSubtotal').textContent = fmtCRC(q.subtotal);
-    view.querySelector('#sumOpCost').textContent = q.opCost == null ? 'Se confirma al ordenar' : fmtCRC(q.opCost);
+    view.querySelector('#sumOpCost').textContent = q.opCost == null ? 'Por confirmar' : fmtCRC(q.opCost);
     view.querySelector('#sumTotal').textContent = q.opCost == null ? `${fmtCRC(q.subtotal)} +` : fmtCRC(q.total);
   } catch (err) {
     if (!view.isConnected) return;
@@ -227,7 +227,7 @@ async function quote(view, items) {
       return p ? s + discountedPrice(p.price, p.discountPct) * it.qty : s;
     }, 0);
     view.querySelector('#sumSubtotal').textContent = fmtCRC(subtotal);
-    view.querySelector('#sumOpCost').textContent = 'Se confirma al ordenar';
+    view.querySelector('#sumOpCost').textContent = 'Por confirmar';
     view.querySelector('#sumTotal').textContent = `${fmtCRC(subtotal)} +`;
   }
 }
