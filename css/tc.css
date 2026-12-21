@@ -1250,3 +1250,8 @@ html { -webkit-tap-highlight-color: transparent; }
   color: #fff;
   font-weight: 600;
 }
+
+/* ── Pulido · tienda en celular: el selector de orden entra completo en pantallas angostas ── */
+@media (max-width: 1023px) {
+  .tc-filterbar > .flex > .tc-sort-select { flex: 1 1 0; min-width: 0; width: auto; margin-left: 0; }
+}
