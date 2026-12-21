@@ -196,6 +196,7 @@ export async function renderStore(view) {
           ${brands.length > 1 ? `
           <section>
             <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Marca</h3>
+            <input type="search" data-brand-search class="tc-input !py-1.5 mb-2" placeholder="Buscar marca" aria-label="Buscar marca" autocomplete="off">
             <div data-brands></div>
           </section>` : ''}
         </div>
@@ -234,6 +235,18 @@ export async function renderStore(view) {
         <span class="tc-filter-count">${brandCounts.get(b)}</span>
       </label>`).join('');
     $$('[data-brands]').forEach(el => { el.innerHTML = html; });
+    // Búsqueda de marcas dentro del panel: oculta filas sin tocar las casillas marcadas.
+    const drawer = document.getElementById('stDrawer');
+    if (drawer && !drawer.dataset.brandSearchBound) {
+      drawer.dataset.brandSearchBound = '1';
+      drawer.addEventListener('input', (e) => {
+        if (!e.target.matches('[data-brand-search]')) return;
+        const q = e.target.value.trim().toLowerCase();
+        drawer.querySelectorAll('[data-brands] .tc-filter-option').forEach(row => {
+          row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    }
   }
 
   function activeCount() {
