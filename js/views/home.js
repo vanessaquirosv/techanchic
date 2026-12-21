@@ -30,7 +30,7 @@ const STEPS = [
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
     title: '4 · Paga por SINPE y recibe',
-    text: 'Te confirmamos disponibilidad, te enviamos las instrucciones de SINPE y coordinamos la entrega. Sigue tu compra con tu código en la pestaña Compras.',
+    text: 'Te confirmamos disponibilidad, te enviamos las instrucciones de SINPE y coordinamos la entrega en 1 a 2 días, sin contar domingos. Sigue tu compra con tu código en la pestaña Compras.',
   },
 ];
 
