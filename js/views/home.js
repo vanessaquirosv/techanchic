@@ -76,21 +76,22 @@ export async function renderHome(view) {
         <div id="homeDeptsGrid" class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"></div>
       </section>
 
-      <!-- Cómo comprar -->
-      <section class="py-8">
-        <div class="flex flex-col items-center">
-          <h2 class="tc-section-title">¿Cómo comprar?</h2>
-          <div class="tc-title-rule mt-2"></div>
-        </div>
-        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${STEPS.map(s => `
-            <div class="tc-panel p-5 text-center">
-              <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center text-fuchsia-300 bg-gradient-to-br from-violet-600/25 to-fuchsia-500/15 border border-violet-500/20">
-                ${s.icon}
+      <!-- Cómo comprar (compacto) -->
+      <section class="py-6">
+        <h2 class="tc-section-title">¿Cómo comprar?</h2>
+        <div class="tc-title-rule mt-2"></div>
+        <ol class="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
+          ${STEPS.map((s, i) => `
+            <li class="flex gap-3">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-sm font-semibold text-violet-200" aria-hidden="true">${i + 1}</span>
+              <div class="min-w-0">
+                <h3 class="text-sm font-semibold leading-snug text-neutral-100">${s.title.replace(/^\d · /, '')}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-neutral-400">${s.text}</p>
               </div>
-              <h3 class="mt-3 font-semibold text-neutral-100 text-sm">${s.title}</h3>
-              <p class="mt-1.5 text-xs text-neutral-400 leading-relaxed">${s.text}</p>
-            </div>`).join('')}
+            </li>`).join('')}
+        </ol>
+        <div class="mt-6 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed text-neutral-300">
+          <p><span class="font-medium text-neutral-100">Dos formas de seguir tu compra:</span> rastréala con el código de tu orden, o crea una cuenta (opcional) para ver todas tus compras y comentar los productos que ya recibiste.</p>
         </div>
       </section>
 
