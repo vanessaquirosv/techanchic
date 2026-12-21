@@ -137,7 +137,7 @@ export async function renderAdminPrecios(view) {
           <div id="pcMetodo" class="mt-4"></div>
         </section>
 
-        <section class="tc-panel p-5">
+        <section class="tc-panel flex flex-col p-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-xs font-semibold uppercase tracking-wider text-violet-300">Costos operativos (según diferencia del carrito)</p>
             <div class="flex gap-2">
@@ -146,7 +146,7 @@ export async function renderAdminPrecios(view) {
               <button type="button" id="pcAgregarTramo" class="tc-btn-ghost !py-1 !text-xs">+ Agregar regla</button>
             </div>
           </div>
-          <div id="pcTramos" class="mt-4 max-h-96 space-y-2 overflow-y-auto pr-1"></div>
+          <div id="pcTramos" class="mt-4 space-y-2"></div>
           <p class="mt-2 text-xs text-neutral-400">Columnas del CSV: difMinima, difMaxima, costo.</p>
         </section>
       </div>
