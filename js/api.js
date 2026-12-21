@@ -422,6 +422,19 @@ async function mockApi(action, data) {
       dbWrite(DB_PRODUCTS, prods);
       return { ok: true, code: p.code, agotado: p.agotado, publico: p.publico };
     }
+    case 'webObtenerConfigPrecios': {
+      requireDemoRol(users, ['Admin']);
+      return { ok: true, config: dbRead(DB_PRECIOS_CFG) && dbRead(DB_PRECIOS_CFG).markupMode ? dbRead(DB_PRECIOS_CFG) : demoPreciosDefecto() };
+    }
+    case 'webGuardarConfigPrecios': {
+      requireDemoRol(users, ['Admin']);
+      const cfg = { markupMode: data.markupMode, pricingCurve: data.pricingCurve, markupTiers: data.markupTiers, roundStep: Number(data.roundStep), opCostTiers: data.opCostTiers };
+      dbWrite(DB_PRECIOS_CFG, cfg);
+      const prods = await demoProductosLista();
+      prods.forEach(p => { p.price = demoPrecioConCfg(p.almacen, cfg); });
+      dbWrite(DB_PRODUCTS, prods);
+      return { ok: true, recalculados: prods.length, publicado: true, productos: prods.filter(p => p.publico && !p.agotado).length, errorPublicacion: '' };
+    }
     case 'webPublicarCatalogo': {
       requireDemoRol(users, ['Admin']);
       const prods = await demoProductosLista();
@@ -443,6 +456,47 @@ async function mockApi(action, data) {
   }
 }
 
+
+
+const DB_PRECIOS_CFG = 'tc_demo_precios';
+function demoPreciosDefecto() {
+  return {
+    markupMode: 'curva',
+    pricingCurve: { p1: { x: 300, y: 500 }, p2: { x: 10000, y: 62 }, p3: { x: 800000, y: 5 }, minPct: 3, maxPct: 900 },
+    markupTiers: [{ min: 0, max: 300, markup: 4 }, { min: 301, max: 307, markup: 3.95 }, { min: 308, max: 314, markup: 3.9 }, { min: 315, max: 321, markup: 3.85 }],
+    roundStep: 100,
+    opCostTiers: [
+      { difMin: 0, difMax: 1000, costo: 3000 }, { difMin: 1001, difMax: 1500, costo: 2800 },
+      { difMin: 1501, difMax: 2000, costo: 2600 }, { difMin: 2001, difMax: 2500, costo: 2400 },
+      { difMin: 2501, difMax: 3000, costo: 2200 }, { difMin: 3001, difMax: 3500, costo: 2000 },
+      { difMin: 3501, difMax: 4000, costo: 1800 }, { difMin: 4001, difMax: 4500, costo: 1600 },
+      { difMin: 4501, difMax: 5000, costo: 1400 }, { difMin: 5001, difMax: 5500, costo: 1200 },
+      { difMin: 5501, difMax: 6000, costo: 1000 }, { difMin: 6001, difMax: 7000, costo: 500 },
+      { difMin: 7001, difMax: 999999999, costo: 0 },
+    ],
+  };
+}
+function demoPrecioConCfg(costo, cfg) {
+  const c = Math.max(0, Number(costo) || 0);
+  let pct;
+  if (cfg.markupMode === 'rangos') {
+    const t = cfg.markupTiers.find(x => c >= x.min && c <= x.max) || cfg.markupTiers[cfg.markupTiers.length - 1];
+    pct = t.markup * 100;
+  } else {
+    const pts = [cfg.pricingCurve.p1, cfg.pricingCurve.p2, cfg.pricingCurve.p3];
+    const u = pts.map(p => Math.log(p.x)), v = pts.map(p => Math.log(p.y));
+    const M = u.map(x => [1, x, x * x]);
+    const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    const D = det(M);
+    const sub = (col) => det(M.map((row, i) => row.map((val, j) => (j === col ? v[i] : val)))) / D;
+    const a = sub(0), b = sub(1), cc = sub(2);
+    pct = Math.exp(a + b * Math.log(Math.max(1, c)) + cc * Math.log(Math.max(1, c)) ** 2);
+    pct = Math.min(Math.max(pct, cfg.pricingCurve.minPct), cfg.pricingCurve.maxPct || 1e9);
+  }
+  const base = c + c * pct / 100;
+  const paso = Number(cfg.roundStep) || 0;
+  return paso > 0 ? Math.ceil((base - Math.max(1e-6, base * 1e-9)) / paso) * paso : Math.round(base);
+}
 
 // ── Productos en modo demo (muestra del catálogo; el costo es inventado, solo para probar) ──
 const DB_PRODUCTS = 'tc_demo_productos';

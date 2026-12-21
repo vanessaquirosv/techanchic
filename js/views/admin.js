@@ -9,6 +9,7 @@ import { escapeHtml, toast } from '../modals.js';
 import { icon } from '../icons.js';
 import { parseHash } from '../route.js';
 import { renderAdminProductos } from './admin-productos.js';
+import { renderAdminPrecios } from './admin-precios.js';
 
 const ROLES = ['Usuario', 'Vendedor', 'Admin'];
 const ROL_DESCRIPCION = {
@@ -30,10 +31,9 @@ export async function renderAdmin(view) {
     return;
   }
 
-  if (parseHash().args[0] === 'productos') {
-    await renderAdminProductos(view);
-    return;
-  }
+  const seccion = parseHash().args[0];
+  if (seccion === 'productos') { await renderAdminProductos(view); return; }
+  if (seccion === 'precios') { await renderAdminPrecios(view); return; }
 
   view.innerHTML = `
     <div class="tc-fade-in">
@@ -153,6 +153,7 @@ export function menuAdmin(activa) {
   return `<nav class="mb-5 flex flex-wrap gap-2" aria-label="Administración">
     ${item('usuarios', '#/admin', 'Usuarios')}
     ${item('productos', '#/admin/productos', 'Productos')}
+    ${item('precios', '#/admin/precios', 'Precios')}
   </nav>`;
 }
 

@@ -47,6 +47,7 @@ export async function renderAdminProductos(view) {
       <nav class="mb-5 flex flex-wrap gap-2" aria-label="Administración">
         <a href="#/admin" class="tc-chip">Usuarios</a>
         <a href="#/admin/productos" class="tc-chip selected" aria-current="page">Productos</a>
+        <a href="#/admin/precios" class="tc-chip">Precios</a>
       </nav>
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
