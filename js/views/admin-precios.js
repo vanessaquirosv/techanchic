@@ -199,7 +199,7 @@ export async function renderAdminPrecios(view) {
   const pintarSalida = () => { const salida = $('#pcSalida'); if (salida) salida.innerHTML = htmlSalidaCurva(estado); };
   const pintarTodo = () => { pintarMetodo(); pintarTramos(); pintarSimulador(); };
 
-  // Métodos (los listeners van a esta vista, que se creá en cada entrada)
+  // Métodos (los listeners van a esta vista, que se crea en cada entrada)
   const raiz = view.querySelector('.tc-fade-in');
   raiz.addEventListener('click', (e) => {
     const modo = e.target.closest('[data-modo]');

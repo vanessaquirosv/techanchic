@@ -2,7 +2,7 @@
 // Tech & Chic — tarjeta de producto reutilizable (Inicio, Tienda,
 // relacionados). Toda la tarjeta lleva a la página del producto.
 // Una sola acción: "Agregar" (o "Elegir opciones" si hay varios
-// colores). La cantidad se elegí en la ficha o en el carrito.
+// colores). La cantidad se elige en la ficha o en el carrito.
 // ═══════════════════════════════════════════════════════════════
 import { addToCart } from './cart-state.js';
 import { toast, priceHtml, productImg, imgOrPlaceholder, escapeHtml } from './modals.js';
@@ -10,7 +10,7 @@ import { productHref } from './route.js';
 import { icon } from './icons.js';
 
 /**
- * Creá el elemento de una tarjeta de producto. Imagen cuadrada fija,
+ * Crea el elemento de una tarjeta de producto. Imagen cuadrada fija,
  * marca, nombre (máximo 2 líneas), precio y una acción. Solo una
  * insignia: -X% tiene prioridad sobre HOT.
  */
@@ -47,7 +47,7 @@ export function productCard(prod) {
     </div>`;
 
   card.querySelector('[data-add]').addEventListener('click', () => {
-    // con varios colores, se elegí en la página del producto
+    // con varios colores, se elige en la página del producto
     if (hasOptions) { location.hash = href; return; }
     addToCart(prod.code, 1, colors[0]?.name || '');
     toast(`${prod.name} agregado al carrito`, 'success');

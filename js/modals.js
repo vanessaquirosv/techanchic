@@ -94,7 +94,7 @@ export function imgOrPlaceholder(src, cls, alt = '') {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// Reseñas de un producto (las usá la página de producto)
+// Reseñas de un producto (las usa la página de producto)
 // root debe contener #pmRating, #pmReviewsList y #pmReviewForm.
 // Regla (decidida por el dueño): solo clientes con cuenta que compraron
 // el producto pueden comentar; los invitados ven las reseñas y un aviso.
@@ -196,7 +196,7 @@ export async function loadReviews(prod, root) {
   // Formulario: solo para quien puede comentar
   const session = getSession();
   if (!session?.user) {
-    formWrap.innerHTML = `<p class="text-sm text-neutral-300">Para comentar necesitas una cuenta y haber comprado este producto. Podés seguir comprando como invitado.</p>`;
+    formWrap.innerHTML = `<p class="text-sm text-neutral-300">Para comentar necesitas una cuenta y haber comprado este producto. Puedes seguir comprando como invitado.</p>`;
     return;
   }
   if (!(await canReviewProduct(prod.code))) {
