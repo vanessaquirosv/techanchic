@@ -1,9 +1,9 @@
 // ═══════════════════════════════════════════════════════════════
 // Tech & Chic — vista Tienda
-// Se recorre por departamentos (barra del header) y subdepartamentos
+// Se recorré por departamentos (barra del header) y subdepartamentos
 // (fichas bajo el título). Marca, precio y orden son filtros extra.
 // Todo vive en la URL (#/tienda?dep=…&sub=…&q=…&marca=…&p=…), así
-// cualquier vista se comparte, se recarga o se vuelve con "atrás".
+// cualquier vista se comparte, se recarga o se volvé con "atrás".
 // Paginación 5-50 por página arriba y abajo (requisito del cliente).
 // ═══════════════════════════════════════════════════════════════
 import { loadCatalog, catalogCategories, deptIcon } from '../catalog.js';
@@ -389,7 +389,7 @@ export async function renderStore(view) {
     return list;
   }
 
-  /** Arriba (compacta en el celular) y abajo (completa). */
+  /** Arriba (compacta en el celular) y abajo (completá). */
   function paginationBar(list, totalPages, { top }) {
     const start = list.length ? (state.page - 1) * state.pageSize + 1 : 0;
     const end = Math.min(list.length, state.page * state.pageSize);
@@ -451,7 +451,7 @@ export async function renderStore(view) {
     if (state.q) actions.push(`<a href="${state.dep ? storeHref({ dep: state.dep }) : '#/tienda'}" class="tc-btn-ghost !text-sm">Ver ${state.dep ? `todo ${escapeHtml(state.dep)}` : 'toda la tienda'}</a>`);
     $('[data-empty-actions]').innerHTML = actions.join('');
     $('[data-empty-hint]').textContent = state.q
-      ? 'Prueba con otra palabra, revisa la ortografía o busca en todos los departamentos.'
+      ? 'Prueba con otra palabra, revisá la ortografía o buscá en todos los departamentos.'
       : 'Prueba quitando algún filtro.';
   }
 
@@ -481,7 +481,7 @@ export async function renderStore(view) {
     $$('[data-results]').forEach(el => { el.textContent = String(list.length); });
     syncUrl();
     if (scrollTop) {
-      // al cambiar de página se vuelve al inicio de los resultados, no al tope de la página
+      // al cambiar de página se volvé al inicio de los resultados, no al tope de la página
       const y = $('#stTopBar').getBoundingClientRect().top + window.scrollY
         - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tc-header-h')) || 0) - 70;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });

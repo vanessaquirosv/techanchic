@@ -46,7 +46,7 @@ function renderAuthArea() {
   if (!session?.user) {
     area.innerHTML = `
       <button type="button" id="btnLogin" class="tc-btn-ghost !text-[0.83rem]">Iniciar sesión</button>
-      <button type="button" id="btnRegister" class="tc-btn-ghost !text-[0.83rem] !text-neutral-300" title="Opcional: guarda tus compras y comenta los productos que compraste">Crear cuenta</button>`;
+      <button type="button" id="btnRegister" class="tc-btn-ghost !text-[0.83rem] !text-neutral-300" title="Opcional: guardá tus compras y comenta los productos que compraste">Crear cuenta</button>`;
     area.querySelector('#btnLogin').addEventListener('click', openLoginModal);
     area.querySelector('#btnRegister').addEventListener('click', openRegisterModal);
     return;
@@ -119,7 +119,7 @@ export function openAccountSheet() {
     const { overlay, close } = openModal(`
       <div class="pt-2 text-center">
         <h2 class="font-serif text-2xl font-semibold text-white">Tu cuenta</h2>
-        <p class="mt-2 text-sm text-neutral-400">Es opcional: puedes comprar sin cuenta. Con ella ves todas tus compras y puedes comentar los productos que ya recibiste.</p>
+        <p class="mt-2 text-sm text-neutral-400">Es opcional: podés comprar sin cuenta. Con ella ves todas tus compras y podés comentar los productos que ya recibiste.</p>
         <div class="mt-6 flex flex-col gap-3">
           <button type="button" data-go="login" class="tc-btn-primary w-full">Iniciar sesión</button>
           <button type="button" data-go="register" class="tc-btn-secondary w-full">Crear cuenta</button>
@@ -170,7 +170,7 @@ async function doLogout() {
   // La sesión local se borra siempre: aunque el servidor no responda, la cuenta debe cerrarse aquí.
   try { await api('logout'); } catch { /* sin conexión: igual se cierra la sesión local */ }
   clearSession();
-  toast('Sesión cerrada. ¡Vuelve pronto!');
+  toast('Sesión cerrada. ¡Volvé pronto!');
 }
 
 // ── Modal: iniciar sesión ───────────────────────────────────────
@@ -191,7 +191,7 @@ export function openLoginModal() {
         <button type="submit" class="tc-btn-primary w-full" id="liBtn">Entrar</button>
       </form>
       <p class="mt-4 text-center text-sm text-neutral-400">
-        ¿No tienes cuenta? <button type="button" id="liToRegister" class="text-fuchsia-300 hover:underline font-medium">Regístrate</button>
+        ¿No tenés cuenta? <button type="button" id="liToRegister" class="text-fuchsia-300 hover:underline font-medium">Regístrate</button>
       </p>
     </div>`);
 
@@ -225,7 +225,7 @@ export function openRegisterModal() {
   const { overlay, close } = openModal(`
     <div class="pt-2">
       <h2 class="font-serif text-2xl font-semibold text-white text-center">Crear cuenta</h2>
-      <p class="mt-1.5 text-center text-xs text-neutral-400">Opcional — siempre puedes comprar sin cuenta.</p>
+      <p class="mt-1.5 text-center text-xs text-neutral-400">Opcional — siempre podés comprar sin cuenta.</p>
       <form id="regForm" class="mt-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -253,7 +253,7 @@ export function openRegisterModal() {
         <button type="submit" class="tc-btn-primary w-full" id="rgBtn">Crear mi cuenta</button>
       </form>
       <p class="mt-4 text-center text-sm text-neutral-400">
-        ¿Ya tienes cuenta? <button type="button" id="rgToLogin" class="text-fuchsia-300 hover:underline font-medium">Inicia sesión</button>
+        ¿Ya tenés cuenta? <button type="button" id="rgToLogin" class="text-fuchsia-300 hover:underline font-medium">Iniciá sesión</button>
       </p>
     </div>`);
 

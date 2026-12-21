@@ -21,7 +21,7 @@ export async function renderOrders(view) {
       <section class="tc-panel p-5 sm:p-6">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Rastrear mi compra</h2>
         <p class="mt-1.5 text-sm text-neutral-400">
-          Ingresa el código que recibiste al ordenar (por ejemplo <span class="font-mono text-neutral-300">TC-A1B2C3</span>) para ver el estado de tu pedido. Lo encuentras en el mensaje de WhatsApp o Instagram que generaste al ordenar.
+          Ingresá el código que recibiste al ordenar (por ejemplo <span class="font-mono text-neutral-300">TC-A1B2C3</span>) para ver el estado de tu pedido. Lo encontrás en el mensaje de WhatsApp o Instagram que generaste al ordenar.
         </p>
         <form id="lookupForm" class="mt-4 flex flex-col sm:flex-row gap-2.5">
           <input id="lookupCode" class="tc-input flex-1 font-mono uppercase tracking-wider" placeholder="TC-______" maxlength="12" autocomplete="off">
@@ -45,7 +45,7 @@ export async function renderOrders(view) {
         ` : `
           <div class="tc-panel p-5 text-center">
             <p class="text-sm text-neutral-400">
-              ${icon('info', 'h-4 w-4 inline -mt-0.5 mr-1 text-violet-300')} Con una cuenta puedes ver aquí <span class="text-neutral-200">todas tus compras</span> sin necesidad de guardar códigos.
+              ${icon('info', 'h-4 w-4 inline -mt-0.5 mr-1 text-violet-300')} Con una cuenta podés ver aquí <span class="text-neutral-200">todas tus compras</span> sin necesidad de guardar códigos.
             </p>
             <button type="button" id="ordersLoginBtn" class="tc-btn-secondary mt-3">Iniciar sesión</button>
           </div>
@@ -88,7 +88,7 @@ export async function renderOrders(view) {
       const out = await api('getMyOrders');
       if (!wrap.isConnected) return;
       if (!out.orders.length) {
-        wrap.innerHTML = '<p class="text-sm text-neutral-400 text-center py-6">Todavía no tienes compras registradas con tu cuenta.</p>';
+        wrap.innerHTML = '<p class="text-sm text-neutral-400 text-center py-6">Todavía no tenés compras registradas con tu cuenta.</p>';
       } else {
         wrap.innerHTML = '';
         out.orders.forEach(o => wrap.appendChild(orderCard(o)));

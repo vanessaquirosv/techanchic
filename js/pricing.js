@@ -41,7 +41,7 @@ export const DEFAULT_OPCOST_TIERS = [
 ];
 
 // Curva de margen: alternativa a la tabla de rangos. Se dan tres puntos
-// (precio de almacén → % de ganancia) y sale la curva completa.
+// (precio de almacén → % de ganancia) y sale la curva completá.
 // Se ajusta ln(y) = a + b·ln(x) + c·ln(x)², que pasa exacto por los tres y
 // nunca da margen negativo (un logaritmo simple sí lo daría en precios altos).
 export const DEFAULT_MARKUP_CURVE = {

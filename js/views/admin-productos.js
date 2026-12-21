@@ -1,8 +1,8 @@
 // ═══════════════════════════════════════════════════════════════
 // Tech & Chic — Administración de productos (Fase B)
-// Solo para Admin. Lista, busca, filtra y edita productos.
+// Solo para Admin. Lista, buscá, filtra y edita productos.
 // Muestra precio de almacén, precio de venta y ganancia del producto.
-// El servidor vuelve a validar todo y calcula el precio de venta.
+// El servidor volvé a validar todo y calcula el precio de venta.
 // ═══════════════════════════════════════════════════════════════
 import { api, getSession } from '../api.js';
 import { escapeHtml, toast, imgOrPlaceholder } from '../modals.js';
@@ -170,7 +170,7 @@ function fila(p) {
           <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
             <div><p class="text-neutral-400">Almacén</p><p class="font-semibold text-neutral-200">${colones(p.almacen)}</p></div>
             <div><p class="text-neutral-400">Venta</p><p class="font-semibold text-neutral-200">${colones(p.price)}</p></div>
-            <div><p class="text-neutral-400">Ganancia</p><p class="font-semibold ${ganancia > 0 ? 'text-emerald-300' : 'text-red-300'}">${colones(ganancia)}</p></div>
+            <div><p class="text-neutral-400">Ganancia (venta − almacén)</p><p class="font-semibold ${ganancia > 0 ? 'text-emerald-300' : 'text-red-300'}">${colones(ganancia)}</p></div>
           </div>
         </div>
         <span class="shrink-0 self-start rounded-full border px-2 py-0.5 text-xs font-semibold ${estado[1]}">${estado[0]}</span>

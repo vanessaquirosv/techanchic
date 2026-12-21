@@ -238,7 +238,7 @@ function openTerms() {
         <p><span class="text-neutral-200 font-medium">3. Precios.</span> Los precios están expresados en colones costarricenses (₡) e incluyen el margen de servicio. El costo operativo del pedido se muestra en el carrito antes de ordenar.</p>
         <p><span class="text-neutral-200 font-medium">4. Entregas.</span> Los tiempos de entrega se coordinan directamente con cada cliente. La etapa de recepción de productos puede tardar entre 1 y 2 días hábiles.</p>
         <p><span class="text-neutral-200 font-medium">5. Datos personales.</span> Los datos que nos compartes (nombre, contacto, dirección) se usan únicamente para gestionar tus pedidos y nunca se comparten con terceros.</p>
-        <p><span class="text-neutral-200 font-medium">6. Cuentas.</span> Crear una cuenta es opcional. Puedes solicitar la modificación o eliminación de tu información escribiéndonos por WhatsApp o Instagram.</p>
+        <p><span class="text-neutral-200 font-medium">6. Cuentas.</span> Crear una cuenta es opcional. Podés solicitar la modificación o eliminación de tu información escribiéndonos por WhatsApp o Instagram.</p>
       </div>
     </div>`);
 }

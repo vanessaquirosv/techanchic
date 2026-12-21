@@ -26,7 +26,7 @@ export function driveImageUrl(idOrUrl, width = 800) {
     // Extraer FILE_ID de links de Drive conocidos
     const m = s.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);
     if (m) return `https://lh3.googleusercontent.com/d/${m[1]}=w${width}`;
-    return s; // URL normal (http) — se usa tal cual
+    return s; // URL normal (http) — se usá tal cual
   }
   return `https://lh3.googleusercontent.com/d/${s}=w${width}`;
 }

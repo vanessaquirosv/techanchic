@@ -214,7 +214,7 @@ function renderMissing(view, cat, code) {
   document.title = `${gone?.name || 'Producto no disponible'} — Tech & Chic`;
 
   const ask = gone
-    ? `Hola, me interesa "${gone.name}" (código ${code}). ¿Saben cuándo vuelve a estar disponible?`
+    ? `Hola, me interesa "${gone.name}" (código ${code}). ¿Saben cuándo volvé a estar disponible?`
     : `Hola, busco el producto con código ${code} que vi en Tech & Chic. ¿Lo tienen disponible?`;
   const img = gone?.img ? driveImageUrl(gone.img, 640) : '';
 

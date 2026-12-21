@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 // Tech & Chic — carga del catálogo
 // Fuente: data/catalog.json (publicado en GitHub Pages). Se actualiza
-// con un push al repo. Si no se puede leer, usa el catálogo demo local.
+// con un push al repo. Si no se puede leer, usá el catálogo demo local.
 // El catálogo público NUNCA lleva el campo `almacen` (costo).
 // ═══════════════════════════════════════════════════════════════
 import { TC_CONFIG } from './tc-config.js';
@@ -52,7 +52,7 @@ async function doLoad() {
   }
 }
 
-/** Categorías presentes (usa la lista publicada; completa con las de productos). */
+/** Categorías presentes (usá la lista publicada; completá con las de productos). */
 export function catalogCategories(cat) {
   const list = (cat.categories || []).map(c => ({ name: c.name, subs: [...(c.subs || [])] }));
   const byName = new Map(list.map(c => [c.name, c]));

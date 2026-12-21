@@ -2,7 +2,7 @@
 // Tech & Chic — cliente del backend (Google Apps Script)
 // Si TC_CONFIG.appsScriptUrl está vacío se activa un MODO DEMO
 // local (todo se guarda en este navegador) para poder probar la
-// página completa sin infraestructura.
+// página completá sin infraestructura.
 // ═══════════════════════════════════════════════════════════════
 import { isDemoBackend } from './demo.js';
 export { isDemoBackend };
@@ -61,7 +61,7 @@ export async function api(action, data = {}) {
       body: JSON.stringify({ action, token: session?.token || '', data }),
     });
   } catch {
-    throw new Error('No pudimos conectar. Revisa tu internet e intenta de nuevo.');
+    throw new Error('No pudimos conectar. Revisá tu internet e intenta de nuevo.');
   }
   if (!res.ok) throw new Error('Algo salió mal de nuestro lado. Intenta de nuevo en unos minutos.');
   const out = await res.json().catch(() => null);
@@ -157,7 +157,7 @@ const normTxt = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[
 function rolOf(u) { return ROLES.includes(u?.rol) ? u.rol : 'Usuario'; }
 function requireDemoRol(users, roles) {
   const actor = currentMockUser(users);
-  if (!actor) throw new Error('Sesión expirada. Inicia sesión de nuevo.');
+  if (!actor) throw new Error('Tu sesión venció. Iniciá sesión de nuevo para seguir.');
   if (!roles.includes(rolOf(actor))) throw new Error('No tenés permiso para esta acción.');
   return actor;
 }
@@ -178,7 +178,7 @@ async function mockApi(action, data) {
 
     case 'createOrder': {
       const items = await resolveItems(data.items);
-      if (!items.length) throw new Error('Tu carrito está vacío. Agrega productos para ordenar.');
+      if (!items.length) throw new Error('Tu carrito está vacío. Agregá productos para ordenar.');
       const q = quoteFromItems(items);
       let code;
       do { code = 'TC-' + randCode(6); } while (orders[code]);
@@ -210,13 +210,13 @@ async function mockApi(action, data) {
     case 'getOrder': {
       const code = String(data.code || '').trim().toUpperCase();
       const order = orders[code];
-      if (!order) throw new Error('No encontramos una compra con ese código. Revisa que esté completo, por ejemplo TC-A1B2C3.');
+      if (!order) throw new Error('No encontramos una compra con ese código. Revisá que esté completo, por ejemplo TC-A1B2C3.');
       return { ok: true, order };
     }
 
     case 'getMyOrders': {
       const user = currentMockUser(users);
-      if (!user) throw new Error('Sesión expirada. Inicia sesión de nuevo.');
+      if (!user) throw new Error('Tu sesión venció. Iniciá sesión de nuevo para seguir.');
       const mine = Object.values(orders)
         .filter(o => o.buyer?.userId === user.id)
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -226,12 +226,12 @@ async function mockApi(action, data) {
     // ── Cuentas ──
     case 'register': {
       const { usuario, nombre, email, password } = data;
-      if (!usuario || !nombre || !email || !password) throw new Error('Faltan datos: completa nombre, usuario, correo y contraseña.');
+      if (!usuario || !nombre || !email || !password) throw new Error('Faltan datos: completá nombre, usuario, correo y contraseña.');
       if (password.length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.');
       const uNorm = usuario.trim().toLowerCase();
       const eNorm = email.trim().toLowerCase();
       if (Object.values(users).some(u => u.usuario.toLowerCase() === uNorm)) throw new Error('Ese nombre de usuario ya está en uso. Prueba con otro.');
-      if (Object.values(users).some(u => u.email.toLowerCase() === eNorm)) throw new Error('Ya hay una cuenta con ese correo. ¿Quieres iniciar sesión?');
+      if (Object.values(users).some(u => u.email.toLowerCase() === eNorm)) throw new Error('Ya hay una cuenta con ese correo. ¿Querés iniciar sesión?');
       const id = 'U' + Date.now().toString(36);
       const salt = randCode(8);
       const user = {
@@ -252,9 +252,9 @@ async function mockApi(action, data) {
       const idNorm = String(data.id || '').trim().toLowerCase();
       const user = Object.values(users).find(u =>
         u.email.toLowerCase() === idNorm || u.usuario.toLowerCase() === idNorm);
-      if (!user) throw new Error('Revisa tu usuario o correo y tu contraseña.');
+      if (!user) throw new Error('Revisá tu usuario o correo y tu contraseña.');
       const hash = await sha256(user.salt + (data.password || ''));
-      if (hash !== user.hash) throw new Error('Revisa tu usuario o correo y tu contraseña.');
+      if (hash !== user.hash) throw new Error('Revisá tu usuario o correo y tu contraseña.');
       user.token = 'tok_' + randCode(20);
       dbWrite(DB_USERS, users);
       setSession(user.token, publicUser(user));
@@ -270,7 +270,7 @@ async function mockApi(action, data) {
 
     case 'updateProfile': {
       const user = currentMockUser(users);
-      if (!user) throw new Error('Sesión expirada. Inicia sesión de nuevo.');
+      if (!user) throw new Error('Tu sesión venció. Iniciá sesión de nuevo para seguir.');
       const { field, value } = data;
       if (field === 'usuario') {
         const v = String(value || '').trim();
@@ -283,9 +283,9 @@ async function mockApi(action, data) {
         user.nombre = String(value).trim();
       } else if (field === 'email') {
         const v = String(value || '').trim();
-        if (!/.+@.+\..+/.test(v)) throw new Error('Escribe un correo válido, por ejemplo nombre@correo.com.');
+        if (!/.+@.+\..+/.test(v)) throw new Error('Escribí un correo válido, por ejemplo nombre@correo.com.');
         if (Object.values(users).some(u => u.id !== user.id && u.email.toLowerCase() === v.toLowerCase()))
-          throw new Error('Ya hay una cuenta con ese correo. ¿Quieres iniciar sesión?');
+          throw new Error('Ya hay una cuenta con ese correo. ¿Querés iniciar sesión?');
         user.email = v;
       } else if (field === 'direccion') {
         user.direccion = String(value || '').trim();
@@ -301,7 +301,7 @@ async function mockApi(action, data) {
 
     case 'changePassword': {
       const user = currentMockUser(users);
-      if (!user) throw new Error('Sesión expirada. Inicia sesión de nuevo.');
+      if (!user) throw new Error('Tu sesión venció. Iniciá sesión de nuevo para seguir.');
       const curHash = await sha256(user.salt + (data.current || ''));
       if (curHash !== user.hash) throw new Error('La contraseña actual no es correcta.');
       if (!data.next || data.next.length < 6) throw new Error('La nueva contraseña debe tener al menos 6 caracteres.');
@@ -322,14 +322,14 @@ async function mockApi(action, data) {
 
     case 'getCart': {
       const user = currentMockUser(users);
-      if (!user) throw new Error('Sesión expirada.');
+      if (!user) throw new Error('Tu sesión venció. Iniciá sesión de nuevo para seguir.');
       return { ok: true, items: user.cart || [] };
     }
 
     // ── Reseñas ──
     case 'addReview': {
       const user = currentMockUser(users);
-      if (!user) throw new Error('Inicia sesión para comentar. Solo comentan clientes con un pedido entregado.');
+      if (!user) throw new Error('Iniciá sesión para comentar. Solo comentan clientes con un pedido entregado.');
       const stars = Math.max(1, Math.min(5, Number(data.stars) || 0));
       const list = reviews[data.productCode] || [];
       const existing = list.find(r => r.userId === user.id);
@@ -608,5 +608,5 @@ export async function seedDemoData() {
   if (!getSession()) setSession(DEMO_TOKEN, publicUser(tester));
 }
 
-/** ¿Hay sesión de demo activa? (la usa el aviso visible). */
+/** ¿Hay sesión de demo activa? (la usá el aviso visible). */
 export function isDemoSession() { return getSession()?.token === DEMO_TOKEN; }

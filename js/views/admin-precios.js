@@ -199,7 +199,7 @@ export async function renderAdminPrecios(view) {
   const pintarSalida = () => { const salida = $('#pcSalida'); if (salida) salida.innerHTML = htmlSalidaCurva(estado); };
   const pintarTodo = () => { pintarMetodo(); pintarTramos(); pintarSimulador(); };
 
-  // Métodos (los listeners van a esta vista, que se crea en cada entrada)
+  // Métodos (los listeners van a esta vista, que se creá en cada entrada)
   const raiz = view.querySelector('.tc-fade-in');
   raiz.addEventListener('click', (e) => {
     const modo = e.target.closest('[data-modo]');
@@ -331,7 +331,7 @@ function htmlSalidaCurva(cfg) {
     <div class="mt-3">${graficaCurva(cfg)}</div>
     <div class="mt-4 max-h-64 overflow-y-auto rounded-xl border border-violet-500/15">
       <div class="grid grid-cols-3 bg-violet-500/10 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-violet-300">
-        <span>Precio de almacén</span><span class="text-right">Ganancia</span><span class="text-right">Precio de venta</span>
+        <span>Precio de almacén</span><span class="text-right">Ganancia sobre almacén (%)</span><span class="text-right">Precio de venta</span>
       </div>
       ${muestra.map(m => `
         <div class="grid grid-cols-3 border-t border-violet-500/10 px-3 py-2 text-sm">

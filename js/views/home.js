@@ -16,17 +16,17 @@ const STEPS = [
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.34-4.34M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>`,
     title: '1 · Explora',
-    text: 'Recorre los departamentos o usa el buscador y descubre lo que te encanta.',
+    text: 'Recorre los departamentos o usá el buscador y descubrí lo que te encanta.',
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2 5h14M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>`,
-    title: '2 · Agrega al carrito',
+    title: '2 · Agregá al carrito',
     text: 'Elige color y cantidad. No necesitas crear una cuenta para comprar.',
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-8.6 6.4L3 21l.6-3.4A9 9 0 1 1 7.4 20.4Z"/></svg>`,
-    title: '3 · Ordena por WhatsApp o Instagram',
-    text: 'Desde el carrito se genera tu mensaje automático con el código de tu orden.',
+    title: '3 · Ordená por WhatsApp o Instagram',
+    text: 'Desde el carrito se genera tu mensaje automático con el código de tu compra.',
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
@@ -41,10 +41,10 @@ export async function renderHome(view) {
       <!-- Hero -->
       <section class="text-center pt-4 pb-6 sm:pt-6 sm:pb-8">
         <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-violet-300">
-          Tecnología y accesorios, pagas por SINPE.
+          Tecnología y accesorios, pagás por SINPE.
         </h1>
         <p class="mt-4 max-w-xl mx-auto text-neutral-300 leading-relaxed text-sm sm:text-base [text-wrap:balance]">
-          Sin cuenta y sin tarjeta. Eliges lo que quieres, nos escribes por WhatsApp y te confirmamos disponibilidad antes de cobrar. Cambio si el producto llega dañado.
+          Sin cuenta y sin tarjeta. Eliges lo que querés, nos escribís por WhatsApp y te confirmamos disponibilidad antes de cobrar. Cambio si el producto llega dañado.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a href="#/tienda" class="tc-btn-primary">Ver productos</a>
@@ -91,7 +91,7 @@ export async function renderHome(view) {
             </li>`).join('')}
         </ol>
         <div class="mt-6 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed text-neutral-300">
-          <p><span class="font-medium text-neutral-100">Dos formas de seguir tu compra:</span> rastréala con el código de tu orden, o crea una cuenta (opcional) para ver todas tus compras y comentar los productos que ya recibiste.</p>
+          <p><span class="font-medium text-neutral-100">Dos formas de seguir tu compra:</span> rastréala con el código de tu compra, o creá una cuenta (opcional) para ver todas tus compras y comentar los productos que ya recibiste.</p>
         </div>
       </section>
 
