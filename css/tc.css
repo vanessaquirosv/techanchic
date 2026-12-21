@@ -661,16 +661,24 @@ body {
    Barra de filtros de Tienda
    ═══════════════════════════════════════════════════════════════ */
 .tc-filterbar {
-  position: sticky;
-  top: var(--tc-header-h, 4rem);   /* justo bajo el header, mida lo que mida */
-  z-index: 25;
+  /* En celular la barra se desplaza con la página: fijarla ocupaba casi la mitad de la pantalla. */
+  position: relative;
+  z-index: 5;
   margin: 0 -1rem 0.75rem;
   padding: 0.6rem 1rem;
-  background: rgba(10, 10, 11, 0.92);
-  backdrop-filter: blur(10px);
+  background: #0a0a0b;
   border-bottom: 1px solid rgba(139, 92, 246, 0.14);
 }
 @media (min-width: 640px) { .tc-filterbar { margin-left: -1.5rem; margin-right: -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; } }
+/* En escritorio sí queda fija, justo bajo el encabezado */
+@media (min-width: 1024px) {
+  .tc-filterbar {
+    position: sticky;
+    top: var(--tc-header-h, 4rem);
+    background: rgba(10, 10, 11, 0.92);
+    backdrop-filter: blur(10px);
+  }
+}
 
 .tc-filter-trigger {
   display: inline-flex;
