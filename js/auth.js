@@ -59,7 +59,6 @@ function renderAuthArea() {
         ${avatarHtml(user)}
         <span class="hidden sm:flex flex-col items-start leading-tight">
           <span class="text-sm font-semibold text-neutral-100 max-w-[9rem] truncate">${escapeHtml(user.usuario)}</span>
-          <span id="miniLogout" class="text-xs text-neutral-400 hover:text-red-400 transition-colors">Cerrar sesión</span>
         </span>
         <svg class="h-3.5 w-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -72,24 +71,23 @@ function renderAuthArea() {
           <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.1a7.5 7.5 0 0 1 15 0A17 17 0 0 1 12 21.75c-2.68 0-5.22-.58-7.5-1.65Z"/></svg>
           Editar Perfil
         </button>
-        ${user.rol === 'Admin' ? `<button type="button" class="tc-dropdown-item" data-menu="admin">Usuarios y roles</button>` : ''}
+        ${user.rol === 'Admin' ? `<button type="button" class="tc-dropdown-item" data-menu="admin">
+          <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+          Usuarios y roles
+        </button>` : ''}
         <button type="button" class="tc-dropdown-item" data-menu="historial">
           <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7.5v9l-8 4.5-8-4.5v-9L12 3l8 4.5ZM12 12l8-4.5M12 12v9m0-9L4 7.5"/></svg>
           Historial de compras
         </button>
-        <div class="tc-divider my-1"></div>
-        <button type="button" class="tc-dropdown-item danger" data-menu="logout">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-7.5A2.25 2.25 0 0 0 3.75 5.25v13.5A2.25 2.25 0 0 0 6 21h7.5a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>
-          Cerrar sesión
-        </button>
       </div>
-    </div>`;
+    </div>
+    <button type="button" id="logoutBtn" class="tc-btn-ghost !text-[0.83rem] !text-neutral-300">Cerrar sesión</button>`;
 
   const menu = area.querySelector('#userMenu');
+  area.querySelector('#logoutBtn').addEventListener('click', doLogout);
   const userBtn = area.querySelector('#userBtn');
 
   userBtn.addEventListener('click', (e) => {
-    if (e.target.closest('#miniLogout')) { doLogout(); return; }
     menu.classList.toggle('hidden');
   });
   document.addEventListener('click', (e) => {
@@ -102,7 +100,6 @@ function renderAuthArea() {
     if (item.dataset.menu === 'perfil') openEditProfileModal();
     else if (item.dataset.menu === 'historial') { location.hash = '#/compras'; }
     else if (item.dataset.menu === 'admin') { location.hash = '#/admin'; }
-    else if (item.dataset.menu === 'logout') doLogout();
   });
 }
 
