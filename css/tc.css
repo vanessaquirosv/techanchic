@@ -1161,3 +1161,25 @@ html { -webkit-tap-highlight-color: transparent; }
   -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
           mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
 }
+
+/* ── Fase 3 · departamentos compactos: ícono, nombre y conteo en una fila ── */
+.tc-dept-tile.tc-dept-row {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  min-width: 0;
+}
+.tc-dept-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: rgba(124, 58, 237, 0.14);
+  color: var(--tc-accent-title);
+}
+@media (min-width: 640px) { .tc-dept-tile.tc-dept-row { padding: 0.9rem 1rem; } }

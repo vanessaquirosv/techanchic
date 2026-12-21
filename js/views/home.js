@@ -73,7 +73,7 @@ export async function renderHome(view) {
           </div>
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
         </div>
-        <div id="homeDeptsGrid" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+        <div id="homeDeptsGrid" class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"></div>
       </section>
 
       <!-- Cómo comprar -->
@@ -139,10 +139,12 @@ export async function renderHome(view) {
     view.querySelector('#homeDepts').classList.remove('hidden');
     const count = (name) => cat.products.filter(p => !p.combo && p.category === name).length;
     view.querySelector('#homeDeptsGrid').innerHTML = depts.map(d => `
-      <a href="${storeHref({ dep: d.name })}" class="tc-dept-tile">
-        <span class="text-violet-300" aria-hidden="true">${deptIcon(d.name, 'h-7 w-7')}</span>
-        <span class="mt-2 text-sm font-semibold text-neutral-100 leading-tight">${escapeHtml(d.name)}</span>
-        <span class="mt-0.5 text-xs text-neutral-400">${count(d.name)} ${count(d.name) === 1 ? "producto" : "productos"}</span>
+      <a href="${storeHref({ dep: d.name })}" class="tc-dept-tile tc-dept-row">
+        <span class="tc-dept-icon" aria-hidden="true">${deptIcon(d.name, 'h-5 w-5')}</span>
+        <span class="min-w-0">
+          <span class="block truncate text-sm font-semibold leading-tight text-neutral-100">${escapeHtml(d.name)}</span>
+          <span class="block text-xs text-neutral-400">${count(d.name)} ${count(d.name) === 1 ? 'producto' : 'productos'}</span>
+        </span>
       </a>`).join('');
   }
 
