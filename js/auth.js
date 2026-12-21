@@ -72,6 +72,7 @@ function renderAuthArea() {
           <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.1a7.5 7.5 0 0 1 15 0A17 17 0 0 1 12 21.75c-2.68 0-5.22-.58-7.5-1.65Z"/></svg>
           Editar Perfil
         </button>
+        ${user.rol === 'Admin' ? `<button type="button" class="tc-dropdown-item" data-menu="admin">Usuarios y roles</button>` : ''}
         <button type="button" class="tc-dropdown-item" data-menu="historial">
           <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7.5v9l-8 4.5-8-4.5v-9L12 3l8 4.5ZM12 12l8-4.5M12 12v9m0-9L4 7.5"/></svg>
           Historial de compras
@@ -100,6 +101,7 @@ function renderAuthArea() {
     menu.classList.add('hidden');
     if (item.dataset.menu === 'perfil') openEditProfileModal();
     else if (item.dataset.menu === 'historial') { location.hash = '#/compras'; }
+    else if (item.dataset.menu === 'admin') { location.hash = '#/admin'; }
     else if (item.dataset.menu === 'logout') doLogout();
   });
 }
@@ -149,6 +151,7 @@ export function openAccountSheet() {
       <div class="mt-5 flex flex-col gap-1">
         <button type="button" class="tc-dropdown-item" data-go="perfil">Editar perfil</button>
         <button type="button" class="tc-dropdown-item" data-go="historial">Historial de compras</button>
+        ${user.rol === 'Admin' ? `<button type="button" class="tc-dropdown-item" data-go="admin">Usuarios y roles</button>` : ''}
         <button type="button" class="tc-dropdown-item hidden" data-install>Instalar la app</button>
         <div class="tc-divider my-1"></div>
         <button type="button" class="tc-dropdown-item danger" data-go="logout">Cerrar sesión</button>
@@ -160,6 +163,7 @@ export function openAccountSheet() {
     if (!go) return;
     close();
     if (go === 'perfil') openEditProfileModal();
+    else if (go === 'admin') { location.hash = '#/admin'; }
     else if (go === 'historial') location.hash = '#/compras';
     else if (go === 'logout') doLogout();
   });

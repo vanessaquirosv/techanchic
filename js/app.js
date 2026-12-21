@@ -19,6 +19,7 @@ const ROUTES = {
   producto: () => import('./views/product.js').then(m => m.renderProduct),
   carrito:  () => import('./views/cart.js').then(m => m.renderCart),
   compras:  () => import('./views/orders.js').then(m => m.renderOrders),
+  admin:    () => import('./views/admin.js').then(m => m.renderAdmin),   // Fase A: solo Admin
 };
 
 // pestaña del menú que se ilumina en cada ruta

@@ -142,7 +142,20 @@ function publicUser(u) {
   return {
     id: u.id, usuario: u.usuario, nombre: u.nombre, email: u.email,
     direccion: u.direccion || '', fotoUrl: u.fotoUrl || '',
+    rol: rolOf(u),
   };
+}
+
+// ── Roles (Fase A, réplica en demo de Roles.gs del servidor) ──
+const ROLES = ['Usuario', 'Vendedor', 'Admin'];
+const DB_ROLES_LOG = 'tc_demo_roles_log';
+const normTxt = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+function rolOf(u) { return ROLES.includes(u?.rol) ? u.rol : 'Usuario'; }
+function requireDemoRol(users, roles) {
+  const actor = currentMockUser(users);
+  if (!actor) throw new Error('Sesión expirada. Inicia sesión de nuevo.');
+  if (!roles.includes(rolOf(actor))) throw new Error('No tenés permiso para esta acción.');
+  return actor;
 }
 
 async function mockApi(action, data) {
@@ -332,6 +345,37 @@ async function mockApi(action, data) {
       return { ok: true, reviews: reviews[data.productCode] || [] };
     }
 
+    case 'webBuscarUsuarios': {
+      requireDemoRol(users, ['Admin']);
+      const q = normTxt(data.q);
+      if (!q) return { ok: true, usuarios: [], limite: 50 };
+      const list = Object.values(users)
+        .filter(u => [u.nombre, u.usuario, u.email].some(x => normTxt(x).includes(q)))
+        .slice(0, 50)
+        .map(u => ({ id: u.id, usuario: u.usuario, nombre: u.nombre, email: u.email, rol: rolOf(u), createdAt: u.createdAt || '' }));
+      return { ok: true, usuarios: list, limite: 50 };
+    }
+
+    case 'webCambiarRol': {
+      const actor = requireDemoRol(users, ['Admin']);
+      const nuevo = String(data.rol || '');
+      const target = Object.values(users).find(u => String(u.id) === String(data.userId));
+      if (!ROLES.includes(nuevo)) throw new Error('Rol inválido: ' + nuevo);
+      if (!target) throw new Error('Ese usuario ya no existe.');
+      if (target.id === actor.id && nuevo !== 'Admin') throw new Error('No podés quitarte tu propio rol de Admin. Pedíselo a otro Admin.');
+      const cantAdmins = Object.values(users).filter(u => rolOf(u) === 'Admin').length;
+      if (rolOf(target) === 'Admin' && nuevo !== 'Admin' && cantAdmins <= 1) throw new Error('No se puede quitar el último Admin del sistema.');
+      const anterior = rolOf(target);
+      if (anterior === nuevo) return { ok: true, userId: target.id, rol: nuevo, cambio: false };
+      target.rol = nuevo;
+      dbWrite(DB_USERS, users);
+      const log = dbRead(DB_ROLES_LOG);
+      const lista = Array.isArray(log.items) ? log.items : [];
+      lista.push({ at: new Date().toISOString(), byUserId: actor.id, userId: target.id, from: anterior, to: nuevo });
+      dbWrite(DB_ROLES_LOG, { items: lista });
+      return { ok: true, userId: target.id, rol: nuevo, cambio: true };
+    }
+
     default:
       throw new Error(`Acción desconocida: ${action}`);
   }
@@ -342,7 +386,7 @@ async function mockApi(action, data) {
 // 5 pedidos en distintos estados, y reseñas de ejemplo.
 // No es una cuenta real ni se guarda en ningún servidor.
 // ═══════════════════════════════════════════════════════════════
-const DEMO_SEED_KEY = 'tc_demo_seed_v1';
+const DEMO_SEED_KEY = 'tc_demo_seed_v2';
 const DEMO_TOKEN = 'demo-token-tester';
 
 /** Siembra los datos de demo una sola vez y deja la sesión simulada iniciada. */
@@ -354,9 +398,14 @@ export async function seedDemoData() {
   const tester = {
     id: 'demo-tester', usuario: 'tester', nombre: 'Cliente de prueba',
     email: 'prueba@demo.local', direccion: 'San José, Costa Rica (demo)',
-    token: DEMO_TOKEN, hash: await sha256('demo'), cart: [],
+    token: DEMO_TOKEN, hash: await sha256('demo'), cart: [], rol: 'Admin',
+    createdAt: new Date(now - 30 * day).toISOString(),
   };
-  const users = { 'demo-tester': tester };
+  const users = {
+    'demo-tester': tester,
+    'demo-vendedora': { id: 'demo-vendedora', usuario: 'vendedora', nombre: 'Carla Mora', email: 'carla@demo.local', direccion: '', token: 'demo-token-carla', hash: await sha256('demo'), cart: [], rol: 'Vendedor', createdAt: new Date(now - 20 * day).toISOString() },
+    'demo-ana': { id: 'demo-ana', usuario: 'ana', nombre: 'Ana Solís', email: 'ana.solis@demo.local', direccion: '', token: 'demo-token-ana', hash: await sha256('demo'), cart: [], createdAt: new Date(now - 10 * day).toISOString() },
+  };
 
   const plan = [
     { code: 'TC-DEM001', dias: 1, status: 'Pendiente de confirmación', items: [{ code: 'A3F91C02', color: 'Negro', qty: 1 }] },
