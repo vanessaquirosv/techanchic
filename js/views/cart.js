@@ -284,7 +284,7 @@ async function placeOrder(view, canal) {
 
     successModal(order, message, canal);
   } catch (err) {
-    toast(err.message || 'No se pudo crear la orden.', 'error');
+    toast(err.message || 'No pudimos crear tu orden. Tu carrito sigue igual; intenta de nuevo.', 'error');
     btn.disabled = false;
     btn.innerHTML = prevHtml;
     return;

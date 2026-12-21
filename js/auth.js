@@ -120,7 +120,7 @@ export function openAccountSheet() {
     const { overlay, close } = openModal(`
       <div class="pt-2 text-center">
         <h2 class="font-serif text-2xl font-semibold text-white">Tu cuenta</h2>
-        <p class="mt-2 text-sm text-neutral-400">Es opcional: puedes comprar sin cuenta. Con ella guardas tu carrito, tu historial y puedes dejar reseñas.</p>
+        <p class="mt-2 text-sm text-neutral-400">Es opcional: puedes comprar sin cuenta. Con ella ves todas tus compras y puedes comentar los productos que ya recibiste.</p>
         <div class="mt-6 flex flex-col gap-3">
           <button type="button" data-go="login" class="tc-btn-primary w-full">Iniciar sesión</button>
           <button type="button" data-go="register" class="tc-btn-secondary w-full">Crear cuenta</button>

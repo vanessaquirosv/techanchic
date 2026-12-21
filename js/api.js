@@ -52,15 +52,20 @@ export async function api(action, data = {}) {
   if (isDemoBackend()) return mockApi(action, data);
 
   const session = getSession();
-  const res = await fetch(TC_CONFIG.appsScriptUrl, {
-    method: 'POST',
-    // text/plain evita el preflight CORS con Apps Script
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action, token: session?.token || '', data }),
-  });
-  if (!res.ok) throw new Error(`Error de red (${res.status})`);
-  const out = await res.json();
-  if (!out || out.ok !== true) throw new Error(out?.error || 'Error del servidor');
+  let res;
+  try {
+    res = await fetch(TC_CONFIG.appsScriptUrl, {
+      method: 'POST',
+      // text/plain evita el preflight CORS con Apps Script
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, token: session?.token || '', data }),
+    });
+  } catch {
+    throw new Error('No pudimos conectar. Revisa tu internet e intenta de nuevo.');
+  }
+  if (!res.ok) throw new Error('Algo salió mal de nuestro lado. Intenta de nuevo en unos minutos.');
+  const out = await res.json().catch(() => null);
+  if (!out || out.ok !== true) throw new Error(out?.error || 'Algo salió mal de nuestro lado. Intenta de nuevo en unos minutos.');
   return out;
 }
 
@@ -156,7 +161,7 @@ async function mockApi(action, data) {
 
     case 'createOrder': {
       const items = await resolveItems(data.items);
-      if (!items.length) throw new Error('El carrito está vacío.');
+      if (!items.length) throw new Error('Tu carrito está vacío. Agrega productos para ordenar.');
       const q = quoteFromItems(items);
       let code;
       do { code = 'TC-' + randCode(6); } while (orders[code]);
@@ -188,7 +193,7 @@ async function mockApi(action, data) {
     case 'getOrder': {
       const code = String(data.code || '').trim().toUpperCase();
       const order = orders[code];
-      if (!order) throw new Error('No encontramos ninguna compra con ese código.');
+      if (!order) throw new Error('No encontramos una compra con ese código. Revisa que esté completo, por ejemplo TC-A1B2C3.');
       return { ok: true, order };
     }
 
@@ -204,12 +209,12 @@ async function mockApi(action, data) {
     // ── Cuentas ──
     case 'register': {
       const { usuario, nombre, email, password } = data;
-      if (!usuario || !nombre || !email || !password) throw new Error('Completa todos los campos.');
+      if (!usuario || !nombre || !email || !password) throw new Error('Faltan datos: completa nombre, usuario, correo y contraseña.');
       if (password.length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.');
       const uNorm = usuario.trim().toLowerCase();
       const eNorm = email.trim().toLowerCase();
-      if (Object.values(users).some(u => u.usuario.toLowerCase() === uNorm)) throw new Error('Ese nombre de usuario ya existe.');
-      if (Object.values(users).some(u => u.email.toLowerCase() === eNorm)) throw new Error('Ya existe una cuenta con ese email.');
+      if (Object.values(users).some(u => u.usuario.toLowerCase() === uNorm)) throw new Error('Ese nombre de usuario ya está en uso. Prueba con otro.');
+      if (Object.values(users).some(u => u.email.toLowerCase() === eNorm)) throw new Error('Ya hay una cuenta con ese correo. ¿Quieres iniciar sesión?');
       const id = 'U' + Date.now().toString(36);
       const salt = randCode(8);
       const user = {
@@ -230,9 +235,9 @@ async function mockApi(action, data) {
       const idNorm = String(data.id || '').trim().toLowerCase();
       const user = Object.values(users).find(u =>
         u.email.toLowerCase() === idNorm || u.usuario.toLowerCase() === idNorm);
-      if (!user) throw new Error('Usuario o contraseña incorrectos.');
+      if (!user) throw new Error('Revisa tu usuario o correo y tu contraseña.');
       const hash = await sha256(user.salt + (data.password || ''));
-      if (hash !== user.hash) throw new Error('Usuario o contraseña incorrectos.');
+      if (hash !== user.hash) throw new Error('Revisa tu usuario o correo y tu contraseña.');
       user.token = 'tok_' + randCode(20);
       dbWrite(DB_USERS, users);
       setSession(user.token, publicUser(user));
@@ -254,16 +259,16 @@ async function mockApi(action, data) {
         const v = String(value || '').trim();
         if (!v) throw new Error('El nombre de usuario no puede estar vacío.');
         if (Object.values(users).some(u => u.id !== user.id && u.usuario.toLowerCase() === v.toLowerCase()))
-          throw new Error('Ese nombre de usuario ya existe.');
+          throw new Error('Ese nombre de usuario ya está en uso. Prueba con otro.');
         user.usuario = v;
       } else if (field === 'nombre') {
         if (!String(value || '').trim()) throw new Error('El nombre no puede estar vacío.');
         user.nombre = String(value).trim();
       } else if (field === 'email') {
         const v = String(value || '').trim();
-        if (!/.+@.+\..+/.test(v)) throw new Error('Email inválido.');
+        if (!/.+@.+\..+/.test(v)) throw new Error('Escribe un correo válido, por ejemplo nombre@correo.com.');
         if (Object.values(users).some(u => u.id !== user.id && u.email.toLowerCase() === v.toLowerCase()))
-          throw new Error('Ya existe una cuenta con ese email.');
+          throw new Error('Ya hay una cuenta con ese correo. ¿Quieres iniciar sesión?');
         user.email = v;
       } else if (field === 'direccion') {
         user.direccion = String(value || '').trim();
@@ -307,7 +312,7 @@ async function mockApi(action, data) {
     // ── Reseñas ──
     case 'addReview': {
       const user = currentMockUser(users);
-      if (!user) throw new Error('Necesitas una cuenta para escribir reseñas.');
+      if (!user) throw new Error('Inicia sesión para comentar. Solo comentan clientes con un pedido entregado.');
       const stars = Math.max(1, Math.min(5, Number(data.stars) || 0));
       const list = reviews[data.productCode] || [];
       const existing = list.find(r => r.userId === user.id);
