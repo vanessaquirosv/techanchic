@@ -37,19 +37,18 @@ const STEPS = [
 
 export async function renderHome(view) {
   view.innerHTML = `
-    <div class="tc-fade-in">
+    <div>
       <!-- Hero -->
-      <section class="text-center pt-2 pb-8 sm:pt-4 sm:pb-10">
-        <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-violet-300 tc-hero-title">
+      <section class="text-center pt-4 pb-6 sm:pt-6 sm:pb-8">
+        <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-violet-300">
           Tecnología y accesorios, pagas por SINPE.
         </h1>
-        <p class="mt-3 text-violet-300/80 text-xs sm:text-sm uppercase tracking-[0.3em]">Tech &amp; Chic</p>
-        <p class="mt-5 max-w-xl mx-auto text-neutral-400 leading-relaxed text-sm sm:text-base">
+        <p class="mt-4 max-w-xl mx-auto text-neutral-300 leading-relaxed text-sm sm:text-base">
           Sin cuenta y sin tarjeta. Eliges lo que quieres, nos escribes por WhatsApp y te confirmamos disponibilidad antes de cobrar. Cambio si el producto llega dañado.
         </p>
-        <div class="mt-7 flex items-center justify-center gap-3">
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a href="#/tienda" class="tc-btn-primary">Ver productos</a>
-          <a href="#/compras" class="tc-btn-secondary">Rastrear mi compra</a>
+          <a href="#/compras" class="text-sm font-medium text-neutral-300 underline underline-offset-4 hover:text-fuchsia-300">Rastrear mi compra</a>
         </div>
       </section>
 
