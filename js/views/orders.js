@@ -19,7 +19,7 @@ export async function renderOrders(view) {
 
       <!-- Consulta por código -->
       <section class="tc-panel p-5 sm:p-6">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Consultar una compra</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Rastrear mi compra</h2>
         <p class="mt-1.5 text-sm text-neutral-400">
           Ingresa el código que recibiste al ordenar (por ejemplo <span class="font-mono text-neutral-300">TC-A1B2C3</span>) para ver el estado de tu pedido. Lo encuentras en el mensaje de WhatsApp o Instagram que generaste al ordenar.
         </p>
