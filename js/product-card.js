@@ -5,6 +5,7 @@
 import { addToCart } from './cart-state.js';
 import { toast, priceHtml, productImg, imgOrPlaceholder, escapeHtml } from './modals.js';
 import { productHref } from './route.js';
+import { icon } from './icons.js';
 
 /**
  * Crea el elemento de una tarjeta de producto con selector de
@@ -19,20 +20,20 @@ export function productCard(prod) {
   const href = productHref(prod.code);
 
   card.innerHTML = `
-    ${prod.hot ? '<span class="tc-badge-hot">🔥 Hot</span>' : ''}
+    ${prod.hot ? '<span class="tc-badge-hot">' + icon('flame', 'h-3 w-3') + 'Hot</span>' : ''}
     ${prod.discountPct > 0 ? `<span class="tc-badge-promo">-${prod.discountPct}%</span>` : ''}
     <a href="${href}" class="block" tabindex="-1" aria-hidden="true">
       ${imgOrPlaceholder(productImg(prod), 'w-full', prod.name)}
     </a>
     <div class="flex flex-col flex-1 p-3 sm:p-4">
-      <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-violet-400/70 truncate">${escapeHtml(prod.brand || '')}</p>
+      <p class="text-xs sm:text-xs uppercase tracking-wider text-violet-300 truncate">${escapeHtml(prod.brand || '')}</p>
       <a href="${href}" class="mt-0.5 text-[0.8rem] sm:text-sm font-semibold text-neutral-100 leading-snug hover:text-fuchsia-300 transition-colors line-clamp-2">
         ${escapeHtml(prod.name)}
       </a>
       ${colors.length ? `
         <div class="mt-2 flex items-center gap-1.5">
           ${colors.slice(0, 5).map(c => `<span class="inline-block h-3.5 w-3.5 rounded-full border border-white/20" title="${escapeHtml(c.name)}" style="background:${c.hex || '#666'}"></span>`).join('')}
-          ${colors.length > 5 ? `<span class="text-[10px] text-neutral-500">+${colors.length - 5}</span>` : ''}
+          ${colors.length > 5 ? `<span class="text-xs text-neutral-400">+${colors.length - 5}</span>` : ''}
         </div>` : ''}
       <div class="mt-2">${priceHtml(prod, { size: 'text-base sm:text-lg' })}</div>
       <div class="mt-auto pt-3 flex items-center gap-2">

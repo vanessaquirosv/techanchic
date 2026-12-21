@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00.000Z",
+  "title": "Design System: Tech & Chic",
+  "extensions": {
+    "colorMeta": {
+      "violet-deep": { "role": "primary", "displayName": "Violeta Profundo", "canonical": "#7c3aed", "tonalRamp": ["#2e1065", "#4c1d95", "#5b21b6", "#6d28d9", "#7c3aed", "#8b5cf6", "#a78bfa", "#ede9fe"] },
+      "fuchsia-deep": { "role": "secondary", "displayName": "Fucsia Profundo", "canonical": "#d946ef", "tonalRamp": ["#4a044e", "#701a75", "#86198f", "#a21caf", "#c026d3", "#d946ef", "#e879f9", "#fae8ff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Títulos de sección con degradado violeta a fucsia." },
+      "body": { "displayName": "Body", "purpose": "Texto de interfaz y descripciones." },
+      "label": { "displayName": "Label", "purpose": "Insignias y etiquetas cortas en mayúsculas." }
+    },
+    "shadows": [
+      { "name": "button-glow", "value": "0 4px 16px rgba(124, 58, 237, 0.35), 0 1px 3px rgba(0, 0, 0, 0.4)", "purpose": "Botón principal." },
+      { "name": "card-hover", "value": "0 12px 32px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(124, 58, 237, 0.18)", "purpose": "Tarjeta de producto en hover, solo con puntero." },
+      { "name": "badge-hot", "value": "0 2px 10px rgba(239, 68, 68, 0.5)", "purpose": "Insignia HOT." }
+    ],
+    "motion": [
+      { "name": "hover-lift", "value": "transform 0.2s ease", "purpose": "Elevación de tarjeta y botón en hover." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de la pantalla. Una por vista.",
+      "html": "<button class=\"ds-btn-primary\">Ver productos</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.65rem 1.5rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; color: #fff; background: linear-gradient(120deg, #7c3aed, #d946ef); box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35), 0 1px 3px rgba(0, 0, 0, 0.4); border: none; cursor: pointer; transition: transform 0.15s ease, filter 0.2s ease; } .ds-btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #e879f9; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria, como Iniciar sesión o Seguir como invitado.",
+      "html": "<button class=\"ds-btn-secondary\">Iniciar sesión</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.6rem 1.3rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: #e9d5ff; border: 1px solid rgba(167, 139, 250, 0.35); background: rgba(124, 58, 237, 0.06); cursor: pointer; transition: all 0.2s ease; } .ds-btn-secondary:hover { border-color: rgba(232, 121, 249, 0.5); background: rgba(217, 70, 239, 0.1); color: #fbe8ff; } .ds-btn-secondary:focus-visible { outline: 2px solid #e879f9; outline-offset: 2px; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Tarjeta de producto de la cuadrícula. Toda la tarjeta lleva a la ficha.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><p class=\"ds-card-name\">Nombre del producto</p><p class=\"ds-card-price\">₡12.500</p></div></article>",
+      "css": ".ds-card { position: relative; display: flex; flex-direction: column; background: linear-gradient(160deg, #1a1721, #121016); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 1rem; overflow: hidden; } .ds-card-img { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; background: #0c0b0e; } .ds-card-body { padding: 0.6rem 0.8rem; } .ds-card-name { font-size: 0.85rem; color: #f5f5f5; } .ds-card-price { font-size: 0.9rem; font-weight: 600; color: #f5f5f5; font-variant-numeric: tabular-nums; } @media (hover: hover) { .ds-card:hover { transform: translateY(-3px); border-color: rgba(232, 121, 249, 0.35); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(124, 58, 237, 0.18); } }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto en formularios de cuenta, envío y búsqueda.",
+      "html": "<input class=\"ds-input\" placeholder=\"Tu correo\">",
+      "css": ".ds-input { width: 100%; padding: 0.6rem 0.9rem; border-radius: 0.8rem; font-size: 0.9rem; color: #f5f5f5; background: rgba(10, 10, 12, 0.7); border: 1px solid rgba(139, 92, 246, 0.25); outline: none; } .ds-input::placeholder { color: #6b6b74; } .ds-input:focus { border-color: rgba(232, 121, 249, 0.6); box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.15); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La boutique nocturna",
+    "overview": "Tech & Chic se siente como una boutique con las luces bajas: fondo casi negro, el violeta como luz que guía la mirada y títulos serif que le dan carácter sin ponerse solemnes. Es una tienda de barrio en Costa Rica que habla de tú a tú, así que la interfaz tiene que ser cálida y cercana, no fría ni corporativa.",
+    "keyCharacteristics": [
+      "Fondo casi negro con gradientes violeta muy suaves.",
+      "Violeta y fucsia como acento, usados con moderación.",
+      "Serif para títulos, sans para todo lo demás.",
+      "Tarjetas con borde violeta tenue y sombra que se eleva al pasar el cursor.",
+      "Pastillas redondeadas para botones y etiquetas."
+    ],
+    "rules": [
+      { "name": "The One Glow Rule", "body": "El violeta se usa como luz, nunca como fondo de superficies grandes. Solo una acción principal por pantalla lleva el degradado completo.", "section": "colors" },
+      { "name": "The Quiet Page Rule", "body": "El fondo es casi negro y no compite con el producto. Los degradados de fondo son sutiles.", "section": "colors" },
+      { "name": "The Serif Titles Rule", "body": "Playfair solo para títulos. Todo lo demás es Inter.", "section": "typography" },
+      { "name": "The Lift Only On Pointer Rule", "body": "El efecto de elevar la tarjeta solo aplica con hover: hover. En móvil no se usa.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar el degradado violeta a fucsia solo en botones principales, títulos de sección y contadores.",
+      "Do mantener Playfair Display para títulos e Inter para la interfaz.",
+      "Do dejar que la imagen del producto sea la protagonista sobre fondo casi negro.",
+      "Do usar pastillas para acciones y chips, y radios de 1rem para tarjetas.",
+      "Do aplicar el efecto de elevar solo con puntero."
+    ],
+    "donts": [
+      "Don't usar degradados en fondos grandes ni en texto de párrafo.",
+      "Don't usar emojis como íconos de interfaz.",
+      "Don't introducir fondos claros ni grises medios como superficie principal.",
+      "Don't usar más de un botón de degradado completo por pantalla.",
+      "Don't usar sombras de colores neón fuera de la insignia HOT y el botón principal."
+    ]
+  }
+}

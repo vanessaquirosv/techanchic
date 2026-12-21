@@ -34,7 +34,7 @@ export async function promptInstall() {
     const { outcome } = await deferredPrompt.userChoice;
     deferredPrompt = null;
     syncInstallButtons();
-    if (outcome === 'accepted') toast('¡Listo! Tech & Chic quedó instalada 💜', 'success');
+    if (outcome === 'accepted') toast('¡Listo! Tech & Chic quedó instalada', 'success');
     return;
   }
   if (isIOS()) {

@@ -4,6 +4,7 @@
 // desde el programa de administración vía catálogo publicado).
 // ═══════════════════════════════════════════════════════════════
 import { loadCatalog, catalogCategories, deptIcon } from '../catalog.js';
+import { icon } from '../icons.js';
 import { productCard } from '../product-card.js';
 import { discountedPrice } from '../pricing.js';
 import { fmtCRC } from '../tc-config.js';
@@ -39,7 +40,7 @@ export async function renderHome(view) {
     <div class="tc-fade-in">
       <!-- Hero -->
       <section class="text-center pt-2 pb-8 sm:pt-4 sm:pb-10">
-        <h1 class="font-serif text-4xl sm:text-5xl font-semibold bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent tc-hero-title">
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-violet-300 tc-hero-title">
           Tecnología y accesorios, pagas por SINPE.
         </h1>
         <p class="mt-3 text-violet-300/80 text-xs sm:text-sm uppercase tracking-[0.3em]">Tech &amp; Chic</p>
@@ -98,7 +99,7 @@ export async function renderHome(view) {
       <section id="homeHot" class="py-8 hidden">
         <div class="flex items-end justify-between gap-4">
           <div>
-            <h2 class="tc-section-title">🔥 Lo más Hot</h2>
+            <h2 class="tc-section-title flex items-center gap-2">${icon('flame', 'h-5 w-5')}<span>Lo más Hot</span></h2>
             <div class="tc-title-rule mt-2"></div>
           </div>
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
@@ -109,7 +110,7 @@ export async function renderHome(view) {
       <!-- Combos -->
       <section id="homeCombos" class="py-8 hidden">
         <div>
-          <h2 class="tc-section-title">✨ Combos y ofertas exclusivas</h2>
+          <h2 class="tc-section-title flex items-center gap-2">${icon('sparkle', 'h-5 w-5')}<span>Combos y ofertas exclusivas</span></h2>
           <div class="tc-title-rule mt-2"></div>
         </div>
         <div id="homeCombosGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -140,9 +141,9 @@ export async function renderHome(view) {
     const count = (name) => cat.products.filter(p => !p.combo && p.category === name).length;
     view.querySelector('#homeDeptsGrid').innerHTML = depts.map(d => `
       <a href="${storeHref({ dep: d.name })}" class="tc-dept-tile">
-        <span class="text-3xl" aria-hidden="true">${deptIcon(d.name)}</span>
+        <span class="text-violet-300" aria-hidden="true">${deptIcon(d.name, 'h-7 w-7')}</span>
         <span class="mt-2 text-sm font-semibold text-neutral-100 leading-tight">${escapeHtml(d.name)}</span>
-        <span class="mt-0.5 text-[11px] text-neutral-500">${count(d.name)} productos</span>
+        <span class="mt-0.5 text-xs text-neutral-400">${count(d.name)} ${count(d.name) === 1 ? "producto" : "productos"}</span>
       </a>`).join('');
   }
 

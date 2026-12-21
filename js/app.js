@@ -5,6 +5,7 @@
 // ═══════════════════════════════════════════════════════════════
 import { TC_CONFIG } from './tc-config.js';
 import { loadCatalog, catalogCategories, deptIcon } from './catalog.js';
+import { icon } from './icons.js';
 import { cartCount } from './cart-state.js';
 import { initAuth, openAccountSheet } from './auth.js';
 import { openModal, escapeHtml } from './modals.js';
@@ -91,7 +92,7 @@ async function render() {
     if (seq !== renderSeq) return;
     view.innerHTML = `
       <div class="text-center py-20">
-        <p class="text-4xl mb-3">😵</p>
+        <p class="mb-3 flex justify-center text-violet-300">${icon('alert', 'h-10 w-10')}</p>
         <p class="text-neutral-300 font-medium">Algo salió mal cargando esta sección.</p>
         <button type="button" class="tc-btn-secondary mt-4" onclick="location.reload()">Recargar página</button>
       </div>`;
@@ -173,7 +174,7 @@ function updateDeptBar() {
   };
 
   track.innerHTML =
-    chip('', q ? 'Todos los resultados' : 'Todo', '✨') +
+    chip('', q ? 'Todos los resultados' : 'Todo', icon('all')) +
     deptList.map(d => chip(d.name, d.name, deptIcon(d.name))).join('');
 
   // el departamento activo siempre queda a la vista en la barra
@@ -208,7 +209,7 @@ async function fillFooter() {
             <a href="${storeHref({ dep: c.name })}" class="tc-footer-link font-semibold !text-neutral-200">${escapeHtml(c.name)}</a>
             ${c.subs.slice(0, 4).map(s => `<a href="${storeHref({ dep: c.name, sub: s })}" class="tc-footer-link block mt-1 !text-[0.8rem]">${escapeHtml(s)}</a>`).join('')}
           </div>`).join('')
-      : '<p class="text-sm text-neutral-600">Muy pronto más departamentos.</p>';
+      : '<p class="text-sm text-neutral-400">Muy pronto más departamentos.</p>';
   } catch { /* footer sin categorías */ }
 }
 

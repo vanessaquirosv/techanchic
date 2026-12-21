@@ -7,6 +7,7 @@
 // Paginación 5-50 por página arriba y abajo (requisito del cliente).
 // ═══════════════════════════════════════════════════════════════
 import { loadCatalog, catalogCategories, deptIcon } from '../catalog.js';
+import { icon } from '../icons.js';
 import { fuzzySearch } from '../search.js';
 import { productCard } from '../product-card.js';
 import { discountedPrice } from '../pricing.js';
@@ -107,16 +108,16 @@ export async function renderStore(view) {
   const grupoPrecio = () => `
     <div class="flex items-center gap-2">
       <input data-price-min type="number" inputmode="numeric" min="0" placeholder="Mín" class="tc-input !py-1.5" value="${escapeHtml(state.priceMin)}" aria-label="Precio mínimo">
-      <span class="text-neutral-600">—</span>
+      <span class="text-neutral-400">—</span>
       <input data-price-max type="number" inputmode="numeric" min="0" placeholder="Máx" class="tc-input !py-1.5" value="${escapeHtml(state.priceMax)}" aria-label="Precio máximo">
     </div>`;
 
   view.innerHTML = `
     <div class="tc-fade-in">
       <div class="mb-3">
-        ${crumbs.length ? `<nav class="text-xs text-neutral-500 mb-1 truncate" aria-label="Ruta">${crumbs.join(' <span class="text-neutral-700">›</span> ')}</nav>` : ''}
+        ${crumbs.length ? `<nav class="text-xs text-neutral-400 mb-1 truncate" aria-label="Ruta">${crumbs.join(' <span class="text-neutral-400">›</span> ')}</nav>` : ''}
         <h1 class="flex items-center gap-2">
-          ${dept ? `<span class="text-2xl" aria-hidden="true">${deptIcon(dept.name)}</span>` : ''}
+          ${dept ? `<span class="text-violet-300" aria-hidden="true">${deptIcon(dept.name, 'h-6 w-6')}</span>` : ''}
           <span class="tc-section-title">${escapeHtml(title)}</span>
         </h1>
         ${state.q ? `<p class="mt-1 text-sm text-neutral-400">Buscando <span class="text-white font-medium">“${escapeHtml(state.q)}”</span>${dept ? ` en ${escapeHtml(dept.name)}` : ''}</p>` : ''}
@@ -169,9 +170,9 @@ export async function renderStore(view) {
       <div id="stTopBar"></div>
       <div id="stGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4 my-4"></div>
       <div id="stEmpty" class="hidden text-center py-16">
-        <p class="text-4xl mb-3">🔍</p>
+        <p class="mb-3 flex justify-center text-violet-300">${icon('search', 'h-10 w-10')}</p>
         <p class="text-neutral-300 font-medium">No encontramos productos con esos criterios.</p>
-        <p class="text-sm text-neutral-500 mt-1" data-empty-hint></p>
+        <p class="text-sm text-neutral-400 mt-1" data-empty-hint></p>
         <div class="mt-5 flex flex-wrap justify-center gap-2" data-empty-actions></div>
       </div>
       <div id="stBottomBar"></div>
@@ -399,7 +400,7 @@ export async function renderStore(view) {
     let numsHtml = '';
     let prev = 0;
     for (const n of pages) {
-      if (n - prev > 1) numsHtml += `<span class="text-neutral-600 px-0.5">…</span>`;
+      if (n - prev > 1) numsHtml += `<span class="text-neutral-400 px-0.5">…</span>`;
       numsHtml += `<button type="button" class="tc-page-btn ${n === state.page ? 'current' : ''}" data-page="${n}">${n}</button>`;
       prev = n;
     }
@@ -407,19 +408,19 @@ export async function renderStore(view) {
     const bar = document.createElement('div');
     bar.className = 'tc-pagebar';
     bar.innerHTML = `
-      <div class="flex items-center gap-2 text-sm text-neutral-500">
+      <div class="flex items-center gap-2 text-sm text-neutral-400">
         <select data-size class="tc-input tc-select !w-auto !py-1.5" aria-label="Productos por página">
           ${PAGE_SIZES.map(n => `<option value="${n}" ${n === state.pageSize ? 'selected' : ''}>${n}</option>`).join('')}
         </select>
         <span class="hidden sm:inline">por página</span>
-        <span class="ml-1 text-neutral-500 whitespace-nowrap">${start}–${end} de ${list.length}</span>
+        <span class="ml-1 text-neutral-400 whitespace-nowrap">${start}–${end} de ${list.length}</span>
       </div>
       ${totalPages > 1 ? `
       <div class="${top ? 'hidden sm:flex' : 'flex'} items-center gap-1">
         <button type="button" class="tc-page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''} aria-label="Anterior">‹</button>
         ${numsHtml}
         <button type="button" class="tc-page-btn" data-page="${state.page + 1}" ${state.page >= totalPages ? 'disabled' : ''} aria-label="Siguiente">›</button>
-        <span class="ml-2 text-xs text-neutral-600 hidden md:inline">Ir a</span>
+        <span class="ml-2 text-xs text-neutral-400 hidden md:inline">Ir a</span>
         <input data-goto type="number" inputmode="numeric" min="1" max="${totalPages}" value="${state.page}"
           class="tc-input !w-14 !py-1.5 text-center hidden md:block" aria-label="Número de página">
       </div>` : ''}`;

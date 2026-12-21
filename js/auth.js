@@ -59,14 +59,14 @@ function renderAuthArea() {
         ${avatarHtml(user)}
         <span class="hidden sm:flex flex-col items-start leading-tight">
           <span class="text-sm font-semibold text-neutral-100 max-w-[9rem] truncate">${escapeHtml(user.usuario)}</span>
-          <span id="miniLogout" class="text-[10px] text-neutral-500 hover:text-red-400 transition-colors">Cerrar sesión</span>
+          <span id="miniLogout" class="text-xs text-neutral-400 hover:text-red-400 transition-colors">Cerrar sesión</span>
         </span>
-        <svg class="h-3.5 w-3.5 text-neutral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 9 6 6 6-6"/></svg>
+        <svg class="h-3.5 w-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 9 6 6 6-6"/></svg>
       </button>
       <div id="userMenu" class="tc-dropdown hidden" role="menu">
         <div class="px-3 py-2.5 border-b border-violet-500/10 mb-1">
           <p class="text-sm font-semibold text-neutral-100 truncate">${escapeHtml(user.nombre)}</p>
-          <p class="text-xs text-neutral-500 truncate">${escapeHtml(user.email)}</p>
+          <p class="text-xs text-neutral-400 truncate">${escapeHtml(user.email)}</p>
         </div>
         <button type="button" class="tc-dropdown-item" data-menu="perfil">
           <svg class="h-4 w-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.1a7.5 7.5 0 0 1 15 0A17 17 0 0 1 12 21.75c-2.68 0-5.22-.58-7.5-1.65Z"/></svg>
@@ -124,7 +124,7 @@ export function openAccountSheet() {
         <div class="mt-6 flex flex-col gap-3">
           <button type="button" data-go="login" class="tc-btn-primary w-full">Iniciar sesión</button>
           <button type="button" data-go="register" class="tc-btn-secondary w-full">Crear cuenta</button>
-          <button type="button" data-install class="tc-btn-ghost justify-center hidden">📲 Instalar la app</button>
+          <button type="button" data-install class="tc-btn-ghost justify-center hidden">Instalar la app</button>
         </div>
       </div>`);
     syncInstallButtons(overlay);
@@ -143,15 +143,15 @@ export function openAccountSheet() {
         ${avatarHtml(user, 'tc-avatar-lg')}
         <div class="min-w-0">
           <p class="font-semibold text-white truncate">${escapeHtml(user.nombre)}</p>
-          <p class="text-xs text-neutral-500 truncate">${escapeHtml(user.email)}</p>
+          <p class="text-xs text-neutral-400 truncate">${escapeHtml(user.email)}</p>
         </div>
       </div>
       <div class="mt-5 flex flex-col gap-1">
-        <button type="button" class="tc-dropdown-item" data-go="perfil">✏️ Editar perfil</button>
-        <button type="button" class="tc-dropdown-item" data-go="historial">📦 Historial de compras</button>
-        <button type="button" class="tc-dropdown-item hidden" data-install>📲 Instalar la app</button>
+        <button type="button" class="tc-dropdown-item" data-go="perfil">Editar perfil</button>
+        <button type="button" class="tc-dropdown-item" data-go="historial">Historial de compras</button>
+        <button type="button" class="tc-dropdown-item hidden" data-install>Instalar la app</button>
         <div class="tc-divider my-1"></div>
-        <button type="button" class="tc-dropdown-item danger" data-go="logout">↩️ Cerrar sesión</button>
+        <button type="button" class="tc-dropdown-item danger" data-go="logout">Cerrar sesión</button>
       </div>
     </div>`);
   syncInstallButtons(overlay);
@@ -167,7 +167,7 @@ export function openAccountSheet() {
 
 async function doLogout() {
   try { await api('logout'); } catch { clearSession(); }
-  toast('Sesión cerrada. ¡Vuelve pronto! 💜');
+  toast('Sesión cerrada. ¡Vuelve pronto!');
 }
 
 // ── Modal: iniciar sesión ───────────────────────────────────────
@@ -187,7 +187,7 @@ export function openLoginModal() {
         <p id="liError" class="hidden text-sm text-red-400/90 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2"></p>
         <button type="submit" class="tc-btn-primary w-full" id="liBtn">Entrar</button>
       </form>
-      <p class="mt-4 text-center text-sm text-neutral-500">
+      <p class="mt-4 text-center text-sm text-neutral-400">
         ¿No tienes cuenta? <button type="button" id="liToRegister" class="text-fuchsia-300 hover:underline font-medium">Regístrate</button>
       </p>
     </div>`);
@@ -207,7 +207,7 @@ export function openLoginModal() {
       });
       await syncCartAfterLogin();
       close();
-      toast('¡Bienvenido de vuelta! 💜', 'success');
+      toast('¡Bienvenido de vuelta!', 'success');
     } catch (err) {
       errEl.textContent = err.message;
       errEl.classList.remove('hidden');
@@ -222,7 +222,7 @@ export function openRegisterModal() {
   const { overlay, close } = openModal(`
     <div class="pt-2">
       <h2 class="font-serif text-2xl font-semibold text-white text-center">Crear cuenta</h2>
-      <p class="mt-1.5 text-center text-xs text-neutral-500">Opcional — siempre puedes comprar sin cuenta.</p>
+      <p class="mt-1.5 text-center text-xs text-neutral-400">Opcional — siempre puedes comprar sin cuenta.</p>
       <form id="regForm" class="mt-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -239,17 +239,17 @@ export function openRegisterModal() {
           <input id="rgEmail" type="email" class="tc-input" autocomplete="email" required>
         </div>
         <div>
-          <label class="tc-label" for="rgPass">Contraseña <span class="text-neutral-600">(mínimo 6 caracteres)</span></label>
+          <label class="tc-label" for="rgPass">Contraseña <span class="text-neutral-400">(mínimo 6 caracteres)</span></label>
           <input id="rgPass" type="password" class="tc-input" autocomplete="new-password" minlength="6" required>
         </div>
         <div>
-          <label class="tc-label" for="rgDir">Dirección de entrega <span class="text-neutral-600">(opcional)</span></label>
+          <label class="tc-label" for="rgDir">Dirección de entrega <span class="text-neutral-400">(opcional)</span></label>
           <textarea id="rgDir" rows="2" class="tc-input" placeholder="Nos ayuda a coordinar tus envíos más rápido"></textarea>
         </div>
         <p id="rgError" class="hidden text-sm text-red-400/90 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2"></p>
         <button type="submit" class="tc-btn-primary w-full" id="rgBtn">Crear mi cuenta</button>
       </form>
-      <p class="mt-4 text-center text-sm text-neutral-500">
+      <p class="mt-4 text-center text-sm text-neutral-400">
         ¿Ya tienes cuenta? <button type="button" id="rgToLogin" class="text-fuchsia-300 hover:underline font-medium">Inicia sesión</button>
       </p>
     </div>`);
@@ -272,7 +272,7 @@ export function openRegisterModal() {
       });
       await syncCartAfterLogin();
       close();
-      toast('¡Cuenta creada! Bienvenido a Tech & Chic ✨', 'success');
+      toast('¡Cuenta creada! Bienvenido a Tech & Chic', 'success');
     } catch (err) {
       errEl.textContent = err.message;
       errEl.classList.remove('hidden');
@@ -301,7 +301,7 @@ export function openEditProfileModal() {
       <button type="button" data-expand class="w-full flex items-center justify-between gap-3 text-left">
         <div class="min-w-0">
           <p class="text-sm font-semibold text-neutral-100">${label}</p>
-          <p class="text-xs text-neutral-500 truncate mt-0.5" data-current>${escapeHtml(currentValue || '—')}</p>
+          <p class="text-xs text-neutral-400 truncate mt-0.5" data-current>${escapeHtml(currentValue || '—')}</p>
         </div>
         <svg class="h-4 w-4 text-violet-400 shrink-0 transition-transform" data-chev fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -319,7 +319,7 @@ export function openEditProfileModal() {
       <div class="text-center">
         ${avatarHtml(user, '!w-16 !h-16 !text-xl mx-auto')}
         <h2 class="mt-3 font-serif text-2xl font-semibold text-white">Editar Perfil</h2>
-        <p class="text-xs text-neutral-500 mt-1">Toca una opción para modificarla.</p>
+        <p class="text-xs text-neutral-400 mt-1">Toca una opción para modificarla.</p>
       </div>
       <div class="mt-6 space-y-2.5">
         ${fieldRow('nombre', 'Cambiar nombre', user.nombre,
@@ -359,7 +359,7 @@ export function openEditProfileModal() {
           const out = await api('updateProfile', { field, value });
           row.querySelector('[data-current]').textContent = out.user[field] || '—';
         }
-        toast('Cambios guardados ✓', 'success');
+        toast('Cambios guardados', 'success');
         form.classList.add('hidden');
       } catch (err) {
         toast(err.message, 'error');

@@ -5,6 +5,7 @@
 // El catálogo público NUNCA lleva el campo `almacen` (costo).
 // ═══════════════════════════════════════════════════════════════
 import { TC_CONFIG } from './tc-config.js';
+import { icon } from './icons.js';
 
 let _catalog = null;
 let _loading = null;
@@ -65,13 +66,11 @@ export function unavailableProduct(cat, code) {
 
 // Ícono de cada departamento (por nombre normalizado; los nuevos usan el genérico).
 const DEPT_ICONS = [
-  [/hogar/, '🏠'], [/electr/, '🔌'], [/tecnolog/, '📱'], [/inform|comput/, '💻'], [/oficina/, '🗂️'],
-  [/videojuego|gamer|gaming/, '🎮'], [/juguete/, '🧸'], [/belleza|cuidado/, '💄'],
-  [/moda|accesorio/, '👜'], [/deporte|aire libre/, '🏃'], [/carro|moto|auto/, '🚗'],
-  [/mascota/, '🐾'], [/beb/, '🍼'], [/cocina/, '🍳'], [/audio|sonido/, '🎧'],
+  [/hogar/, 'home'], [/electr|tecnolog|inform|comput|audio|sonido|celular/, 'tech'],
+  [/belleza|cuidado/, 'beauty'], [/moda|accesorio/, 'fashion'],
 ];
 
-export function deptIcon(name) {
+export function deptIcon(name, cls) {
   const n = String(name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  return DEPT_ICONS.find(([re]) => re.test(n))?.[1] || '🛍️';
+  return icon(DEPT_ICONS.find(([re]) => re.test(n))?.[1] || 'tag', cls);
 }

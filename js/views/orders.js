@@ -5,6 +5,7 @@
 import { api, getSession, ORDER_STATUSES, STATUS_NOTES } from '../api.js';
 import { fmtCRC } from '../tc-config.js';
 import { escapeHtml, toast } from '../modals.js';
+import { icon } from '../icons.js';
 
 export async function renderOrders(view) {
   const session = getSession();
@@ -44,7 +45,7 @@ export async function renderOrders(view) {
         ` : `
           <div class="tc-panel p-5 text-center">
             <p class="text-sm text-neutral-400">
-              💡 Con una cuenta puedes ver aquí <span class="text-neutral-200">todas tus compras</span> sin necesidad de guardar códigos.
+              ${icon('info', 'h-4 w-4 inline -mt-0.5 mr-1 text-violet-300')} Con una cuenta puedes ver aquí <span class="text-neutral-200">todas tus compras</span> sin necesidad de guardar códigos.
             </p>
             <button type="button" id="ordersLoginBtn" class="tc-btn-secondary mt-3">Iniciar sesión</button>
           </div>
@@ -87,7 +88,7 @@ export async function renderOrders(view) {
       const out = await api('getMyOrders');
       if (!wrap.isConnected) return;
       if (!out.orders.length) {
-        wrap.innerHTML = '<p class="text-sm text-neutral-500 text-center py-6">Todavía no tienes compras registradas con tu cuenta.</p>';
+        wrap.innerHTML = '<p class="text-sm text-neutral-400 text-center py-6">Todavía no tienes compras registradas con tu cuenta.</p>';
       } else {
         wrap.innerHTML = '';
         out.orders.forEach(o => wrap.appendChild(orderCard(o)));
@@ -111,13 +112,13 @@ export function orderCard(order, { expanded = false } = {}) {
   const itemsHtml = order.items.map(it => `
     <div class="flex items-center justify-between gap-3 py-2 border-b border-violet-500/10 last:border-0">
       <div class="min-w-0">
-        <p class="text-sm text-neutral-200 leading-snug">${it.qty}× ${escapeHtml(it.name)}${it.color ? ` <span class="text-neutral-500">(${escapeHtml(it.color)})</span>` : ''}</p>
-        <p class="text-[11px] text-neutral-600 font-mono">${it.code}</p>
+        <p class="text-sm text-neutral-200 leading-snug">${it.qty}× ${escapeHtml(it.name)}${it.color ? ` <span class="text-neutral-400">(${escapeHtml(it.color)})</span>` : ''}</p>
+        <p class="text-xs text-neutral-400 font-mono">${it.code}</p>
       </div>
       <div class="text-right shrink-0">
         <p class="text-sm font-semibold text-neutral-100">${fmtCRC(it.unitPrice * it.qty)}</p>
         ${it.subEstado ? `
-          <span class="inline-block mt-0.5 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full
+          <span class="inline-block mt-0.5 text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full
             ${it.subEstado === 'Producto agotado' ? 'text-red-300 bg-red-500/15 border border-red-500/25' : 'text-sky-300 bg-sky-500/15 border border-sky-500/25'}">
             ${escapeHtml(it.subEstado)}
           </span>` : ''}
@@ -129,10 +130,10 @@ export function orderCard(order, { expanded = false } = {}) {
     const at = order.history?.find(h => h.status === st)?.at;
     return `
       <div class="tc-timeline-step ${cls}">
-        <div class="tc-timeline-dot">${i < stIdx || (i === stIdx && done) ? '✓' : ''}</div>
-        <p class="text-sm font-medium ${i <= stIdx ? 'text-neutral-100' : 'text-neutral-600'}">${st}</p>
-        ${i === stIdx ? `<p class="text-xs text-neutral-500 mt-0.5">${STATUS_NOTES[st] || ''}</p>` : ''}
-        ${at ? `<p class="text-[10px] text-neutral-600 mt-0.5">${new Date(at).toLocaleString('es-CR', { dateStyle: 'medium', timeStyle: 'short' })}</p>` : ''}
+        <div class="tc-timeline-dot">${i < stIdx || (i === stIdx && done) ? icon('check', 'h-3 w-3') : ''}</div>
+        <p class="text-sm font-medium ${i <= stIdx ? 'text-neutral-100' : 'text-neutral-400'}">${st}</p>
+        ${i === stIdx ? `<p class="text-xs text-neutral-400 mt-0.5">${STATUS_NOTES[st] || ''}</p>` : ''}
+        ${at ? `<p class="text-xs text-neutral-400 mt-0.5">${new Date(at).toLocaleString('es-CR', { dateStyle: 'medium', timeStyle: 'short' })}</p>` : ''}
       </div>`;
   }).join('');
 
@@ -140,12 +141,12 @@ export function orderCard(order, { expanded = false } = {}) {
     <button type="button" data-toggle class="w-full flex items-center justify-between gap-3 p-4 text-left hover:bg-violet-500/5 transition-colors">
       <div class="min-w-0">
         <p class="font-mono font-bold text-neutral-100 tracking-wider">${order.code}</p>
-        <p class="text-xs text-neutral-500 mt-0.5">
+        <p class="text-xs text-neutral-400 mt-0.5">
           ${new Date(order.createdAt).toLocaleDateString('es-CR', { dateStyle: 'long' })}
           · ${order.items.reduce((n, i) => n + i.qty, 0)} artículo(s) · ${fmtCRC(order.total ?? order.subtotal)}
         </p>
       </div>
-      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${statusColor}">${escapeHtml(order.status)}</span>
+      <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColor}">${escapeHtml(order.status)}</span>
     </button>
     <div data-body class="${expanded ? '' : 'hidden'} px-4 pb-5">
       <div class="tc-divider mb-4"></div>

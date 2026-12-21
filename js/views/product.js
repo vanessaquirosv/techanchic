@@ -9,6 +9,7 @@ import { addToCart } from '../cart-state.js';
 import { discountedPrice } from '../pricing.js';
 import { TC_CONFIG, fmtCRC, driveImageUrl } from '../tc-config.js';
 import { toast, priceHtml, productImg, imgOrPlaceholder, escapeHtml, loadReviews } from '../modals.js';
+import { icon } from '../icons.js';
 import { productCard } from '../product-card.js';
 import { parseHash, storeHref, productShareUrl } from '../route.js';
 import { canGoBack } from '../app.js';
@@ -34,9 +35,9 @@ function crumbsHtml(category, subcategory) {
   if (category) parts.push(`<a href="${storeHref({ dep: category })}" class="hover:text-fuchsia-300">${escapeHtml(category)}</a>`);
   if (subcategory) parts.push(`<a href="${storeHref({ dep: category, sub: subcategory })}" class="hover:text-fuchsia-300">${escapeHtml(subcategory)}</a>`);
   return `
-    <div class="flex items-center gap-3 mb-4 text-xs text-neutral-500 min-w-0">
+    <div class="flex items-center gap-3 mb-4 text-xs text-neutral-400 min-w-0">
       <button type="button" data-back class="tc-back-btn shrink-0">${ICON_BACK}<span>Volver</span></button>
-      <nav class="truncate" aria-label="Ruta">${parts.join(' <span class="text-neutral-700">›</span> ')}</nav>
+      <nav class="truncate" aria-label="Ruta">${parts.join(' <span class="text-neutral-400">›</span> ')}</nav>
     </div>`;
 }
 
@@ -133,7 +134,7 @@ function renderFound(view, cat, prod) {
                   <span class="mt-0.5 text-fuchsia-400">▸</span><span>${escapeHtml(s)}</span></li>`).join('')}
               </ul>
             </div>` : ''}
-          <p class="mt-5 text-[11px] text-neutral-600">Código de producto: <span class="font-mono">${prod.code}</span></p>
+          <p class="mt-5 text-xs text-neutral-400">Código de producto: <span class="font-mono">${prod.code}</span></p>
         </div>
       </div>
 
@@ -211,7 +212,7 @@ function renderMissing(view, cat, code) {
       ${crumbsHtml(gone?.category, gone?.subcategory)}
       <div class="tc-panel p-6 sm:p-8 max-w-2xl mx-auto text-center">
         ${img ? `<div class="mx-auto w-40 rounded-xl overflow-hidden border border-violet-500/15 grayscale opacity-70">${imgOrPlaceholder(img, 'w-full', gone.name)}</div>`
-              : '<p class="text-5xl">🔎</p>'}
+              : `<p class="flex justify-center text-violet-300">${icon('search', 'h-12 w-12')}</p>`}
         <span class="mt-5 inline-block tc-status-pill ${gone ? 'amber' : 'red'}">${gone ? 'Agotado por ahora' : 'Ya no está disponible'}</span>
         <h1 class="mt-3 font-serif text-2xl font-semibold text-white">${escapeHtml(gone?.name || 'Este producto ya no está en la tienda')}</h1>
         <p class="mt-3 text-sm text-neutral-400 leading-relaxed">
@@ -227,7 +228,7 @@ function renderMissing(view, cat, code) {
             ${gone?.category ? `Ver más de ${escapeHtml(gone.category)}` : 'Ir a la Tienda'}
           </a>
         </div>
-        <p class="mt-5 text-[11px] text-neutral-600">Código: <span class="font-mono">${escapeHtml(code || '—')}</span></p>
+        <p class="mt-5 text-xs text-neutral-400">Código: <span class="font-mono">${escapeHtml(code || '—')}</span></p>
       </div>
     </div>`;
 

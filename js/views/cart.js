@@ -10,6 +10,7 @@ import { fmtCRC, TC_CONFIG } from '../tc-config.js';
 import { discountedPrice } from '../pricing.js';
 import { toast, openModal, productImg, imgOrPlaceholder, escapeHtml } from '../modals.js';
 import { productHref } from '../route.js';
+import { icon } from '../icons.js';
 
 export async function renderCart(view) {
   await loadCatalog();
@@ -24,7 +25,7 @@ function drawCart(view) {
   if (!items.length) {
     view.innerHTML = `
       <div class="tc-fade-in text-center py-20">
-        <p class="text-5xl mb-4">🛒</p>
+        <p class="mb-4 flex justify-center text-violet-300">${icon('cart', 'h-12 w-12')}</p>
         <h1 class="font-serif text-2xl font-semibold text-white">Tu carrito está vacío</h1>
         <p class="mt-2 text-neutral-400 text-sm">Explora la tienda y agrega lo que te guste.</p>
         <a href="#/tienda" class="tc-btn-primary mt-6 inline-flex">Ir a la Tienda</a>
@@ -57,13 +58,13 @@ function drawCart(view) {
         </a>
         <div class="flex-1 min-w-0">
           <a href="${productHref(prod.code)}" class="text-sm font-semibold text-neutral-100 hover:text-fuchsia-300 transition-colors leading-snug line-clamp-2">${escapeHtml(prod.name)}</a>
-          <p class="text-xs text-neutral-500 mt-0.5">
+          <p class="text-xs text-neutral-400 mt-0.5">
             ${escapeHtml(prod.brand || '')}${it.color ? ` · Color: <span class="text-neutral-300">${escapeHtml(it.color)}</span>` : ''}
           </p>
           <p class="text-sm mt-1">
             <span class="font-bold text-white">${fmtCRC(unit)}</span>
             ${prod.discountPct > 0 ? `<span class="tc-price-old ml-1">${fmtCRC(prod.price)}</span>` : ''}
-            <span class="text-neutral-500 text-xs"> c/u</span>
+            <span class="text-neutral-400 text-xs"> c/u</span>
           </p>
         </div>
         <div class="flex flex-col items-end gap-2 shrink-0">
@@ -73,7 +74,7 @@ function drawCart(view) {
             <button type="button" data-inc aria-label="Más">+</button>
           </div>
           <p class="text-sm font-bold text-fuchsia-300">${fmtCRC(unit * it.qty)}</p>
-          <button type="button" data-remove class="text-xs text-neutral-600 hover:text-red-400 transition-colors">Quitar</button>
+          <button type="button" data-remove class="text-xs text-neutral-400 hover:text-red-400 transition-colors">Quitar</button>
         </div>
       </div>`;
   }).join('');
@@ -97,7 +98,7 @@ function drawCart(view) {
               <span class="flex items-center gap-1.5">Costo operativo
                 <span class="group relative cursor-help text-violet-400/70">
                   <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/></svg>
-                  <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-52 text-[11px] text-neutral-300 bg-neutral-900 border border-violet-500/25 rounded-lg p-2.5 shadow-xl z-10">
+                  <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-52 text-xs text-neutral-300 bg-neutral-900 border border-violet-500/25 rounded-lg p-2.5 shadow-xl z-10">
                     Cubre la logística de tu pedido. Se calcula según los productos del carrito.
                   </span>
                 </span>
@@ -110,14 +111,14 @@ function drawCart(view) {
 
           <div class="mt-5">
             ${session?.user ? `
-              <p class="text-xs text-neutral-500">Ordenando como <span class="text-neutral-200 font-medium">${escapeHtml(session.user.nombre)}</span></p>
+              <p class="text-xs text-neutral-400">Ordenando como <span class="text-neutral-200 font-medium">${escapeHtml(session.user.nombre)}</span></p>
               ${session.user.direccion
-                ? `<p class="text-xs text-neutral-500 mt-1">Envío a: <span class="text-neutral-300">${escapeHtml(session.user.direccion)}</span></p>`
+                ? `<p class="text-xs text-neutral-400 mt-1">Envío a: <span class="text-neutral-300">${escapeHtml(session.user.direccion)}</span></p>`
                 : `<p class="text-xs text-amber-400/90 mt-1">No tienes dirección guardada — te la pediremos en el mensaje.</p>`}
             ` : `
               <label class="tc-label" for="buyerName">Tu nombre <span class="text-fuchsia-400">*</span></label>
               <input id="buyerName" class="tc-input" placeholder="¿Cómo te llamamos?" value="${escapeHtml(localStorage.getItem('tc_buyer_name') || '')}">
-              <label class="tc-label mt-3" for="buyerAddr">Dirección de entrega <span class="text-neutral-600">(opcional)</span></label>
+              <label class="tc-label mt-3" for="buyerAddr">Dirección de entrega <span class="text-neutral-400">(opcional)</span></label>
               <textarea id="buyerAddr" rows="2" class="tc-input" placeholder="Puedes indicarla luego por WhatsApp">${escapeHtml(localStorage.getItem('tc_buyer_addr') || '')}</textarea>
             `}
           </div>
@@ -158,7 +159,7 @@ function drawCart(view) {
             </div>
           </div>
 
-          <p class="mt-3 text-[11px] text-neutral-600 leading-relaxed">
+          <p class="mt-3 text-xs text-neutral-400 leading-relaxed">
             Al ordenar se genera un código único de compra con el que podés seguir tu pedido
             en la pestaña Compras.
           </p>
@@ -314,10 +315,10 @@ function successModal(order, message, canal) {
       <h2 class="mt-4 font-serif text-2xl font-semibold text-white">¡Orden generada!</h2>
       <p class="mt-2 text-sm text-neutral-400">Tu código de compra es:</p>
       <p class="mt-2 inline-block font-mono text-xl font-bold tracking-wider text-fuchsia-300 bg-fuchsia-500/10 border border-fuchsia-500/25 rounded-xl px-5 py-2.5">${order.code}</p>
-      <p class="mt-3 text-xs text-neutral-500 leading-relaxed max-w-sm mx-auto">
+      <p class="mt-3 text-xs text-neutral-400 leading-relaxed max-w-sm mx-auto">
         Guárdalo: con este código puedes consultar el estado de tu compra en la pestaña
         <a href="#/compras" class="text-violet-300 underline" data-close>Compras</a> en cualquier momento.
-        ${canal === 'Instagram' ? '<br><br>📋 El mensaje quedó copiado — pégalo en el chat de Instagram que se abrió.' : ''}
+        ${canal === 'Instagram' ? '<br><br>El mensaje quedó copiado: pégalo en el chat de Instagram que se abrió.' : ''}
       </p>
       <div class="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
         <button type="button" id="copyMsg" class="tc-btn-secondary">Copiar mensaje</button>

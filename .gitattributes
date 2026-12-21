@@ -1,0 +1,9 @@
+# Fines de línea: LF en el repo, sin tocar el contenido de los archivos.
+* text=auto eol=lf
+
+# Imágenes y binarios: nunca convertir.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

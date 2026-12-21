@@ -4,6 +4,7 @@
 import { fmtCRC, driveImageUrl } from './tc-config.js';
 import { discountedPrice } from './pricing.js';
 import { api, getSession } from './api.js';
+import { icon } from './icons.js';
 
 const modalRoot = () => document.getElementById('modalRoot');
 const toastRoot = () => document.getElementById('toastRoot');
@@ -41,8 +42,8 @@ export function openModal(contentHtml, { wide = false } = {}) {
 export function toast(message, type = 'info', ms = 3200) {
   const el = document.createElement('div');
   el.className = `tc-toast ${type}`;
-  const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
-  el.innerHTML = `<span class="${type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-red-400' : 'text-violet-300'} font-bold">${icon}</span><span></span>`;
+  const glyph = type === 'success' ? icon('check') : type === 'error' ? icon('x') : icon('info');
+  el.innerHTML = `<span class="${type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-red-400' : 'text-violet-300'}">${glyph}</span><span></span>`;
   el.querySelector('span:last-child').textContent = message;
   toastRoot().appendChild(el);
   setTimeout(() => {
@@ -67,10 +68,10 @@ export function starsHtml(value, { interactive = false, size = 'h-4 w-4' } = {})
 export function priceHtml(prod, { size = 'text-lg' } = {}) {
   const final = discountedPrice(prod.price, prod.discountPct);
   if (prod.discountPct > 0) {
-    return `<span class="${size} font-bold text-white">${fmtCRC(final)}</span>
-      <span class="tc-price-old ml-1.5">${fmtCRC(prod.price)}</span>`;
+    return `<span class="${size} font-bold text-white tabular-nums">${fmtCRC(final)}</span>
+      <span class="tc-price-old ml-1.5 tabular-nums">${fmtCRC(prod.price)}</span>`;
   }
-  return `<span class="${size} font-bold text-white">${fmtCRC(final)}</span>`;
+  return `<span class="${size} font-bold text-white tabular-nums">${fmtCRC(final)}</span>`;
 }
 
 export function productImg(prod, colorName = '') {
@@ -111,8 +112,8 @@ export async function loadReviews(prod, root) {
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.stars, 0) / reviews.length : 0;
   if (ratingWrap) {
     ratingWrap.innerHTML = reviews.length
-      ? `${starsHtml(Math.round(avg))}<span class="text-xs text-neutral-500">${avg.toFixed(1)} · ${reviews.length} reseña${reviews.length === 1 ? '' : 's'}</span>`
-      : `<span class="text-xs text-neutral-600">Sin reseñas todavía</span>`;
+      ? `${starsHtml(Math.round(avg))}<span class="text-xs text-neutral-400">${avg.toFixed(1)} · ${reviews.length} reseña${reviews.length === 1 ? '' : 's'}</span>`
+      : `<span class="text-xs text-neutral-400">Sin reseñas todavía</span>`;
   }
 
   list.innerHTML = reviews.length
@@ -121,16 +122,16 @@ export async function loadReviews(prod, root) {
           <div class="flex items-center gap-2">
             ${starsHtml(r.stars)}
             <span class="text-sm font-semibold text-neutral-200">${escapeHtml(r.usuario || 'Cliente')}</span>
-            <span class="text-[11px] text-neutral-600">${new Date(r.at).toLocaleDateString('es-CR')}</span>
+            <span class="text-xs text-neutral-400">${new Date(r.at).toLocaleDateString('es-CR')}</span>
           </div>
           ${r.text ? `<p class="mt-1.5 text-sm text-neutral-400">${escapeHtml(r.text)}</p>` : ''}
         </div>`).join('')
-    : '<p class="text-sm text-neutral-600">Este producto aún no tiene reseñas.</p>';
+    : '<p class="text-sm text-neutral-400">Este producto aún no tiene reseñas.</p>';
 
   // Formulario (solo con sesión)
   const session = getSession();
   if (!session?.user) {
-    formWrap.innerHTML = `<p class="text-xs text-neutral-600">Inicia sesión para escribir una reseña.</p>`;
+    formWrap.innerHTML = `<p class="text-xs text-neutral-400">Inicia sesión para escribir una reseña.</p>`;
     return;
   }
   let myStars = reviews.find(r => r.userId === session.user.id)?.stars || 0;
@@ -139,7 +140,7 @@ export async function loadReviews(prod, root) {
       <p class="text-sm font-medium text-neutral-200 mb-2">Tu reseña</p>
       <div class="flex items-center gap-3">
         ${starsHtml(myStars, { interactive: true, size: 'h-6 w-6' })}
-        <span id="rvStarsLabel" class="text-xs text-neutral-500">${myStars ? myStars + '/5' : 'Elige tu calificación'}</span>
+        <span id="rvStarsLabel" class="text-xs text-neutral-400">${myStars ? myStars + '/5' : 'Elige tu calificación'}</span>
       </div>
       <textarea id="rvText" rows="2" maxlength="600" class="tc-input mt-3" placeholder="Cuéntanos qué te pareció (opcional)"></textarea>
       <div class="mt-3 flex justify-end">
