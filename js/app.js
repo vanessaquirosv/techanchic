@@ -8,6 +8,7 @@ import { loadCatalog, catalogCategories, deptIcon } from './catalog.js';
 import { icon } from './icons.js';
 import { cartCount } from './cart-state.js';
 import { initAuth, openAccountSheet } from './auth.js';
+import { isDemoBackend, seedDemoData } from './api.js';
 import { openModal, escapeHtml } from './modals.js';
 import { parseHash, storeHref } from './route.js';
 import { initPwa } from './pwa.js';
@@ -242,7 +243,7 @@ function openTerms() {
 }
 
 // ── Inicio ──────────────────────────────────────────────────────
-function init() {
+async function init() {
   document.getElementById('year').textContent = new Date().getFullYear();
   document.getElementById('footerTerms')?.addEventListener('click', openTerms);
   document.getElementById('tabAccount')?.addEventListener('click', openAccountSheet);
@@ -253,6 +254,11 @@ function init() {
   window.addEventListener('tc:auth-changed', render);
   // la Tienda informa cuántos resultados de la búsqueda hay por departamento
   window.addEventListener('tc:dept-counts', (e) => { deptCounts = e.detail; updateDeptBar(); });
+
+  // Modo demo (solo red local o ?demo=1, nunca en techanchic.com)
+  const demo = isDemoBackend();
+  document.getElementById('demoBanner')?.classList.toggle('hidden', !demo);
+  if (demo) await seedDemoData();
 
   initPwa();
   initAuth();

@@ -124,7 +124,16 @@ function withTimeout(promise, ms) {
   ]);
 }
 
-/** Cliente con cuenta cuyo pedido del producto ya fue entregado (proxy de "vendido"). */
+/** Cliente con cuenta que tiene un pedido del producto en estado "Entrega Completada". */
+/** Selector de calificación accesible: 5 botones de 44px con etiqueta. */
+function starPickerHtml(value) {
+  const star = (i) => `<svg class="tc-star h-7 w-7 ${i <= value ? 'filled' : ''}" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.539 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.783.57-1.838-.196-1.539-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.958z"/></svg>`;
+  return `<div class="flex items-center gap-0.5" data-stars-input role="radiogroup" aria-label="Calificación de 1 a 5">
+    ${[1, 2, 3, 4, 5].map(i => `<button type="button" data-star="${i}" role="radio" aria-checked="${i === value}" aria-label="${i} de 5 estrellas"
+      class="grid h-11 w-11 place-items-center rounded-full hover:bg-violet-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-fuchsia-400">${star(i)}</button>`).join('')}
+  </div>`;
+}
+
 async function canReviewProduct(code) {
   if (!getSession()?.user) return false;
   try {
@@ -199,7 +208,7 @@ export async function loadReviews(prod, root) {
     <div class="tc-panel p-4">
       <p class="mb-2 text-sm font-medium text-neutral-100">Tu reseña</p>
       <div class="flex items-center gap-3">
-        ${starsHtml(myStars, { interactive: true, size: 'h-6 w-6' })}
+        ${starPickerHtml(myStars)}
         <span id="rvStarsLabel" class="text-xs text-neutral-300">${myStars ? myStars + '/5' : 'Elige tu calificación'}</span>
       </div>
       <textarea id="rvText" rows="2" maxlength="600" class="tc-input mt-3" placeholder="Cuéntanos qué te pareció (opcional)"></textarea>
@@ -214,6 +223,7 @@ export async function loadReviews(prod, root) {
     if (!st) return;
     myStars = Number(st.dataset.star);
     starsInput.querySelectorAll('.tc-star').forEach((s, i) => s.classList.toggle('filled', i < myStars));
+    starsInput.querySelectorAll('[data-star]').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.star) === myStars)));
     formWrap.querySelector('#rvStarsLabel').textContent = myStars + '/5';
   });
 

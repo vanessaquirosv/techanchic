@@ -19,9 +19,9 @@ Compra sin cuenta ni tarjeta. Eliges, nos escribes, te confirmamos disponibilida
 - El pedido se arma en el carrito, que genera un mensaje automático con código de orden. Ese mensaje se envía por WhatsApp (o Instagram) y ahí se confirma disponibilidad y se coordina el pago por SINPE Móvil.
 - Dos formas de comprar, ambas válidas y ambas se quedan:
   1. Invitado (sin cuenta): al terminar recibe un número de compra y con ese número rastrea su pedido en "Compras". No puede dejar comentarios públicos en los productos.
-  2. Con cuenta (opcional): puede registrarse e iniciar sesión. En su perfil ve la lista de todas sus compras con su estado. Puede dejar un comentario público en los productos que compró, una vez que se marcan como vendidos.
+  2. Con cuenta (opcional): puede registrarse e iniciar sesión. En su perfil ve la lista de todas sus compras con su estado. Puede dejar un comentario público en los productos de pedidos ya entregados ("Entrega Completada").
 - El reto de diseño es comunicar que la cuenta es opcional y qué gana con ella, sin que parezca obligatoria ni frene al invitado.
-- Reseñas (decisión confirmada por el dueño): sí van. Solo usuarios con cuenta pueden comentar, y solo productos que compraron y que ya están marcados como vendidos. Los invitados no pueden comentar: ven las reseñas y un mensaje corto que explica que comentar requiere cuenta y compra. Cada reseña muestra "Compra verificada". La verificación en el servidor y el lugar real de almacenamiento están pendientes de una propuesta aparte (no aplicada).
+- Reseñas (decisión confirmada por el dueño): sí van. Solo usuarios con cuenta pueden comentar, y solo sobre productos de un pedido en estado "Entrega Completada". Esa es la única condición: no se usa "vendido" ni se crea un campo de producto vendido. Los invitados no pueden comentar: ven las reseñas y un mensaje corto que explica que comentar requiere cuenta y un pedido entregado. Cada reseña muestra "Compra verificada". La verificación en el servidor y el almacenamiento real son una tarea aparte, con copia de prueba de la hoja y del Apps Script.
 - Los productos se cargan desde afuera con un proceso externo que ya existe. No cambiar el formato de datos, cómo se cargan ni los nombres de campos.
 
 ## Capabilities and Constraints

@@ -44,7 +44,22 @@ export function clearSession() {
   window.dispatchEvent(new CustomEvent('tc:auth-changed', { detail: { user: null } }));
 }
 
-export function isDemoBackend() { return !TC_CONFIG.appsScriptUrl; }
+// Sitio real: NUNCA demo. Ni por parámetro ni por red.
+const PRODUCTION_HOSTS = (h) => h === 'techanchic.com' || h === 'www.techanchic.com' || h.endsWith('github.io');
+// Red local: localhost, 127.x, IPv6 local, y rangos privados (10.x, 172.16-31.x, 192.168.x)
+const LOCAL_HOSTS = (h) => h === 'localhost' || h.endsWith('.localhost') || h === '127.0.0.1' || h === '[::1]'
+  || /^10\./.test(h) || /^192\.168\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+
+/**
+ * Modo demo: simula el backend en localStorage y NO llama a Apps Script.
+ * Se activa solo en red local o con ?demo=1 fuera del sitio real.
+ */
+export function isDemoBackend() {
+  const h = location.hostname;
+  if (PRODUCTION_HOSTS(h)) return false;
+  const param = new URLSearchParams(location.search).has('demo');
+  return LOCAL_HOSTS(h) || param || !TC_CONFIG.appsScriptUrl;
+}
 
 // ── Llamada genérica ────────────────────────────────────────────
 export async function api(action, data = {}) {
@@ -330,3 +345,71 @@ async function mockApi(action, data) {
       throw new Error(`Acción desconocida: ${action}`);
   }
 }
+
+// ═══════════════════════════════════════════════════════════════
+// Datos de demostración (solo modo demo). Un cliente de prueba con
+// 5 pedidos en distintos estados, y reseñas de ejemplo.
+// No es una cuenta real ni se guarda en ningún servidor.
+// ═══════════════════════════════════════════════════════════════
+const DEMO_SEED_KEY = 'tc_demo_seed_v1';
+const DEMO_TOKEN = 'demo-token-tester';
+
+/** Siembra los datos de demo una sola vez y deja la sesión simulada iniciada. */
+export async function seedDemoData() {
+  if (!isDemoBackend() || localStorage.getItem(DEMO_SEED_KEY)) return;
+  const now = Date.now();
+  const day = 86400000;
+  const iso = (d) => new Date(now - d * day).toISOString();
+  const tester = {
+    id: 'demo-tester', usuario: 'tester', nombre: 'Cliente de prueba',
+    email: 'prueba@demo.local', direccion: 'San José, Costa Rica (demo)',
+    token: DEMO_TOKEN, hash: await sha256('demo'), cart: [],
+  };
+  const users = { 'demo-tester': tester };
+
+  const plan = [
+    { code: 'TC-DEM001', dias: 1, status: 'Pendiente de confirmación', items: [{ code: 'A3F91C02', color: 'Negro', qty: 1 }] },
+    { code: 'TC-DEM002', dias: 3, status: 'Recibiendo Productos', items: [{ code: 'B7D204E8', color: '', qty: 2 }, { code: '6A5B30D1', color: '', qty: 1 }] },
+    { code: 'TC-DEM003', dias: 5, status: 'Coordinando Envío o Retirada', items: [{ code: 'E2C7A934', color: '', qty: 1 }] },
+    { code: 'TC-DEM004', dias: 9, status: 'Entrega Completada', items: [{ code: 'A3F91C02', color: 'Violeta', qty: 1 }, { code: 'C15A88F0', color: '', qty: 2 }] },
+    { code: 'TC-DEM005', dias: 14, status: 'Entrega Completada', items: [{ code: '1B8E57A9', color: '', qty: 1 }] },
+  ];
+  const orders = {};
+  for (const p of plan) {
+    const items = await resolveItems(p.items);
+    const q = quoteFromItems(items.map(i => ({ ...i, dif: null })));
+    const stIdx = ORDER_STATUSES.indexOf(p.status);
+    orders[p.code] = {
+      code: p.code,
+      createdAt: iso(p.dias),
+      canal: 'WhatsApp',
+      buyer: { nombre: tester.nombre, direccion: tester.direccion, userId: tester.id },
+      items: items.map(i => ({ code: i.code, name: i.name, color: i.color, qty: i.qty, unitPrice: i.unitPrice, subEstado: '' })),
+      subtotal: q.subtotal,
+      opCost: null,
+      total: q.subtotal,
+      status: p.status,
+      history: ORDER_STATUSES.slice(0, stIdx + 1).map((st, k) => ({ status: st, at: iso(p.dias - k * 0.5) })),
+    };
+  }
+
+  const reviews = {
+    A3F91C02: [{
+      id: 'demo-r1', userId: 'demo-ana', usuario: 'Ana V.', stars: 5, at: iso(6),
+      text: 'Los compré para la oficina y me cambiaron la forma de trabajar. La cancelación de ruido es muy buena en el metro y en el bus, y la batería me ha durado varios días con uso diario. El estuche es compacto y el micrófono se escucha claro en las llamadas. Lo único que extraño es un poco más de graves, pero para el precio no me quejo.',
+    }],
+    B7D204E8: [{
+      id: 'demo-r2', userId: 'demo-luis', usuario: 'Luis C.', stars: 4, at: iso(2),
+      text: 'Buena calidad, llegó bien empacado.',
+    }],
+  };
+
+  dbWrite(DB_USERS, users);
+  dbWrite(DB_ORDERS, orders);
+  dbWrite(DB_REVIEWS, reviews);
+  localStorage.setItem(DEMO_SEED_KEY, '1');
+  if (!getSession()) setSession(DEMO_TOKEN, publicUser(tester));
+}
+
+/** ¿Hay sesión de demo activa? (la usa el aviso visible). */
+export function isDemoSession() { return getSession()?.token === DEMO_TOKEN; }
