@@ -43,7 +43,7 @@ export async function renderHome(view) {
         <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-violet-300">
           Tecnología y accesorios, pagas por SINPE.
         </h1>
-        <p class="mt-4 max-w-xl mx-auto text-neutral-300 leading-relaxed text-sm sm:text-base">
+        <p class="mt-4 max-w-xl mx-auto text-neutral-300 leading-relaxed text-sm sm:text-base [text-wrap:balance]">
           Sin cuenta y sin tarjeta. Eliges lo que quieres, nos escribes por WhatsApp y te confirmamos disponibilidad antes de cobrar. Cambio si el producto llega dañado.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
