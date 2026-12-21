@@ -66,6 +66,10 @@ export async function api(action, data = {}) {
   if (!res.ok) throw new Error('Algo salió mal de nuestro lado. Intenta de nuevo en unos minutos.');
   const out = await res.json().catch(() => null);
   if (!out || out.ok !== true) throw new Error(out?.error || 'Algo salió mal de nuestro lado. Intenta de nuevo en unos minutos.');
+  // Al entrar o registrarse, el servidor devuelve el token y el usuario: se guardan aquí.
+  if ((action === 'login' || action === 'register') && out.token && out.user) {
+    setSession(out.token, out.user);
+  }
   return out;
 }
 
