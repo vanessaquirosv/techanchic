@@ -281,7 +281,7 @@ async function loadPreciosRol(prod, view) {
           ${admin ? fila('Ganancia del producto', d.ganancia) : ''}
           ${fila('Comisión', d.comision, true)}
         </div>
-        <p class="mt-2 text-xs text-neutral-400">La comisión ya incluye el 5 % del código de vendedor.</p>
+        <p class="mt-2 text-xs text-neutral-400">La comisión sale de la ganancia después del 5 % del código de vendedor, y es la mitad de esa ganancia.</p>
       </div>`;
   } catch (err) {
     if (caja.isConnected) caja.innerHTML = '';

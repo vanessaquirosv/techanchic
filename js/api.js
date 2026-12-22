@@ -506,7 +506,12 @@ function demoCalcular(p, tramos) {
   const gov = tramo ? tramo.costo : 0;
   const goa = Math.max(0, tramos[0].costo - gov);
   const ganancia = venta - almacen - goa;
-  return { ventaFinal: venta, goaUnidad: goa, ganancia, comision: ganancia > 0 ? Math.round(ganancia * 0.95 / 2) : 0 };
+  // Comisión: mitad de la ganancia con el 5 % del código ya restado del precio.
+  const ventaCodigo = Math.round(venta * 0.95);
+  const difCodigo = Math.max(0, Math.round(ventaCodigo - almacen));
+  const tramoCodigo = tramos.find(t => difCodigo >= t.difMin && difCodigo <= t.difMax);
+  const gananciaCodigo = ventaCodigo - almacen - Math.max(0, tramos[0].costo - (tramoCodigo ? tramoCodigo.costo : 0));
+  return { ventaFinal: venta, goaUnidad: goa, ganancia, comision: gananciaCodigo > 0 ? Math.round(gananciaCodigo / 2) : 0 };
 }
 function demoPreciosDefecto() {
   return {
