@@ -93,6 +93,15 @@ function drawCart(view) {
         <aside class="tc-panel p-5 lg:sticky lg:top-[calc(var(--tc-header-h,4rem)+1rem)]">
           <h2 class="text-sm font-semibold uppercase tracking-wider text-violet-300/90">Resumen</h2>
 
+          <div class="mt-4">
+            <label class="tc-label" for="sellerCode">Código de vendedor <span class="text-neutral-400">(opcional)</span></label>
+            <div class="flex gap-2">
+              <input id="sellerCode" class="tc-input" autocomplete="off" maxlength="30" placeholder="Ej.: CARLA" value="${escapeHtml(localStorage.getItem(SELLER_KEY) || '')}">
+              <button type="button" id="sellerCodeApply" class="tc-btn tc-btn-ghost shrink-0">Aplicar</button>
+            </div>
+            <p id="sellerCodeMsg" class="mt-1 text-xs text-neutral-400" aria-live="polite">Si te lo pasó un vendedor, lo aplicás aquí y pagás 5 % menos en todos los productos.</p>
+          </div>
+
           <div class="mt-4 space-y-2 text-sm">
             <div class="flex justify-between text-neutral-300"><span>Subtotal</span><span id="sumSubtotal">—</span></div>
             <div class="flex justify-between text-neutral-300">
@@ -204,6 +213,10 @@ function drawCart(view) {
     drawCart(view);
   });
 
+  // ── Código de vendedor ──
+  view.querySelector('#sellerCodeApply').addEventListener('click', () => aplicarCodigo(view, items));
+  if (localStorage.getItem(SELLER_KEY)) marcarCodigo(view, true);
+
   // ── Cotización (subtotal + costo operativo del servidor) ──
   quote(view, items);
 
@@ -218,18 +231,47 @@ function drawCart(view) {
 }
 
 let lastQuote = null;
+const SELLER_KEY = 'tc_codigo_vendedor';
+
+function marcarCodigo(view, aplicado, texto) {
+  const msg = view.querySelector('#sellerCodeMsg');
+  if (!msg) return;
+  msg.textContent = texto || (aplicado ? 'Código aplicado: pagás 5 % menos en todos los productos.' : '');
+  msg.className = `mt-1 text-xs ${aplicado ? 'text-emerald-300' : 'text-neutral-400'}`;
+}
+
+/** Valida el código con el servidor y vuelve a cotizar. */
+async function aplicarCodigo(view, items) {
+  const codigo = view.querySelector('#sellerCode').value.trim();
+  if (!codigo) {
+    localStorage.removeItem(SELLER_KEY);
+    marcarCodigo(view, false, 'Quitaste el código de vendedor.');
+    return quote(view, items);
+  }
+  localStorage.setItem(SELLER_KEY, codigo);
+  await quote(view, items);
+}
 
 async function quote(view, items) {
   lastQuote = null;
+  const codigo = localStorage.getItem(SELLER_KEY) || '';
   try {
-    const q = await api('quoteCart', { items });
+    const q = await api('quoteCart', { items, codigo });
     lastQuote = q;
+    if (codigo) marcarCodigo(view, !!q.codigoAplicado, q.codigoAplicado ? undefined : 'Ese código no está activo.');
     if (!view.isConnected) return;
     view.querySelector('#sumSubtotal').textContent = fmtCRC(q.subtotal);
     view.querySelector('#sumOpCost').textContent = q.opCost == null ? 'Por confirmar' : fmtCRC(q.opCost);
     view.querySelector('#sumTotal').textContent = q.opCost == null ? `${fmtCRC(q.subtotal)} +` : fmtCRC(q.total);
   } catch (err) {
     if (!view.isConnected) return;
+    if (codigo && /código de vendedor/i.test(err.message)) {
+      // el código no existe o ya no está activo: se quita y se cotiza sin él
+      localStorage.removeItem(SELLER_KEY);
+      marcarCodigo(view, false, err.message);
+      toast(err.message, 'error');
+      return quote(view, items);
+    }
     // sin conexión al backend: mostrar subtotal local
     const subtotal = items.reduce((s, it) => {
       const p = getProduct(it.code);
@@ -267,6 +309,7 @@ async function placeOrder(view, canal) {
       items: getCart(),
       buyer: { nombre, direccion },
       canal,
+      codigo: localStorage.getItem(SELLER_KEY) || '',
     });
     const order = out.order;
     const message = buildMessage(order);

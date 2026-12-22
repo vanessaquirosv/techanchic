@@ -106,13 +106,25 @@ function priceInfo(prod) {
   return { price, dif: almacen == null ? null : Math.max(0, price - almacen) };
 }
 
-async function resolveItems(items) {
+/** Vendedores de la demo (código → userId). El de producción vive en la hoja Vendedores. */
+const DEMO_VENDEDORES = { CARLA: 'demo-vendedora' };
+/** Valida el código de vendedor de la demo. Devuelve su userId o lanza error. */
+function demoVendedor(codigo) {
+  const c = String(codigo || '').trim().toUpperCase();
+  if (!c) return null;
+  const id = DEMO_VENDEDORES[c];
+  if (!id) throw new Error('Ese código de vendedor no existe o ya no está activo.');
+  return id;
+}
+
+async function resolveItems(items, conCodigo = false) {
   const cat = await loadCatalog();
   const out = [];
   for (const it of items || []) {
     const prod = cat.products.find(p => p.code === it.code);
     if (!prod) continue;
-    const { price, dif } = priceInfo(prod);
+    const { price: precio, dif } = priceInfo(prod);
+    const price = conCodigo ? Math.round(precio * 0.95) : precio;
     out.push({
       code: prod.code,
       name: prod.name,
@@ -172,12 +184,14 @@ async function mockApi(action, data) {
   switch (action) {
     // ── Carrito / órdenes ──
     case 'quoteCart': {
-      const items = await resolveItems(data.items);
-      return { ok: true, items, ...quoteFromItems(items) };
+      const vendedorId = demoVendedor(data.codigo);
+      const items = await resolveItems(data.items, !!vendedorId);
+      return { ok: true, items, codigoAplicado: !!vendedorId, descuentoCodigo: vendedorId ? 5 : 0, ...quoteFromItems(items) };
     }
 
     case 'createOrder': {
-      const items = await resolveItems(data.items);
+      const vendedorId = demoVendedor(data.codigo);
+      const items = await resolveItems(data.items, !!vendedorId);
       if (!items.length) throw new Error('Tu carrito está vacío. Agregá productos para ordenar.');
       const q = quoteFromItems(items);
       let code;
@@ -185,6 +199,7 @@ async function mockApi(action, data) {
       const user = currentMockUser(users);
       const order = {
         code,
+        codigoVendedor: vendedorId ? String(data.codigo).trim().toUpperCase() : '',
         createdAt: new Date().toISOString(),
         canal: data.canal || 'WhatsApp',
         buyer: {
