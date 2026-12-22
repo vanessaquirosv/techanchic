@@ -279,6 +279,7 @@ async function loadPreciosRol(prod, view) {
           ${fila('Precio de venta', d.venta)}
           ${admin ? fila('Costo operativo asumido por unidad (GOA)', d.goaUnidad) : ''}
           ${admin ? fila('Ganancia del producto', d.ganancia) : ''}
+          ${admin ? fila('Ganancia con código de vendedor (5 % menos)', d.gananciaCodigo) : ''}
           ${fila('Comisión', d.comision, true)}
         </div>
         <p class="mt-2 text-xs text-neutral-400">La comisión sale de la ganancia después del 5 % del código de vendedor, y es la mitad de esa ganancia.</p>

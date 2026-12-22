@@ -466,7 +466,7 @@ async function mockApi(action, data) {
       if (!p) throw new Error('Ese producto ya no existe.');
       const c = demoCalcular(p, DEFAULT_OPCOST_TIERS_DEMO);
       const out = { ok: true, code: p.code, venta: c.ventaFinal, comision: c.comision };
-      if (rol === 'Admin') Object.assign(out, { almacen: p.almacen, goaUnidad: c.goaUnidad, ganancia: c.ganancia });
+      if (rol === 'Admin') Object.assign(out, { almacen: p.almacen, goaUnidad: c.goaUnidad, ganancia: c.ganancia, gananciaCodigo: c.gananciaCodigo });
       return out;
     }
     case 'webEliminarProducto': {
@@ -511,7 +511,7 @@ function demoCalcular(p, tramos) {
   const difCodigo = Math.max(0, Math.round(ventaCodigo - almacen));
   const tramoCodigo = tramos.find(t => difCodigo >= t.difMin && difCodigo <= t.difMax);
   const gananciaCodigo = ventaCodigo - almacen - Math.max(0, tramos[0].costo - (tramoCodigo ? tramoCodigo.costo : 0));
-  return { ventaFinal: venta, goaUnidad: goa, ganancia, comision: gananciaCodigo > 0 ? Math.round(gananciaCodigo / 2) : 0 };
+  return { ventaFinal: venta, goaUnidad: goa, ganancia, gananciaCodigo, comision: gananciaCodigo > 0 ? Math.round(gananciaCodigo / 2) : 0 };
 }
 function demoPreciosDefecto() {
   return {

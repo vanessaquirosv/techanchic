@@ -190,7 +190,7 @@ function fila(p) {
           <div class="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             <div><p class="text-neutral-400">Almacén</p><p class="font-semibold text-neutral-200">${colones(p.almacen)}</p></div>
             <div><p class="text-neutral-400">Venta</p><p class="font-semibold text-neutral-200">${colones(p.ventaFinal ?? p.price)}</p></div>
-            <div><p class="text-neutral-400">Ganancia</p><p class="font-semibold ${ganancia > 0 ? 'text-emerald-300' : 'text-red-300'}">${colones(ganancia)}</p><p class="text-[11px] text-neutral-500">GOA por unidad: ${colones(p.goaUnidad || 0)}</p></div>
+            <div><p class="text-neutral-400">Ganancia</p><p class="font-semibold ${ganancia > 0 ? 'text-emerald-300' : 'text-red-300'}">${colones(ganancia)}</p><p class="text-[11px] text-neutral-500">Con código: ${colones(p.gananciaCodigo ?? 0)} · GOA: ${colones(p.goaUnidad || 0)}</p></div>
             <div><p class="text-neutral-400">Comisión vendedor</p><p class="font-semibold text-violet-200">${colones(comision)}</p></div>
           </div>
         </div>
