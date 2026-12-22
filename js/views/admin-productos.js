@@ -177,7 +177,12 @@ function fila(p) {
         </div>
         <span class="shrink-0 self-start rounded-full border px-2 py-0.5 text-xs font-semibold ${estado[1]}">${estado[0]}</span>
       </div>
-      <div class="mt-3 flex flex-wrap gap-2">
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        ${p.almacenUrl
+          ? `<a href="${escapeHtml(p.almacenUrl)}" target="_blank" rel="noopener noreferrer" class="tc-btn-ghost !py-1.5 !text-sm text-violet-200">Ver en almacén ↗</a>${p.almacenCode ? `<span class="text-xs text-neutral-400 font-mono">${escapeHtml(p.almacenCode)}</span>` : ''}`
+          : '<span class="text-xs text-amber-300">Sin enlace de almacén: agregalo en Editar</span>'}
+      </div>
+      <div class="mt-2 flex flex-wrap gap-2">
         <button type="button" class="tc-btn-secondary !py-1.5 !text-sm" data-editar>Editar</button>
         <button type="button" class="tc-btn-ghost !py-1.5 !text-sm" data-agotado>${p.agotado ? 'Reactivar' : 'Marcar agotado'}</button>
         <button type="button" class="tc-btn-ghost !py-1.5 !text-sm text-red-300" data-eliminar>Borrar</button>
@@ -217,6 +222,10 @@ function abrirFormulario(view, p, productos, pintar) {
         </div>
         <label class="tc-label" for="prDescripcion">Descripción</label>
         <textarea id="prDescripcion" rows="3" maxlength="600" class="tc-input">${escapeHtml(d.desc)}</textarea>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div><label class="tc-label" for="prAlmacenCodigo">Código en el almacén</label><input id="prAlmacenCodigo" class="tc-input" value="${escapeHtml(d.almacenCode || '')}"></div>
+          <div><label class="tc-label" for="prAlmacenUrl">Enlace en el almacén</label><input id="prAlmacenUrl" class="tc-input" placeholder="https://..." value="${escapeHtml(d.almacenUrl || '')}"></div>
+        </div>
         <label class="tc-label" for="prImg">Imagen (enlace o ID de Drive)</label>
         <input id="prImg" class="tc-input" value="${escapeHtml(d.img)}">
         <div class="flex flex-wrap gap-5 text-sm text-neutral-200">
@@ -263,6 +272,8 @@ function abrirFormulario(view, p, productos, pintar) {
       discountPct: $('#prDescuento').value || 0,
       hot: $('#prHot').checked,
       img: $('#prImg').value.trim(),
+      almacenCode: $('#prAlmacenCodigo').value.trim(),
+      almacenUrl: $('#prAlmacenUrl').value.trim(),
       agotado: $('#prAgotado').checked,
     };
     const error = validar(datos);
@@ -289,5 +300,6 @@ function validar(d) {
   if (!(Number(d.almacen) > 0)) return 'El precio de almacén tiene que ser mayor que 0.';
   if (!(Number(d.discountPct) >= 0 && Number(d.discountPct) <= 95)) return 'El descuento tiene que estar entre 0 y 95%.';
   if (d.img && !/^https?:\/\//.test(d.img) && !/^[A-Za-z0-9_-]{20,}$/.test(d.img)) return 'La imagen tiene que ser un enlace (http o https) o un ID de Drive.';
+  if (d.almacenUrl && !/^https?:\/\//.test(d.almacenUrl)) return 'El enlace del almacén tiene que empezar con http:// o https://.';
   return null;
 }

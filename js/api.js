@@ -530,7 +530,7 @@ async function demoProductosLista() {
       code: p.code, name: p.name, brand: p.brand || '', category: p.category || '', subcategory: p.subcategory || '',
       desc: p.desc || '', specs: p.specs || [], price: p.price, almacen: Math.round(p.price * 0.6 / 10) * 10,
       discountPct: p.discountPct || 0, hot: !!p.hot, img: p.img || '', colors: p.colors || [],
-      almacenCode: '', almacenUrl: '', agotado: false, agotadoAt: '', publico: true,
+      almacenCode: '', almacenUrl: 'https://neoscr.com/', agotado: false, agotadoAt: '', publico: true,
     }));
     if (cat.products.length > 2) prods[1].agotado = true, prods[1].publico = false;
     dbWrite(DB_PRODUCTS, prods);
