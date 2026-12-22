@@ -31,6 +31,22 @@ export function precioVentaPreview(costo) {
   const base = c + c * pct / 100;
   return Math.ceil((base - Math.max(1e-6, Math.abs(base) * 1e-9)) / PASO) * PASO;
 }
+// Tabla de costos operativos (misma que el servidor): para la vista previa del formulario.
+const TRAMOS_GO = [
+  { difMin: 0, difMax: 1000, costo: 3000 }, { difMin: 1001, difMax: 1500, costo: 2800 },
+  { difMin: 1501, difMax: 2000, costo: 2600 }, { difMin: 2001, difMax: 2500, costo: 2400 },
+  { difMin: 2501, difMax: 3000, costo: 2200 }, { difMin: 3001, difMax: 3500, costo: 2000 },
+  { difMin: 3501, difMax: 4000, costo: 1800 }, { difMin: 4001, difMax: 4500, costo: 1600 },
+  { difMin: 4501, difMax: 5000, costo: 1400 }, { difMin: 5001, difMax: 5500, costo: 1200 },
+  { difMin: 5501, difMax: 6000, costo: 1000 }, { difMin: 6001, difMax: 7000, costo: 500 },
+  { difMin: 7001, difMax: 999999999, costo: 0 },
+];
+function gananciaVistaPrevia(venta, almacen) {
+  const dif = Math.max(0, Math.round(venta - almacen));
+  const t = TRAMOS_GO.find(x => dif >= x.difMin && dif <= x.difMax);
+  return venta - almacen - Math.max(0, TRAMOS_GO[0].costo - (t ? t.costo : 0));
+}
+
 const colones = (n) => '₡' + Math.round(Number(n) || 0).toLocaleString('es-CR').replace(/,/g, ' ');
 
 // ── Vista ───────────────────────────────────────────────────────
@@ -158,7 +174,9 @@ export async function renderAdminProductos(view) {
 }
 
 function fila(p) {
-  const ganancia = p.price - p.almacen;
+  // Ganancia, GOA y comisión vienen calculados del servidor (son datos privados).
+  const ganancia = p.ganancia ?? (p.price - p.almacen - (p.goaUnidad || 0));
+  const comision = p.comision ?? 0;
   const estado = p.agotado ? ['Agotado', 'text-red-300 border-red-400/40']
     : p.publico ? ['Publicado', 'text-emerald-300 border-emerald-400/40']
     : ['Oculto', 'text-amber-300 border-amber-400/40'];
@@ -169,10 +187,11 @@ function fila(p) {
         <div class="min-w-0 flex-1">
           <p class="truncate font-semibold text-neutral-100">${escapeHtml(p.name)}</p>
           <p class="truncate text-xs text-neutral-400">${escapeHtml(p.brand || 'Sin marca')} · ${escapeHtml(p.category || 'Sin categoría')} · <span class="font-mono">${escapeHtml(p.code)}</span></p>
-          <div class="mt-2 grid grid-cols-3 gap-2 text-xs">
+          <div class="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             <div><p class="text-neutral-400">Almacén</p><p class="font-semibold text-neutral-200">${colones(p.almacen)}</p></div>
-            <div><p class="text-neutral-400">Venta</p><p class="font-semibold text-neutral-200">${colones(p.price)}</p></div>
-            <div><p class="text-neutral-400">Ganancia (venta − almacén)</p><p class="font-semibold ${ganancia > 0 ? 'text-emerald-300' : 'text-red-300'}">${colones(ganancia)}</p></div>
+            <div><p class="text-neutral-400">Venta</p><p class="font-semibold text-neutral-200">${colones(p.ventaFinal ?? p.price)}</p></div>
+            <div><p class="text-neutral-400">Ganancia</p><p class="font-semibold ${ganancia > 0 ? 'text-emerald-300' : 'text-red-300'}">${colones(ganancia)}</p><p class="text-[11px] text-neutral-500">GOA por unidad: ${colones(p.goaUnidad || 0)}</p></div>
+            <div><p class="text-neutral-400">Comisión vendedor</p><p class="font-semibold text-violet-200">${colones(comision)}</p></div>
           </div>
         </div>
         <span class="shrink-0 self-start rounded-full border px-2 py-0.5 text-xs font-semibold ${estado[1]}">${estado[0]}</span>
@@ -247,7 +266,7 @@ function abrirFormulario(view, p, productos, pintar) {
     if (costo > 0) {
       const venta = precioVentaPreview(costo);
       $('#prVenta').textContent = colones(venta);
-      $('#prGanancia').textContent = colones(venta - costo);
+      $('#prGanancia').textContent = colones(gananciaVistaPrevia(venta, costo));
     } else {
       $('#prVenta').textContent = '—';
       $('#prGanancia').textContent = '—';

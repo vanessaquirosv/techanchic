@@ -382,7 +382,9 @@ async function mockApi(action, data) {
 
     case 'webListarProductos': {
       requireDemoRol(users, ['Admin']);
-      return { ok: true, productos: await demoProductosLista(), categorias: ['Tecnología', 'Moda', 'Hogar', 'Belleza'] };
+      const tramos = DEFAULT_OPCOST_TIERS_DEMO;
+      const productos = (await demoProductosLista()).map(p => ({ ...p, ...demoCalcular(p, tramos) }));
+      return { ok: true, productos, categorias: ['Tecnología', 'Moda', 'Hogar', 'Belleza'] };
     }
     case 'webGuardarProducto': {
       requireDemoRol(users, ['Admin']);
@@ -459,6 +461,27 @@ async function mockApi(action, data) {
 
 
 const DB_PRECIOS_CFG = 'tc_demo_precios';
+const DEFAULT_OPCOST_TIERS_DEMO = [
+  { difMin: 0, difMax: 1000, costo: 3000 }, { difMin: 1001, difMax: 1500, costo: 2800 },
+  { difMin: 1501, difMax: 2000, costo: 2600 }, { difMin: 2001, difMax: 2500, costo: 2400 },
+  { difMin: 2501, difMax: 3000, costo: 2200 }, { difMin: 3001, difMax: 3500, costo: 2000 },
+  { difMin: 3501, difMax: 4000, costo: 1800 }, { difMin: 4001, difMax: 4500, costo: 1600 },
+  { difMin: 4501, difMax: 5000, costo: 1400 }, { difMin: 5001, difMax: 5500, costo: 1200 },
+  { difMin: 5501, difMax: 6000, costo: 1000 }, { difMin: 6001, difMax: 7000, costo: 500 },
+  { difMin: 7001, difMax: 999999999, costo: 0 },
+];
+/** Ganancia, GOA y comisión de un producto (réplica de Productos.gs, solo para la demo). */
+function demoCalcular(p, tramos) {
+  const pct = Math.min(95, Math.max(0, Number(p.discountPct) || 0));
+  const venta = Math.round((Number(p.price) || 0) * (1 - pct / 100));
+  const almacen = Number(p.almacen) || 0;
+  const dif = Math.max(0, Math.round(venta - almacen));
+  const tramo = tramos.find(t => dif >= t.difMin && dif <= t.difMax);
+  const gov = tramo ? tramo.costo : 0;
+  const goa = Math.max(0, tramos[0].costo - gov);
+  const ganancia = venta - almacen - goa;
+  return { ventaFinal: venta, goaUnidad: goa, ganancia, comision: ganancia > 0 ? Math.round(ganancia * 0.95 / 2) : 0 };
+}
 function demoPreciosDefecto() {
   return {
     markupMode: 'curva',
