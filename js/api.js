@@ -443,6 +443,17 @@ async function mockApi(action, data) {
       const publicables = prods.filter(p => p.publico && !p.agotado).length;
       return { ok: true, productos: publicables, ocultos: prods.length - publicables, avisos: [], commit: '', fecha: new Date().toISOString(), demo: true };
     }
+    case 'webPreciosProducto': {
+      const actor = currentMockUser(users);
+      const rol = actor ? rolOf(actor) : '';
+      if (rol !== 'Admin' && rol !== 'Vendedor') throw new Error('No tenés permiso para ver estos precios.');
+      const p = (await demoProductosLista()).find(x => x.code === data.code);
+      if (!p) throw new Error('Ese producto ya no existe.');
+      const c = demoCalcular(p, DEFAULT_OPCOST_TIERS_DEMO);
+      const out = { ok: true, code: p.code, venta: c.ventaFinal, comision: c.comision };
+      if (rol === 'Admin') Object.assign(out, { almacen: p.almacen, goaUnidad: c.goaUnidad, ganancia: c.ganancia });
+      return out;
+    }
     case 'webEliminarProducto': {
       requireDemoRol(users, ['Admin']);
       const prods = await demoProductosLista();

@@ -8,6 +8,7 @@ import { loadCatalog, getProduct, unavailableProduct } from '../catalog.js';
 import { addToCart } from '../cart-state.js';
 import { discountedPrice } from '../pricing.js';
 import { TC_CONFIG, fmtCRC, driveImageUrl } from '../tc-config.js';
+import { api, getSession } from '../api.js';
 import { toast, priceHtml, productImg, imgOrPlaceholder, escapeHtml, loadReviews } from '../modals.js';
 import { icon } from '../icons.js';
 import { productCard } from '../product-card.js';
@@ -94,6 +95,7 @@ function renderFound(view, cat, prod) {
           <h1 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-white leading-tight">${escapeHtml(prod.name)}</h1>
           <div class="mt-2 flex items-center gap-2" id="pmRating"></div>
           <div class="mt-3">${priceHtml(prod, { size: 'text-3xl' })}</div>
+          <div id="pmRolPrecios"></div>
 
           ${colors.length ? `
             <div class="mt-5">
@@ -196,6 +198,7 @@ function renderFound(view, cat, prod) {
   });
 
   loadReviews(prod, view);
+  loadPreciosRol(prod, view);
   if (!prod.combo) relatedSection(view, related(cat, prod), prod.subcategory ? `Más en ${prod.subcategory}` : `Más en ${prod.category}`);
 }
 
@@ -248,5 +251,39 @@ function renderMissing(view, cat, code) {
   else {
     const hot = (cat.home?.hot || []).map(c => getProduct(c)).filter(Boolean);
     relatedSection(view, hot, 'Lo más Hot');
+  }
+}
+
+/**
+ * Precios para vendedores y admins (solo se piden si la sesión es de esos roles).
+ * Vendedor: venta y comisión. Admin: almacén, venta, ganancia, GOA y comisión.
+ */
+async function loadPreciosRol(prod, view) {
+  const rol = getSession()?.user?.rol;
+  const caja = view.querySelector('#pmRolPrecios');
+  if (!caja || (rol !== 'Admin' && rol !== 'Vendedor')) return;
+  try {
+    const d = await api('webPreciosProducto', { code: prod.code });
+    if (!caja.isConnected) return;
+    const fila = (texto, valor, destacado = false) => `
+      <div class="flex items-baseline justify-between gap-3 py-1.5 text-sm">
+        <span class="text-neutral-300">${texto}</span>
+        <span class="${destacado ? 'font-semibold text-violet-200' : 'text-neutral-100'} tabular-nums">${fmtCRC(valor)}</span>
+      </div>`;
+    const admin = rol === 'Admin';
+    caja.innerHTML = `
+      <div class="mt-4 rounded-xl border border-violet-500/25 bg-violet-500/5 p-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-violet-300">${admin ? 'Precios de administración' : 'Tu comisión'}</p>
+        <div class="mt-2 divide-y divide-violet-500/10">
+          ${admin ? fila('Precio de almacén', d.almacen) : ''}
+          ${fila('Precio de venta', d.venta)}
+          ${admin ? fila('Costo operativo asumido por unidad (GOA)', d.goaUnidad) : ''}
+          ${admin ? fila('Ganancia del producto', d.ganancia) : ''}
+          ${fila('Comisión', d.comision, true)}
+        </div>
+        <p class="mt-2 text-xs text-neutral-400">La comisión ya incluye el 5 % del código de vendedor.</p>
+      </div>`;
+  } catch (err) {
+    if (caja.isConnected) caja.innerHTML = '';
   }
 }
