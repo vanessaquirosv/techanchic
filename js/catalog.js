@@ -62,7 +62,7 @@ export function catalogCategories(cat) {
   const list = (cat.categories || []).map(c => ({ name: c.name, subs: [...(c.subs || [])] }));
   const byName = new Map(list.map(c => [c.name, c]));
   for (const prod of cat.products) {
-    if (!prod.category) continue;
+    if (!prod.category || prod.combo) continue;   // los combos no son departamento
     let entry = byName.get(prod.category);
     if (!entry) { entry = { name: prod.category, subs: [] }; byName.set(prod.category, entry); list.push(entry); }
     if (prod.subcategory && !entry.subs.includes(prod.subcategory)) entry.subs.push(prod.subcategory);

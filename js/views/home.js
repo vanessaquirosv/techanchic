@@ -8,7 +8,7 @@ import { icon } from '../icons.js';
 import { productCard } from '../product-card.js';
 import { discountedPrice } from '../pricing.js';
 import { fmtCRC } from '../tc-config.js';
-import { escapeHtml } from '../modals.js';
+import { escapeHtml, productImg, imgOrPlaceholder } from '../modals.js';
 import { storeHref } from '../route.js';
 import { syncInstallButtons } from '../pwa.js';
 
@@ -50,6 +50,18 @@ export async function renderHome(view) {
           <a href="#/tienda" class="tc-btn-primary">Ver productos</a>
           <a href="#/compras" class="text-sm font-medium text-neutral-300 underline underline-offset-4 hover:text-fuchsia-300">Rastrear mi compra</a>
         </div>
+      </section>
+
+      <!-- Combos: protagonistas de Inicio -->
+      <section id="homeCombos" class="pb-8 hidden">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h2 class="tc-section-title flex items-center gap-2">${icon('sparkle', 'h-5 w-5')}<span>Combos de temporada</span></h2>
+            <div class="tc-title-rule mt-2"></div>
+          </div>
+        </div>
+        <p class="mt-3 text-sm text-neutral-400">Productos que van juntos, con precio de combo. Lo que ves es lo que pagás.</p>
+        <div id="homeCombosGrid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
       </section>
 
       <!-- Instalar como app (solo aparece si el teléfono lo permite) -->
@@ -105,15 +117,6 @@ export async function renderHome(view) {
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
         </div>
         <div id="homeHotGrid" class="tc-rail mt-5 md:mt-6"></div>
-      </section>
-
-      <!-- Combos -->
-      <section id="homeCombos" class="py-8 hidden">
-        <div>
-          <h2 class="tc-section-title flex items-center gap-2">${icon('sparkle', 'h-5 w-5')}<span>Combos y ofertas exclusivas</span></h2>
-          <div class="tc-title-rule mt-2"></div>
-        </div>
-        <div id="homeCombosGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
       <!-- Promociones -->
@@ -188,32 +191,45 @@ function railItem(card) {
 /** Tarjeta de combo: paquete con precio especial (se ordena como un solo ítem). */
 function comboCard(combo, byCode) {
   const el = document.createElement('article');
-  el.className = 'tc-card tc-fade-in';
+  el.className = 'tc-card tc-fade-in flex flex-col overflow-hidden';
   const items = (combo.items || []).map(i => ({ prod: byCode(i.code), qty: i.qty || 1 })).filter(x => x.prod);
   const regular = items.reduce((s, x) => s + discountedPrice(x.prod.price, x.prod.discountPct) * x.qty, 0);
+  const precio = combo.price || regular;
+  const ahorro = Math.max(0, regular - precio);
 
   el.innerHTML = `
-    <div class="p-5 flex flex-col h-full">
-      <span class="tc-badge-promo !static self-start">Combo</span>
-      <h3 class="mt-2 font-serif text-lg font-semibold text-white">${escapeHtml(combo.name || 'Combo especial')}</h3>
-      ${combo.desc ? `<p class="mt-1 text-sm text-neutral-400">${escapeHtml(combo.desc)}</p>` : ''}
-      <ul class="mt-3 space-y-1">
-        ${items.map(x => `<li class="text-sm text-neutral-300 flex gap-2"><span class="text-fuchsia-400">▸</span>${x.qty}× ${escapeHtml(x.prod.name)}</li>`).join('')}
+    <div class="flex items-center gap-2 bg-neutral-950/60 p-4">
+      ${items.map((x, i) => `
+        ${i > 0 ? '<span class="text-lg font-semibold text-violet-300" aria-hidden="true">+</span>' : ''}
+        <div class="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-neutral-900 sm:h-24 sm:w-24">
+          ${imgOrPlaceholder(productImg(x.prod), 'h-full w-full object-contain p-1', x.prod.name)}
+        </div>`).join('')}
+    </div>
+    <div class="flex flex-1 flex-col gap-3 p-5">
+      <div class="flex items-start justify-between gap-3">
+        <h3 class="font-serif text-xl font-semibold leading-snug text-white">${escapeHtml(combo.name || 'Combo especial')}</h3>
+        ${ahorro > 0 ? `<span class="tc-badge-promo !static shrink-0">Ahorrás ${fmtCRC(ahorro)}</span>` : ''}
+      </div>
+      ${combo.desc ? `<p class="text-sm text-neutral-400">${escapeHtml(combo.desc)}</p>` : ''}
+      <ul class="space-y-1 text-sm text-neutral-300">
+        ${items.map(x => `<li class="flex gap-2"><span class="text-fuchsia-400" aria-hidden="true">▸</span><span>${x.qty}× ${escapeHtml(x.prod.name)}</span></li>`).join('')}
       </ul>
-      <div class="mt-4 flex items-center justify-between gap-3">
+      <div class="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
         <div>
-          <span class="text-xl font-bold text-white">${fmtCRC(combo.price || regular)}</span>
-          ${combo.price && combo.price < regular ? `<span class="tc-price-old ml-1.5">${fmtCRC(regular)}</span>` : ''}
+          <p class="text-xs text-neutral-400">Precio del combo</p>
+          <p class="flex items-baseline gap-2">
+            <span class="text-2xl font-bold tabular-nums text-white">${fmtCRC(precio)}</span>
+            ${ahorro > 0 ? `<span class="tc-price-old">${fmtCRC(regular)}</span>` : ''}
+          </p>
         </div>
-        <button type="button" class="tc-btn-primary !px-4 !py-2 !text-sm" data-combo-add>Agregar combo</button>
+        <button type="button" class="tc-btn-primary !px-5 !py-3" data-combo-add>Agregar combo</button>
       </div>
     </div>`;
 
   el.querySelector('[data-combo-add]').addEventListener('click', async () => {
     const { addToCart } = await import('../cart-state.js');
     const { toast } = await import('../modals.js');
-    // el combo existe como pseudo-producto en el catálogo → una sola línea
-    // en el carrito con su precio especial
+    // el combo existe como producto en el catálogo → una sola línea en el carrito con su precio especial
     if (combo.code && byCode(combo.code)) {
       addToCart(combo.code, 1, '');
     } else {
