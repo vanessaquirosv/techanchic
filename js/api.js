@@ -107,7 +107,8 @@ function priceInfo(prod) {
 }
 
 /** Vendedores de la demo (código → userId). El de producción vive en la hoja Vendedores. */
-const DEMO_VENDEDORES = { CARLA: 'demo-vendedora' };
+// La demo tiene una sola cuenta admin (demo-tester); LUIS y VANESSA apuntan a ella para probar.
+const DEMO_VENDEDORES = { CARLA: 'demo-vendedora', LUIS: 'demo-tester', VANESSA: 'demo-tester' };
 /** Valida el código de vendedor de la demo. Devuelve su userId o lanza error. */
 function demoVendedor(codigo) {
   const c = String(codigo || '').trim().toUpperCase();
