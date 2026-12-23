@@ -459,6 +459,22 @@ async function mockApi(action, data) {
       const publicables = prods.filter(p => p.publico && !p.agotado).length;
       return { ok: true, productos: publicables, ocultos: prods.length - publicables, avisos: [], commit: '', fecha: new Date().toISOString(), demo: true };
     }
+    case 'webMarcas': {
+      requireDemoRol(users, ['Admin']);
+      const prods = await demoProductosLista();
+      const revertir = data.modo === 'revertir';
+      const cambios = prods.filter(p => revertir ? p.marcaAnterior !== undefined : p.brand === 'COACH')
+        .map(p => ({ code: p.code, name: p.name, desde: p.brand, hacia: revertir ? p.marcaAnterior : 'GENERICA' }));
+      if (data.modo !== 'revisar') {
+        cambios.forEach(c => {
+          const p = prods.find(x => x.code === c.code);
+          if (revertir) delete p.marcaAnterior; else p.marcaAnterior = p.brand;
+          p.brand = c.hacia;
+        });
+        dbWrite(DB_PRODUCTS, prods);
+      }
+      return { ok: true, cambios };
+    }
     case 'webPreciosTienda': {
       const actor = currentMockUser(users);
       const rol = actor ? rolOf(actor) : '';

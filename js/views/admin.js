@@ -10,6 +10,7 @@ import { icon } from '../icons.js';
 import { parseHash } from '../route.js';
 import { renderAdminProductos } from './admin-productos.js';
 import { renderAdminPrecios } from './admin-precios.js';
+import { renderAdminCatalogo } from './admin-catalogo.js';
 
 const ROLES = ['Usuario', 'Vendedor', 'Admin'];
 const ROL_DESCRIPCION = {
@@ -34,6 +35,7 @@ export async function renderAdmin(view) {
   const seccion = parseHash().args[0];
   if (seccion === 'productos') { await renderAdminProductos(view); return; }
   if (seccion === 'precios') { await renderAdminPrecios(view); return; }
+  if (seccion === 'catalogo') { await renderAdminCatalogo(view); return; }
 
   view.innerHTML = `
     <div class="tc-fade-in">
@@ -154,6 +156,7 @@ export function menuAdmin(activa) {
     ${item('usuarios', '#/admin', 'Usuarios')}
     ${item('productos', '#/admin/productos', 'Productos')}
     ${item('precios', '#/admin/precios', 'Precios')}
+    ${item('catalogo', '#/admin/catalogo', 'Catálogo')}
   </nav>`;
 }
 
