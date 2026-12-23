@@ -39,12 +39,20 @@ export function openModal(contentHtml, { wide = false } = {}) {
 }
 
 // ── Toast ───────────────────────────────────────────────────────
-export function toast(message, type = 'info', ms = 3200) {
+export function toast(message, type = 'info', ms = 3200, action = null) {
   const el = document.createElement('div');
   el.className = `tc-toast ${type}`;
   const glyph = type === 'success' ? icon('check') : type === 'error' ? icon('x') : icon('info');
   el.innerHTML = `<span class="${type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-red-400' : 'text-violet-300'}">${glyph}</span><span></span>`;
   el.querySelector('span:last-child').textContent = message;
+  if (action) {
+    // acción opcional (p. ej. "Ver carrito"): un enlace de al menos 44 px
+    const a = document.createElement('a');
+    a.href = action.href;
+    a.textContent = action.label;
+    a.className = 'ml-2 inline-flex min-h-[44px] items-center font-semibold text-violet-300 underline underline-offset-4';
+    el.appendChild(a);
+  }
   toastRoot().appendChild(el);
   setTimeout(() => {
     el.style.transition = 'opacity .3s ease, transform .3s ease';

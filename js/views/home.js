@@ -276,7 +276,7 @@ function comboCard(combo, byCode) {
     } else {
       items.forEach(x => addToCart(x.prod.code, x.qty, '')); // respaldo (catálogos viejos)
     }
-    toast('Combo agregado al carrito', 'success');
+    toast('Combo agregado al carrito', 'success', 5000, { label: 'Ver carrito', href: '#/carrito' });
   });
 
   return el;
