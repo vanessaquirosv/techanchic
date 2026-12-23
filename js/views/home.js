@@ -8,7 +8,7 @@ import { icon } from '../icons.js';
 import { productCard } from '../product-card.js';
 import { discountedPrice } from '../pricing.js';
 import { fmtCRC } from '../tc-config.js';
-import { escapeHtml, productImg, imgOrPlaceholder } from '../modals.js';
+import { escapeHtml } from '../modals.js';
 import { storeHref } from '../route.js';
 import { syncInstallButtons } from '../pwa.js';
 
@@ -208,12 +208,9 @@ function comboCard(combo, byCode) {
   const ahorro = Math.max(0, regular - precio);
 
   el.innerHTML = `
-    <div class="flex items-center gap-2 bg-neutral-950/60 p-4">
-      ${items.map((x, i) => `
-        ${i > 0 ? '<span class="text-lg font-semibold text-violet-300" aria-hidden="true">+</span>' : ''}
-        <div class="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-neutral-900 sm:h-24 sm:w-24">
-          ${imgOrPlaceholder(productImg(x.prod), 'h-full w-full object-contain p-1', x.prod.name)}
-        </div>`).join('')}
+    <div class="relative aspect-square w-full overflow-hidden bg-neutral-950">
+      <img src="img/combos/${escapeHtml(combo.code || '')}.jpg" alt="${escapeHtml(combo.name || 'Combo especial')}, imagen ilustrativa" class="h-full w-full object-cover" loading="lazy" width="1024" height="1024">
+      <span class="absolute bottom-2 left-2 rounded-md bg-black/60 px-2 py-0.5 text-[11px] text-neutral-200">Imagen ilustrativa</span>
     </div>
     <div class="flex flex-1 flex-col gap-3 p-5">
       <div class="flex items-start justify-between gap-3">
