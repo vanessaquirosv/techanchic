@@ -8,6 +8,7 @@ import { addToCart } from './cart-state.js';
 import { toast, priceHtml, productImg, imgOrPlaceholder, escapeHtml } from './modals.js';
 import { productHref } from './route.js';
 import { icon } from './icons.js';
+import { cajaPrecioRol } from './role-prices.js';
 
 /**
  * Crea el elemento de una tarjeta de producto. Imagen cuadrada fija,
@@ -45,6 +46,8 @@ export function productCard(prod) {
         </button>
       </div>
     </div>`;
+
+  card.querySelector('[data-add]').parentElement.before(cajaPrecioRol(prod.code));
 
   card.querySelector('[data-add]').addEventListener('click', () => {
     // con varios colores, se elige en la página del producto

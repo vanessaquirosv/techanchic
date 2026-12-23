@@ -411,7 +411,7 @@ async function mockApi(action, data) {
       const registro = {
         name: String(data.name).trim(), brand: String(data.brand || '').trim(), category: String(data.category || ''),
         subcategory: String(data.subcategory || ''), desc: String(data.desc || ''), specs: Array.isArray(data.specs) ? data.specs : [],
-        price: demoPrecioVenta(almacen), almacen, discountPct: Number(data.discountPct || 0), hot: !!data.hot,
+        price: (data.category === 'Combos' && prods.find(p => p.code === data.code)?.price) || demoPrecioVenta(almacen), almacen, discountPct: Number(data.discountPct || 0), hot: !!data.hot,
         img: String(data.img || ''), colors: Array.isArray(data.colors) ? data.colors : [],
         almacenCode: String(data.almacenCode || ''), almacenUrl: String(data.almacenUrl || ''),
         agotado: !!data.agotado, agotadoAt: data.agotado ? new Date().toISOString() : '',
@@ -458,6 +458,19 @@ async function mockApi(action, data) {
       const prods = await demoProductosLista();
       const publicables = prods.filter(p => p.publico && !p.agotado).length;
       return { ok: true, productos: publicables, ocultos: prods.length - publicables, avisos: [], commit: '', fecha: new Date().toISOString(), demo: true };
+    }
+    case 'webPreciosTienda': {
+      const actor = currentMockUser(users);
+      const rol = actor ? rolOf(actor) : '';
+      if (rol !== 'Admin' && rol !== 'Vendedor') throw new Error('No tenés permiso para ver estos precios.');
+      const precios = {};
+      for (const p of await demoProductosLista()) {
+        const c = demoCalcular(p, DEFAULT_OPCOST_TIERS_DEMO);
+        precios[p.code] = rol === 'Admin'
+          ? { venta: c.ventaFinal, comision: c.comision, ganancia: c.ganancia, gananciaCodigo: c.gananciaCodigo }
+          : { venta: c.ventaFinal, comision: c.comision };
+      }
+      return { ok: true, rol, precios };
     }
     case 'webPreciosProducto': {
       const actor = currentMockUser(users);

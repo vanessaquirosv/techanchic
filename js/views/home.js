@@ -11,6 +11,7 @@ import { fmtCRC } from '../tc-config.js';
 import { escapeHtml, productImg, imgOrPlaceholder } from '../modals.js';
 import { storeHref, productHref } from '../route.js';
 import { syncInstallButtons } from '../pwa.js';
+import { cajaPrecioRol } from '../role-prices.js';
 
 const STEPS = [
   {
@@ -266,6 +267,8 @@ function comboCard(combo, byCode) {
         <button type="button" class="tc-btn-primary !px-5 !py-3" data-combo-add>Agregar combo</button>
       </div>
     </div>`;
+
+  el.querySelector('[data-combo-add]').parentElement.before(cajaPrecioRol(combo.code));
 
   el.querySelector('[data-combo-add]').addEventListener('click', async () => {
     const { addToCart } = await import('../cart-state.js');

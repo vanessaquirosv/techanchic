@@ -49,6 +49,76 @@ function gananciaVistaPrevia(venta, almacen) {
 
 const colones = (n) => '₡' + Math.round(Number(n) || 0).toLocaleString('es-CR').replace(/,/g, ' ');
 
+// ── Filtros (se conservan mientras la página siga abierta) ──────
+const SIN = '__sin';
+const POR_PAGINA = 50;
+const FILTROS_VACIOS = { q: '', cat: '', sub: '', marca: '', estado: '', revisar: '', orden: 'nombre' };
+let filtros = { ...FILTROS_VACIOS };
+
+const normalizar = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const gananciaDe = (p) => p.ganancia ?? (p.price - p.almacen - (p.goaUnidad || 0));
+const ventaDe = (p) => p.ventaFinal ?? p.price;
+
+const ESTADOS = [
+  ['publicado', 'Publicados', p => p.publico && !p.agotado],
+  ['oculto', 'Ocultos', p => !p.publico && !p.agotado],
+  ['agotado', 'Agotados', p => p.agotado],
+  ['hot', 'Hot', p => p.hot],
+  ['descuento', 'Con descuento', p => Number(p.discountPct) > 0],
+];
+const REVISAR = [
+  ['imagen', 'Sin imagen', p => !p.img],
+  ['categoria', 'Sin categoría', p => !p.category],
+  ['subcategoria', 'Sin subcategoría', p => !p.subcategory],
+  ['marca', 'Sin marca o genérica', p => !p.brand || normalizar(p.brand) === 'generica'],
+  ['descripcion', 'Sin descripción', p => !p.desc],
+  ['enlace', 'Sin enlace de almacén', p => !p.almacenUrl],
+  ['ganancia', 'Sin ganancia', p => gananciaDe(p) <= 0],
+];
+const ORDENES = [
+  ['nombre', 'Nombre (A a Z)', (a, b) => String(a.name).localeCompare(String(b.name), 'es')],
+  ['ganancia-desc', 'Mayor ganancia', (a, b) => gananciaDe(b) - gananciaDe(a)],
+  ['ganancia-asc', 'Menor ganancia', (a, b) => gananciaDe(a) - gananciaDe(b)],
+  ['comision-desc', 'Mayor comisión', (a, b) => (b.comision || 0) - (a.comision || 0)],
+  ['venta-asc', 'Precio: menor a mayor', (a, b) => ventaDe(a) - ventaDe(b)],
+  ['venta-desc', 'Precio: mayor a menor', (a, b) => ventaDe(b) - ventaDe(a)],
+];
+
+/** ¿El producto pasa los filtros? `omitir` sirve para contar las opciones de un filtro. */
+function pasa(p, omitir = '') {
+  if (omitir !== 'q' && filtros.q) {
+    const texto = normalizar([p.name, p.brand, p.code, p.almacenCode, p.category, p.subcategory].join(' '));
+    if (!normalizar(filtros.q).split(/\s+/).every(palabra => texto.includes(palabra))) return false;
+  }
+  for (const [clave, campo] of [['cat', 'category'], ['sub', 'subcategory'], ['marca', 'brand']]) {
+    const v = filtros[clave];
+    if (omitir === clave || !v) continue;
+    if (v === SIN ? !!p[campo] : normalizar(p[campo]) !== v) return false;
+  }
+  if (omitir !== 'estado' && filtros.estado && !ESTADOS.find(e => e[0] === filtros.estado)?.[2](p)) return false;
+  if (omitir !== 'revisar' && filtros.revisar && !REVISAR.find(e => e[0] === filtros.revisar)?.[2](p)) return false;
+  return true;
+}
+
+/** Opciones de categoría, subcategoría o marca, con cuántos productos hay en cada una. */
+function opcionesDe(productos, clave, campo, todas) {
+  const cuenta = new Map();
+  for (const p of productos) {
+    if (!pasa(p, clave)) continue;
+    const valor = p[campo] ? normalizar(p[campo]) : SIN;
+    const item = cuenta.get(valor) || { texto: p[campo] || 'Sin dato', n: 0 };
+    item.n++;
+    cuenta.set(valor, item);
+  }
+  if (filtros[clave] && !cuenta.has(filtros[clave])) cuenta.set(filtros[clave], { texto: filtros[clave] === SIN ? 'Sin dato' : filtros[clave], n: 0 });
+  const orden = [...cuenta].sort((a, b) => a[1].texto.localeCompare(b[1].texto, 'es'));
+  return `<option value="">${todas}</option>` +
+    orden.map(([v, x]) => `<option value="${escapeHtml(v)}">${escapeHtml(x.texto)} (${x.n})</option>`).join('');
+}
+
+const opcionesFijas = (lista, todas) =>
+  (todas ? `<option value="">${todas}</option>` : '') + lista.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+
 // ── Vista ───────────────────────────────────────────────────────
 export async function renderAdminProductos(view) {
   const user = getSession()?.user;
@@ -76,16 +146,25 @@ export async function renderAdminProductos(view) {
         </div>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_12rem]">
-        <input id="prBuscar" type="search" class="tc-input" placeholder="Buscar por nombre, marca o código" aria-label="Buscar productos">
-        <select id="prCategoria" class="tc-input tc-select" aria-label="Filtrar por categoría">
-          <option value="">Todas las categorías</option>
-          ${CATEGORIAS.map(c => `<option value="${c}">${c}</option>`).join('')}
-          <option value="__sin">Sin categoría</option>
-        </select>
+      <div class="mt-6">
+        <input id="prBuscar" type="search" class="tc-input" placeholder="Buscar por nombre, marca, código o subcategoría" aria-label="Buscar productos" value="${escapeHtml(filtros.q)}">
       </div>
-      <p id="prContador" class="mt-3 text-xs text-neutral-400" aria-live="polite"></p>
-      <div id="prLista" class="mt-3 space-y-3"><span class="tc-spinner"></span></div>
+      <details id="prFiltros" class="mt-3 rounded-xl border border-violet-500/20 bg-violet-500/5" ${window.matchMedia('(min-width: 640px)').matches ? 'open' : ''}>
+        <summary class="flex min-h-[44px] cursor-pointer items-center px-4 text-sm font-semibold text-violet-200"><span id="prResumen">Filtros y orden</span></summary>
+        <div class="grid grid-cols-2 gap-3 px-4 pb-4 lg:grid-cols-3">
+          <label class="text-xs text-neutral-400">Categoría<select id="prCategoria" class="tc-input tc-select mt-1" data-filtro="cat"></select></label>
+          <label class="text-xs text-neutral-400">Subcategoría<select id="prSub" class="tc-input tc-select mt-1" data-filtro="sub"></select></label>
+          <label class="text-xs text-neutral-400">Marca<select id="prMarcaF" class="tc-input tc-select mt-1" data-filtro="marca"></select></label>
+          <label class="text-xs text-neutral-400">Estado<select class="tc-input tc-select mt-1" data-filtro="estado">${opcionesFijas(ESTADOS, 'Todos')}</select></label>
+          <label class="text-xs text-neutral-400">Por revisar<select class="tc-input tc-select mt-1" data-filtro="revisar">${opcionesFijas(REVISAR, 'Nada en particular')}</select></label>
+          <label class="text-xs text-neutral-400">Ordenar por<select class="tc-input tc-select mt-1" data-filtro="orden">${opcionesFijas(ORDENES)}</select></label>
+        </div>
+      </details>
+      <div class="mt-2 flex min-h-[44px] items-center justify-between gap-3">
+        <p id="prContador" class="text-xs text-neutral-400" aria-live="polite"></p>
+        <button type="button" id="prLimpiar" class="tc-btn-ghost !text-xs hidden">Limpiar filtros</button>
+      </div>
+      <div id="prLista" class="space-y-3"><span class="tc-spinner"></span></div>
     </div>`;
 
   let productos = [];
@@ -100,27 +179,41 @@ export async function renderAdminProductos(view) {
   const lista = view.querySelector('#prLista');
   const contador = view.querySelector('#prContador');
 
+  let visibles = POR_PAGINA;
   const pintar = () => {
-    const q = view.querySelector('#prBuscar').value.trim().toLowerCase();
-    const cat = view.querySelector('#prCategoria').value;
-    const filtrados = productos.filter(p => {
-      if (cat === '__sin' && p.category) return false;
-      if (cat && cat !== '__sin' && p.category !== cat) return false;
-      if (q && ![p.name, p.brand, p.code].some(x => String(x).toLowerCase().includes(q))) return false;
-      return true;
-    });
+    const selects = view.querySelectorAll('[data-filtro]');
+    view.querySelector('#prCategoria').innerHTML = opcionesDe(productos, 'cat', 'category', 'Todas');
+    view.querySelector('#prSub').innerHTML = opcionesDe(productos, 'sub', 'subcategory', 'Todas');
+    view.querySelector('#prMarcaF').innerHTML = opcionesDe(productos, 'marca', 'brand', 'Todas');
+    selects.forEach(sel => { sel.value = filtros[sel.dataset.filtro]; });
+
+    const comparar = (ORDENES.find(o => o[0] === filtros.orden) || ORDENES[0])[2];
+    const filtrados = productos.filter(p => pasa(p)).sort(comparar);
+    const activos = ['cat', 'sub', 'marca', 'estado', 'revisar'].filter(k => filtros[k]).length;
+    view.querySelector('#prResumen').textContent = activos ? `Filtros y orden (${activos} activos)` : 'Filtros y orden';
+    view.querySelector('#prLimpiar').classList.toggle('hidden', !activos && !filtros.q);
     contador.textContent = `${filtrados.length} de ${productos.length} productos`;
-    lista.innerHTML = filtrados.slice(0, 200).map(fila).join('') ||
+    lista.innerHTML = filtrados.slice(0, visibles).map(fila).join('') ||
       (productos.length === 0
         ? '<div class="py-10 text-center"><p class="text-sm font-medium text-neutral-200">Todavía no hay productos en la hoja.</p><p class="mt-1 text-xs text-neutral-400">Creá el primero con Nuevo producto.</p></div>'
-        : '<div class="py-10 text-center"><p class="text-sm font-medium text-neutral-200">No hay productos con esos criterios.</p><p class="mt-1 text-xs text-neutral-400">Probá otra búsqueda o cambiá la categoría.</p></div>');
-    if (filtrados.length > 200) {
-      lista.insertAdjacentHTML('beforeend', '<p class="text-xs text-neutral-400 text-center">Se muestran los primeros 200. Afiná la búsqueda.</p>');
+        : '<div class="py-10 text-center"><p class="text-sm font-medium text-neutral-200">No hay productos con esos criterios.</p><p class="mt-1 text-xs text-neutral-400">Probá otra búsqueda o limpiá los filtros.</p></div>');
+    if (filtrados.length > visibles) {
+      lista.insertAdjacentHTML('beforeend', `<button type="button" class="tc-btn-secondary w-full" data-mas>Ver más (quedan ${filtrados.length - visibles})</button>`);
     }
   };
+  const refiltrar = () => { visibles = POR_PAGINA; pintar(); };
 
-  view.querySelector('#prBuscar').addEventListener('input', pintar);
-  view.querySelector('#prCategoria').addEventListener('change', pintar);
+  view.querySelector('#prBuscar').addEventListener('input', (e) => { filtros.q = e.target.value; refiltrar(); });
+  view.querySelectorAll('[data-filtro]').forEach(sel => sel.addEventListener('change', () => {
+    filtros[sel.dataset.filtro] = sel.value;
+    if (sel.dataset.filtro === 'cat') { filtros.sub = ''; filtros.marca = ''; }
+    refiltrar();
+  }));
+  view.querySelector('#prLimpiar').addEventListener('click', () => {
+    filtros = { ...FILTROS_VACIOS, orden: filtros.orden };
+    view.querySelector('#prBuscar').value = '';
+    refiltrar();
+  });
   pintar();
 
   view.querySelector('#prNuevo').addEventListener('click', () => abrirFormulario(view, null, productos, pintar));
@@ -148,6 +241,7 @@ export async function renderAdminProductos(view) {
   });
 
   lista.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-mas]')) { visibles += POR_PAGINA; pintar(); return; }
     const card = e.target.closest('[data-code]');
     if (!card) return;
     const p = productos.find(x => x.code === card.dataset.code);
@@ -186,7 +280,7 @@ function fila(p) {
         <div class="h-16 w-16 shrink-0 overflow-hidden rounded-xl">${imgOrPlaceholder(p.img, 'h-full w-full object-cover', p.name)}</div>
         <div class="min-w-0 flex-1">
           <p class="truncate font-semibold text-neutral-100">${escapeHtml(p.name)}</p>
-          <p class="truncate text-xs text-neutral-400">${escapeHtml(p.brand || 'Sin marca')} · ${escapeHtml(p.category || 'Sin categoría')} · <span class="font-mono">${escapeHtml(p.code)}</span></p>
+          <p class="truncate text-xs text-neutral-400">${escapeHtml(p.brand || 'Sin marca')} · ${escapeHtml(p.category || 'Sin categoría')}${p.subcategory ? ` › ${escapeHtml(p.subcategory)}` : ''} · <span class="font-mono">${escapeHtml(p.code)}</span></p>
           <div class="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
             <div><p class="text-neutral-400">Almacén</p><p class="font-semibold text-neutral-200">${colones(p.almacen)}</p></div>
             <div><p class="text-neutral-400">Venta</p><p class="font-semibold text-neutral-200">${colones(p.ventaFinal ?? p.price)}</p></div>
@@ -212,6 +306,9 @@ function fila(p) {
 function abrirFormulario(view, p, productos, pintar) {
   const nuevo = !p;
   const d = p || { name: '', brand: '', category: '', subcategory: '', desc: '', almacen: '', discountPct: 0, hot: false, img: '', agotado: false };
+  const categorias = d.category && !CATEGORIAS.includes(d.category) ? [...CATEGORIAS, d.category] : CATEGORIAS;
+  const esCombo = d.category === 'Combos';
+  const subcategorias = [...new Set(productos.map(x => x.subcategory).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   const overlay = document.createElement('div');
   overlay.className = 'tc-modal-overlay';
   overlay.innerHTML = `
@@ -231,10 +328,13 @@ function abrirFormulario(view, p, productos, pintar) {
           <div><label class="tc-label" for="prCat">Categoría</label>
             <select id="prCat" class="tc-input tc-select">
               <option value="">Sin categoría</option>
-              ${CATEGORIAS.map(c => `<option value="${c}" ${c === d.category ? 'selected' : ''}>${c}</option>`).join('')}
+              ${categorias.map(c => `<option value="${escapeHtml(c)}" ${c === d.category ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
             </select></div>
           <div><label class="tc-label" for="prDescuento">Descuento %</label><input id="prDescuento" type="number" min="0" max="95" class="tc-input" value="${escapeHtml(d.discountPct)}"></div>
         </div>
+        <div><label class="tc-label" for="prSubcat">Subcategoría</label>
+          <input id="prSubcat" class="tc-input" list="prSubcats" value="${escapeHtml(d.subcategory || '')}">
+          <datalist id="prSubcats">${subcategorias.map(x => `<option value="${escapeHtml(x)}">`).join('')}</datalist></div>
         <div class="rounded-xl border border-violet-500/20 bg-violet-500/5 p-3 text-sm">
           <p class="text-neutral-300">Precio de venta (calculado): <span id="prVenta" class="font-semibold text-white">—</span></p>
           <p class="text-neutral-300">Ganancia por unidad: <span id="prGanancia" class="font-semibold text-white">—</span></p>
@@ -264,7 +364,7 @@ function abrirFormulario(view, p, productos, pintar) {
   const actualizarVista = () => {
     const costo = Number($('#prAlmacen').value);
     if (costo > 0) {
-      const venta = precioVentaPreview(costo);
+      const venta = esCombo ? Number(d.price) : precioVentaPreview(costo);   // el combo tiene precio fijo
       $('#prVenta').textContent = colones(venta);
       $('#prGanancia').textContent = colones(gananciaVistaPrevia(venta, costo));
     } else {
@@ -286,6 +386,10 @@ function abrirFormulario(view, p, productos, pintar) {
       name: $('#prNombre').value.trim(),
       brand: $('#prMarca').value.trim(),
       category: $('#prCat').value,
+      subcategory: $('#prSubcat').value.trim(),
+      specs: p?.specs || [],
+      colors: p?.colors || [],
+      agotadoAt: p?.agotadoAt || '',
       desc: $('#prDescripcion').value,
       almacen: $('#prAlmacen').value,
       discountPct: $('#prDescuento').value || 0,

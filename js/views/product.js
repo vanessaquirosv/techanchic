@@ -285,6 +285,6 @@ async function loadPreciosRol(prod, view) {
         <p class="mt-2 text-xs text-neutral-400">La comisión sale de la ganancia después del 5 % del código de vendedor, y es la mitad de esa ganancia.</p>
       </div>`;
   } catch (err) {
-    if (caja.isConnected) caja.innerHTML = '';
+    if (caja.isConnected) caja.innerHTML = `<p class="mt-3 text-xs text-amber-300">No se pudieron cargar los precios internos: ${escapeHtml(err.message)}</p>`;
   }
 }
