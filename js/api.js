@@ -459,6 +459,23 @@ async function mockApi(action, data) {
       const publicables = prods.filter(p => p.publico && !p.agotado).length;
       return { ok: true, productos: publicables, ocultos: prods.length - publicables, avisos: [], commit: '', fecha: new Date().toISOString(), demo: true };
     }
+    case 'webSync': {
+      requireDemoRol(users, ['Admin']);
+      // la demo no consulta NEOS: simula dos pasos y un resultado
+      const KEY = 'tc_demo_sync';
+      const guardado = dbRead(KEY);
+      let sync = guardado?.estado ? guardado : null;
+      if (data.accion === 'iniciar') sync = { estado: 'corriendo', modo: data.modo, origen: 'panel', hechos: 0, total: 80, inicio: new Date().toISOString() };
+      else if (data.accion === 'cancelar') sync = { estado: 'error', mensaje: 'Cancelada. No se cambió nada.', inicio: new Date().toISOString() };
+      else if (sync?.estado === 'corriendo') {
+        sync.hechos += 40;
+        if (sync.hechos >= sync.total) Object.assign(sync, { estado: 'listo', fin: new Date().toISOString(), resumen: {
+          revisados: 80, precios: 3, agotados: 2, reactivados: 1, totalRetenidos: 1, retenidos: [{ name: 'Producto de prueba', antes: 1000, ahora: 1500 }],
+          avisos: [], pausa: '', publicado: sync.modo === 'aplicar' ? 79 : 0, errorPublicacion: '' } });
+      }
+      dbWrite(KEY, sync);
+      return { ok: true, sync, sesionDesde: new Date().toISOString() };
+    }
     case 'webMarcas': {
       requireDemoRol(users, ['Admin']);
       const prods = await demoProductosLista();
