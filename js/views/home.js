@@ -8,8 +8,8 @@ import { icon } from '../icons.js';
 import { productCard } from '../product-card.js';
 import { discountedPrice } from '../pricing.js';
 import { fmtCRC } from '../tc-config.js';
-import { escapeHtml } from '../modals.js';
-import { storeHref } from '../route.js';
+import { escapeHtml, productImg, imgOrPlaceholder } from '../modals.js';
+import { storeHref, productHref } from '../route.js';
 import { syncInstallButtons } from '../pwa.js';
 
 const STEPS = [
@@ -61,7 +61,7 @@ export async function renderHome(view) {
           </div>
         </div>
         <p class="mt-3 text-sm text-neutral-400">Productos que van juntos, con precio de combo. Lo que ves es lo que pagás.</p>
-        <div id="homeCombosGrid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        <div id="homeCombosGrid" class="mt-5 grid grid-cols-1 items-start gap-4 md:grid-cols-2"></div>
       </section>
 
       <!-- Barra de confianza (promesas confirmadas por el dueño) -->
@@ -198,6 +198,40 @@ function railItem(card) {
   return wrap;
 }
 
+/** Un producto dentro del combo: se despliega para ver foto, descripción y características. */
+function comboItemHtml({ prod, qty }) {
+  const desc = (prod.desc || '').trim();
+  const specs = prod.specs || [];
+  const brand = prod.brand && prod.brand.toUpperCase() !== 'GENERICA' ? prod.brand : '';
+  return `
+    <li>
+      <details class="group rounded-lg border border-neutral-800 bg-neutral-950/40">
+        <summary class="flex min-h-[44px] cursor-pointer list-none items-center gap-3 px-3 py-2.5 text-sm text-neutral-200">
+          <span class="text-fuchsia-400" aria-hidden="true">▸</span>
+          <span class="flex-1 min-w-0 leading-snug">${qty}× ${escapeHtml(prod.name)}</span>
+          <span class="shrink-0 text-xs font-medium text-violet-300 group-open:hidden">Ver detalles</span>
+          <span class="hidden shrink-0 text-xs font-medium text-violet-300 group-open:inline">Ocultar</span>
+        </summary>
+        <div class="space-y-3 border-t border-neutral-800 p-3 text-sm text-neutral-300">
+          <div class="flex gap-3">
+            <div class="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-neutral-900">
+              ${imgOrPlaceholder(productImg(prod), 'h-full w-full object-contain p-1', prod.name)}
+            </div>
+            <div class="min-w-0">
+              ${brand ? `<p class="text-xs uppercase tracking-wide text-neutral-400">${escapeHtml(brand)}</p>` : ''}
+              ${desc ? `<p class="mt-1 leading-relaxed">${escapeHtml(desc)}</p>` : ''}
+            </div>
+          </div>
+          ${specs.length ? `
+            <ul class="space-y-1 text-xs text-neutral-400">
+              ${specs.map(s => `<li class="flex gap-2"><span class="text-violet-300" aria-hidden="true">·</span><span>${escapeHtml(s)}</span></li>`).join('')}
+            </ul>` : ''}
+          <a href="${productHref(prod.code)}" class="inline-block text-xs font-medium text-violet-300 underline underline-offset-4 hover:text-fuchsia-300">Ver ficha completa →</a>
+        </div>
+      </details>
+    </li>`;
+}
+
 /** Tarjeta de combo: paquete con precio especial (se ordena como un solo ítem). */
 function comboCard(combo, byCode) {
   const el = document.createElement('article');
@@ -218,8 +252,8 @@ function comboCard(combo, byCode) {
         ${ahorro > 0 ? `<span class="tc-badge-promo !static shrink-0">Ahorrás ${fmtCRC(ahorro)}</span>` : ''}
       </div>
       ${combo.desc ? `<p class="text-sm text-neutral-400">${escapeHtml(combo.desc)}</p>` : ''}
-      <ul class="space-y-1 text-sm text-neutral-300">
-        ${items.map(x => `<li class="flex gap-2"><span class="text-fuchsia-400" aria-hidden="true">▸</span><span>${x.qty}× ${escapeHtml(x.prod.name)}</span></li>`).join('')}
+      <ul class="space-y-2">
+        ${items.map(x => comboItemHtml(x)).join('')}
       </ul>
       <div class="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
         <div>
