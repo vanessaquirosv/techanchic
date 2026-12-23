@@ -16,12 +16,12 @@ const STEPS = [
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.34-4.34M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>`,
     title: '1 · Explora',
-    text: 'Recorre los departamentos o usá el buscador y descubrí lo que te encanta.',
+    text: 'Recorré los departamentos o usá el buscador y descubrí lo que te encanta.',
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2 5h14M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>`,
     title: '2 · Agregá al carrito',
-    text: 'Elegí color y cantidad. No necesitas crear una cuenta para comprar.',
+    text: 'Elegí color y cantidad. No necesitás crear una cuenta para comprar.',
   },
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-8.6 6.4L3 21l.6-3.4A9 9 0 1 1 7.4 20.4Z"/></svg>`,
@@ -31,7 +31,7 @@ const STEPS = [
   {
     icon: `<svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
     title: '4 · Pagá por SINPE y recibí',
-    text: 'Te confirmamos disponibilidad, te enviamos las instrucciones de SINPE y coordinamos la entrega en 1 a 2 días, sin contar domingos. Sigue tu compra con tu código en la pestaña Compras.',
+    text: 'Te confirmamos disponibilidad, te enviamos las instrucciones de SINPE y coordinamos la entrega en 1 a 2 días, sin contar domingos. Seguí tu compra con tu código en la pestaña Compras.',
   },
 ];
 
@@ -44,7 +44,7 @@ export async function renderHome(view) {
           Tecnología y accesorios, pagás por SINPE.
         </h1>
         <p class="mt-4 max-w-xl mx-auto text-neutral-300 leading-relaxed text-sm sm:text-base [text-wrap:balance]">
-          Sin cuenta y sin tarjeta. Eliges lo que querés, nos escribís por WhatsApp y te confirmamos disponibilidad antes de cobrar. Cambio si el producto llega dañado.
+          Sin cuenta y sin tarjeta. Elegís lo que querés, nos escribís por WhatsApp o Instagram y pagás por SINPE.
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a href="#/tienda" class="tc-btn-primary">Ver productos</a>
@@ -64,13 +64,23 @@ export async function renderHome(view) {
         <div id="homeCombosGrid" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
       </section>
 
+      <!-- Barra de confianza (promesas confirmadas por el dueño) -->
+      <section class="pb-8" aria-label="Cómo funciona la compra">
+        <ul class="grid grid-cols-2 gap-2 text-xs font-medium text-neutral-200 sm:grid-cols-4 sm:gap-3">
+          <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Pagás por SINPE</li>
+          <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Sin cuenta para comprar</li>
+          <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Te confirmamos antes de cobrar</li>
+          <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Cambio si llega dañado</li>
+        </ul>
+      </section>
+
       <!-- Instalar como app (solo aparece si el teléfono lo permite) -->
       <section data-install class="hidden mb-6">
         <button type="button" class="tc-install-card w-full text-left">
           <img src="icons/icon-192.png" alt="" class="h-12 w-12 rounded-xl shrink-0" width="48" height="48">
           <span class="flex-1 min-w-0">
-            <span class="block text-sm font-semibold text-white">Instala Tech &amp; Chic en tu teléfono</span>
-            <span class="block text-xs text-neutral-400 mt-0.5">Ábrela como una app, directo desde tu pantalla de inicio.</span>
+            <span class="block text-sm font-semibold text-white">Instalá Tech &amp; Chic en tu teléfono</span>
+            <span class="block text-xs text-neutral-400 mt-0.5">Abrila como una app, directo desde tu pantalla de inicio.</span>
           </span>
           <span class="tc-btn-primary !px-4 !py-2 !text-xs shrink-0">Instalar</span>
         </button>
@@ -86,25 +96,6 @@ export async function renderHome(view) {
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
         </div>
         <div id="homeDeptsGrid" class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"></div>
-      </section>
-
-      <!-- Cómo comprar (compacto) -->
-      <section class="py-6">
-        <h2 class="tc-section-title">¿Cómo comprar?</h2>
-        <div class="tc-title-rule mt-2"></div>
-        <ol class="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
-          ${STEPS.map((s, i) => `
-            <li class="flex gap-3">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-sm font-semibold text-violet-200" aria-hidden="true">${i + 1}</span>
-              <div class="min-w-0">
-                <h3 class="text-sm font-semibold leading-snug text-neutral-100">${s.title.replace(/^\d · /, '')}</h3>
-                <p class="mt-1 text-xs leading-relaxed text-neutral-400">${s.text}</p>
-              </div>
-            </li>`).join('')}
-        </ol>
-        <div class="mt-6 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed text-neutral-300">
-          <p><span class="font-medium text-neutral-100">Dos formas de seguir tu compra:</span> rastréala con el código de tu compra, o creá una cuenta (opcional) para ver todas tus compras y comentar los productos que ya recibiste.</p>
-        </div>
       </section>
 
       <!-- Hot -->
@@ -129,6 +120,25 @@ export async function renderHome(view) {
           <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
         </div>
         <div id="homePromosGrid" class="tc-rail mt-5 md:mt-6"></div>
+      </section>
+
+      <!-- Cómo comprar (compacto, al final) -->
+      <section class="py-6">
+        <h2 class="tc-section-title">¿Cómo comprar?</h2>
+        <div class="tc-title-rule mt-2"></div>
+        <ol class="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
+          ${STEPS.map((s, i) => `
+            <li class="flex gap-3">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-sm font-semibold text-violet-200" aria-hidden="true">${i + 1}</span>
+              <div class="min-w-0">
+                <h3 class="text-sm font-semibold leading-snug text-neutral-100">${s.title.replace(/^\d · /, '')}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-neutral-400">${s.text}</p>
+              </div>
+            </li>`).join('')}
+        </ol>
+        <div class="mt-6 rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm leading-relaxed text-neutral-300">
+          <p><span class="font-medium text-neutral-100">Dos formas de seguir tu compra:</span> rastreála con el código de tu compra, o creá una cuenta (opcional) para ver todas tus compras y comentar los productos que ya recibiste.</p>
+        </div>
       </section>
     </div>`;
 
