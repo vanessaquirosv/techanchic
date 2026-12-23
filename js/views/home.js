@@ -48,7 +48,7 @@ export async function renderHome(view) {
         </p>
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a href="#/tienda" class="tc-btn-primary">Ver productos</a>
-          <a href="#/compras" class="text-sm font-medium text-neutral-300 underline underline-offset-4 hover:text-fuchsia-300">Rastrear mi compra</a>
+          <a href="#/compras" class="inline-flex min-h-[44px] items-center text-sm font-medium text-neutral-300 underline underline-offset-4 hover:text-fuchsia-300">Rastrear mi compra</a>
         </div>
       </section>
 
@@ -66,7 +66,7 @@ export async function renderHome(view) {
 
       <!-- Barra de confianza (promesas confirmadas por el dueño) -->
       <section class="pb-8" aria-label="Cómo funciona la compra">
-        <ul class="grid grid-cols-2 gap-2 text-xs font-medium text-neutral-200 sm:grid-cols-4 sm:gap-3">
+        <ul class="grid grid-cols-2 gap-2 text-sm font-medium text-neutral-200 sm:grid-cols-4 sm:gap-3">
           <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Pagás por SINPE</li>
           <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Sin cuenta para comprar</li>
           <li class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-3 text-center"><span class="text-fuchsia-300" aria-hidden="true">✓ </span>Te confirmamos antes de cobrar</li>
@@ -93,7 +93,7 @@ export async function renderHome(view) {
             <h2 class="tc-section-title">Departamentos</h2>
             <div class="tc-title-rule mt-2"></div>
           </div>
-          <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
+          <a href="#/tienda" class="tc-btn-ghost inline-flex min-h-[44px] items-center shrink-0">Ver todo →</a>
         </div>
         <div id="homeDeptsGrid" class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3"></div>
       </section>
@@ -105,7 +105,7 @@ export async function renderHome(view) {
             <h2 class="tc-section-title flex items-center gap-2">${icon('flame', 'h-5 w-5')}<span>Lo más Hot</span></h2>
             <div class="tc-title-rule mt-2"></div>
           </div>
-          <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
+          <a href="#/tienda" class="tc-btn-ghost inline-flex min-h-[44px] items-center shrink-0">Ver todo →</a>
         </div>
         <div id="homeHotGrid" class="tc-rail mt-5 md:mt-6"></div>
       </section>
@@ -117,7 +117,7 @@ export async function renderHome(view) {
             <h2 class="tc-section-title">% Promociones</h2>
             <div class="tc-title-rule mt-2"></div>
           </div>
-          <a href="#/tienda" class="tc-btn-ghost shrink-0">Ver todo →</a>
+          <a href="#/tienda" class="tc-btn-ghost inline-flex min-h-[44px] items-center shrink-0">Ver todo →</a>
         </div>
         <div id="homePromosGrid" class="tc-rail mt-5 md:mt-6"></div>
       </section>
@@ -226,7 +226,7 @@ function comboItemHtml({ prod, qty }) {
             <ul class="space-y-1 text-xs text-neutral-400">
               ${specs.map(s => `<li class="flex gap-2"><span class="text-violet-300" aria-hidden="true">·</span><span>${escapeHtml(s)}</span></li>`).join('')}
             </ul>` : ''}
-          <a href="${productHref(prod.code)}" class="inline-block text-xs font-medium text-violet-300 underline underline-offset-4 hover:text-fuchsia-300">Ver ficha completa →</a>
+          <a href="${productHref(prod.code)}" class="inline-flex min-h-[44px] items-center text-xs font-medium text-violet-300 underline underline-offset-4 hover:text-fuchsia-300">Ver ficha completa →</a>
         </div>
       </details>
     </li>`;
@@ -244,7 +244,7 @@ function comboCard(combo, byCode) {
   el.innerHTML = `
     <div class="relative aspect-square w-full overflow-hidden bg-neutral-950">
       <img src="img/combos/${escapeHtml(combo.code || '')}.jpg" alt="${escapeHtml(combo.name || 'Combo especial')}, imagen ilustrativa" class="h-full w-full object-cover" loading="lazy" width="1024" height="1024">
-      <span class="absolute bottom-2 left-2 rounded-md bg-black/60 px-2 py-0.5 text-[11px] text-neutral-200">Imagen ilustrativa</span>
+      <span class="absolute bottom-2 left-2 rounded-md bg-black/70 px-2 py-0.5 text-xs text-neutral-100">Imagen ilustrativa</span>
     </div>
     <div class="flex flex-1 flex-col gap-3 p-5">
       <div class="flex items-start justify-between gap-3">
